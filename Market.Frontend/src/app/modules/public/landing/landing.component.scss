@@ -288,6 +288,15 @@ $white: #ffffff;
   }
 }
 
+// two CTA buttons side by side; they wrap on narrow screens
+.cta-large-button + .cta-large-button {
+  margin-left: 16px;
+
+  @media (max-width: 600px) {
+    margin: 16px 0 0;
+  }
+}
+
 .cta-large-button {
   height: 64px;
   padding: 0 48px;

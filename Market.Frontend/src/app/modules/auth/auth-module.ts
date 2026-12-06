@@ -4,6 +4,7 @@ import {AuthRoutingModule} from './auth-routing-module';
 import {AuthLayoutComponent} from './auth-layout/auth-layout.component';
 import {LoginComponent} from './login/login.component';
 import {RegisterComponent} from './register/register.component';
+import {RegisterCompanyComponent} from './register-company/register-company.component';
 import {ForgotPasswordComponent} from './forgot-password/forgot-password.component';
 import {LogoutComponent} from './logout/logout.component';
 import {ResetPasswordComponent} from './reset-password/reset-password.component';
@@ -15,6 +16,7 @@ import {SharedModule} from '../shared/shared-module';
     AuthLayoutComponent,
     LoginComponent,
     RegisterComponent,
+    RegisterCompanyComponent,
     ForgotPasswordComponent,
     ResetPasswordComponent,
     LogoutComponent

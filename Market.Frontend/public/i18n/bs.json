@@ -20,7 +20,9 @@
       "OR": "ili",
       "NO_ACCOUNT": "Nemate nalog?",
       "REGISTER": "Registrujte se",
-      "BACK_TO_HOME": "Nazad na početnu"
+      "BACK_TO_HOME": "Nazad na početnu",
+      "COMPANY_PROMPT": "Zapošljavate za svoju firmu?",
+      "REGISTER_COMPANY": "Registrujte firmu"
     },
     "LOGOUT": {
       "TITLE": "Odjava",
@@ -37,6 +39,28 @@
       "HAVE_ACCOUNT": "Već imate nalog?",
       "LOGIN": "Prijavite se",
       "BACK_TO_HOME": "Nazad na početnu"
+    },
+    "REGISTER_COMPANY": {
+      "TAGLINE": "Objavljujte oglase i upravljajte prijavama na jednom mjestu",
+      "TITLE": "Registracija firme",
+      "SUBTITLE": "Kreirajte profil firme i nalog vlasnika",
+      "COMPANY_SECTION": "Firma",
+      "OWNER_SECTION": "Nalog vlasnika",
+      "BUTTON": "Registruj firmu",
+      "LOADING": "Registracija...",
+      "SUCCESS": "Firma \"{{name}}\" je registrovana. Dobrodošli!",
+      "FIELDS": {
+        "NAME": "Naziv firme",
+        "INDUSTRY": "Djelatnost",
+        "EMPLOYEE_COUNT": "Broj uposlenih",
+        "CITY": "Grad",
+        "ADDRESS": "Adresa",
+        "EMAIL": "Email firme",
+        "EMAIL_HINT": "Prikazuje se na profilu firme",
+        "PHONE": "Telefon firme",
+        "WEBSITE": "Web stranica",
+        "LOGIN_EMAIL_HINT": "S ovim emailom se prijavljujete"
+      }
     },
     "FORGOT_PASSWORD": {
       "TAGLINE": "Vratite pristup svom nalogu",
@@ -111,6 +135,7 @@
     "CTA_TITLE": "Već imate nalog?",
     "CTA_TEXT": "Prijavite se da upravljate firmom, oglasima i prijavama.",
     "CTA_BUTTON": "Prijava",
+    "CTA_REGISTER_COMPANY": "Registrujte firmu",
     "FEATURE_JOBS": "Oglasi s javnim linkom",
     "FEATURE_PIPELINE": "Kanban proces selekcije",
     "FEATURE_CURRENCIES": "Licence u KM, EUR i USD"

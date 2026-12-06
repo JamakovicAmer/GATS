@@ -17,6 +17,11 @@ import {
   RegisterCommandDto,
 } from '../../../api-services/auth/auth-api.model';
 
+import { CompaniesApiService } from '../../../api-services/companies/companies-api.service';
+import {
+  RegisterCompanyCommand,
+  RegisterCompanyCommandDto
+} from '../../../api-services/companies/companies-api.model';
 import { AuthStorageService } from './auth-storage.service';
 import { isSafeReturnUrl } from './return-url';
 import { CurrentUserDto } from './current-user.dto';
@@ -39,6 +44,7 @@ import { JwtPayloadDto } from './jwt-payload.dto';
 @Injectable({ providedIn: 'root' })
 export class AuthFacadeService {
   private api = inject(AuthApiService);
+  private companiesApi = inject(CompaniesApiService);
   private storage = inject(AuthStorageService);
   private router = inject(Router);
 
@@ -89,6 +95,19 @@ export class AuthFacadeService {
         this.decodeAndSetUser(response.accessToken);
       }),
       map(() => void 0)
+    );
+  }
+
+  /**
+   * Registers a company together with its owner. The backend returns the owner's tokens (like login),
+   * so the owner is logged in right away. Returns the response for the company Id and slug.
+   */
+  registerCompany(payload: RegisterCompanyCommand): Observable<RegisterCompanyCommandDto> {
+    return this.companiesApi.register(payload).pipe(
+      tap((response) => {
+        this.storage.saveLogin(response);
+        this.decodeAndSetUser(response.accessToken);
+      })
     );
   }
 
