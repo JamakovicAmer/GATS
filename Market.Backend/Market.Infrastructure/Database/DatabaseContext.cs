@@ -1,4 +1,5 @@
 ﻿using Market.Application.Abstractions;
+using Market.Domain.Entities.Companies;
 using Market.Domain.Entities.Finance;
 using Market.Domain.Entities.Lookups;
 
@@ -19,6 +20,9 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<EmploymentTypeEntity> EmploymentTypes => Set<EmploymentTypeEntity>();
     public DbSet<SeniorityLevelEntity> SeniorityLevels => Set<SeniorityLevelEntity>();
     public DbSet<WorkModeEntity> WorkModes => Set<WorkModeEntity>();
+
+    public DbSet<CompanyEntity> Companies => Set<CompanyEntity>();
+    public DbSet<CompanyMemberEntity> CompanyMembers => Set<CompanyMemberEntity>();
 
     private readonly TimeProvider _clock;
     public DatabaseContext(DbContextOptions<DatabaseContext> options, TimeProvider clock) : base(options)
