@@ -1,4 +1,5 @@
 ﻿using Market.Domain.Entities.Finance;
+using Market.Domain.Entities.Lookups;
 
 namespace Market.Infrastructure.Database.Seeders;
 
@@ -15,6 +16,7 @@ public static class StaticDataSeeder
     public static void Seed(ModelBuilder modelBuilder)
     {
         SeedCurrencies(modelBuilder);
+        SeedLookups(modelBuilder);
     }
 
     /// <summary>
@@ -43,5 +45,58 @@ public static class StaticDataSeeder
                 Source = "CBBiH (fiksni kurs)",
                 CreatedAtUtc = SeedDateUtc
             });
+    }
+
+    /// <summary>
+    /// Values offered in dropdowns. Ids are fixed because job posts and companies will reference them.
+    /// </summary>
+    private static void SeedLookups(ModelBuilder modelBuilder)
+    {
+        (string Name, string CountryCode)[] cityValues =
+        [
+            ("Banja Luka", "BA"), ("Bihać", "BA"), ("Bijeljina", "BA"), ("Brčko", "BA"), ("Cazin", "BA"),
+            ("Doboj", "BA"), ("Goražde", "BA"), ("Konjic", "BA"), ("Livno", "BA"), ("Mostar", "BA"),
+            ("Prijedor", "BA"), ("Sarajevo", "BA"), ("Široki Brijeg", "BA"), ("Travnik", "BA"), ("Trebinje", "BA"),
+            ("Tuzla", "BA"), ("Visoko", "BA"), ("Zenica", "BA"),
+            ("Zagreb", "HR"), ("Split", "HR"), ("Beograd", "RS"), ("Novi Sad", "RS"), ("Podgorica", "ME")
+        ];
+        var cities = cityValues
+            .Select((c, i) => new CityEntity { Id = i + 1, Name = c.Name, CountryCode = c.CountryCode, CreatedAtUtc = SeedDateUtc })
+            .ToArray();
+        modelBuilder.Entity<CityEntity>().HasData(cities);
+
+        modelBuilder.Entity<IndustryEntity>().HasData(Lookup<IndustryEntity>(
+            "Information technology", "Finance and banking", "Retail", "Manufacturing", "Healthcare", "Education",
+            "Construction", "Telecommunications", "Hospitality and tourism", "Logistics and transport",
+            "Marketing and media", "Public sector"));
+
+        modelBuilder.Entity<JobCategoryEntity>().HasData(Lookup<JobCategoryEntity>(
+            "Software development", "Design", "Sales", "Marketing", "Customer support", "Finance and accounting",
+            "Human resources", "Administration", "Engineering", "Healthcare", "Logistics", "Management"));
+
+        modelBuilder.Entity<EmploymentTypeEntity>().HasData(Lookup<EmploymentTypeEntity>(
+            "Full-time", "Part-time", "Contract", "Temporary", "Internship"));
+
+        // SortOrder follows the Id here: from the least to the most senior level.
+        var seniorityLevels = Lookup<SeniorityLevelEntity>("Intern", "Junior", "Mid-level", "Senior", "Lead");
+        foreach (var level in seniorityLevels)
+        {
+            level.SortOrder = level.Id;
+        }
+        modelBuilder.Entity<SeniorityLevelEntity>().HasData(seniorityLevels);
+
+        modelBuilder.Entity<WorkModeEntity>().HasData(Lookup<WorkModeEntity>(
+            "On-site", "Hybrid", "Remote"));
+    }
+
+    /// <summary>
+    /// Creates seed rows with Ids 1, 2, 3... in the given order.
+    /// </summary>
+    private static TEntity[] Lookup<TEntity>(params string[] names)
+        where TEntity : LookupEntity, new()
+    {
+        return names
+            .Select((name, i) => new TEntity { Id = i + 1, Name = name, CreatedAtUtc = SeedDateUtc })
+            .ToArray();
     }
 }
