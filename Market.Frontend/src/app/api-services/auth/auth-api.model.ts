@@ -65,7 +65,7 @@ export interface LogoutCommand {
 /**
  * Command for POST /api/auth/register (anonimno)
  * Corresponds to: RegisterCommand.cs
- * Novi korisnik je kupac (bez uloga). Greške po polju: email ("Email je već registrovan."), password, ...
+ * A new user is never a platform administrator. Greške po polju: email ("Email je već registrovan."), password, ...
  */
 export interface RegisterCommand {
   firstname: string;
@@ -75,6 +75,8 @@ export interface RegisterCommand {
   password: string;
   address?: string | null;
   city?: string | null;
+  /** optional, e.g. "+387 61 123 456" (AppValidators.phone) */
+  phone?: string | null;
 }
 
 /**
@@ -116,9 +118,10 @@ export interface GetMeQueryDto {
   /** null = korisnik još nije unio adresu */
   address: string | null;
   city: string | null;
+  /** null = no phone entered */
+  phone: string | null;
+  /** platform administrator (company roles come with company membership) */
   isAdmin: boolean;
-  isManager: boolean;
-  isEmployee: boolean;
 }
 
 /**
@@ -130,6 +133,7 @@ export interface UpdateMeCommand {
   lastname: string;
   address?: string | null;
   city?: string | null;
+  phone?: string | null;
 }
 
 /**
