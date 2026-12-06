@@ -1,4 +1,5 @@
-﻿using Market.Domain.Entities.Finance;
+﻿using Market.Domain.Entities.Companies;
+using Market.Domain.Entities.Finance;
 using Market.Domain.Entities.Lookups;
 
 namespace Market.Application.Abstractions;
@@ -19,6 +20,9 @@ public interface IAppDbContext
     DbSet<EmploymentTypeEntity> EmploymentTypes { get; }
     DbSet<SeniorityLevelEntity> SeniorityLevels { get; }
     DbSet<WorkModeEntity> WorkModes { get; }
+
+    DbSet<CompanyEntity> Companies { get; }
+    DbSet<CompanyMemberEntity> CompanyMembers { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

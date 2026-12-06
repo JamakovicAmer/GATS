@@ -28,4 +28,18 @@ public static class UrlRules
             && !value.Any(char.IsWhiteSpace)
             && Uri.TryCreate(value, UriKind.Relative, out _);
     }
+
+    /// <summary>
+    /// Optional web address (e.g. a company website): empty or null is allowed, otherwise an absolute
+    /// http(s) URL (see <see cref="IsAbsoluteHttpUrl"/>).
+    /// Usage: <c>RuleFor(x => x.Website).ValidOptionalHttpUrl(maxLength);</c>
+    /// </summary>
+    public static IRuleBuilderOptions<T, string?> ValidOptionalHttpUrl<T>(this IRuleBuilderInitial<T, string?> rule, int maxLength)
+    {
+        return rule
+            .Cascade(CascadeMode.Stop)
+            .MaximumLength(maxLength).WithMessage($"Adresa može imati najviše {maxLength} znakova.")
+            .Must(value => string.IsNullOrWhiteSpace(value) || IsAbsoluteHttpUrl(value.Trim()))
+            .WithMessage("Unesite punu adresu koja počinje sa http:// ili https://.");
+    }
 }

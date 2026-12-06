@@ -1,0 +1,43 @@
+// Same frame as the other /auth pages (see modules/auth/_auth-page.scss)
+@use '../auth-page';
+
+// wider card: two columns for most fields
+@include auth-page.page(720px);
+@include auth-page.links;
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 16px;
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.section-divider {
+  margin: 24px 0 8px;
+}
+
+.lookups-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 0;
+}

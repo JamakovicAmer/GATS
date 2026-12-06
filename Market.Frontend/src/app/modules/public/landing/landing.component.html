@@ -51,7 +51,11 @@
       <div class="cta-content">
         <h2>{{ 'LANDING.CTA_TITLE' | translate }}</h2>
         <p>{{ 'LANDING.CTA_TEXT' | translate }}</p>
-        <a mat-raised-button color="primary" class="cta-large-button" routerLink="/auth/login">
+        <a mat-raised-button color="primary" class="cta-large-button" routerLink="/auth/register-company">
+          <mat-icon>add_business</mat-icon>
+          {{ 'LANDING.CTA_REGISTER_COMPANY' | translate }}
+        </a>
+        <a mat-stroked-button class="cta-large-button" routerLink="/auth/login">
           <mat-icon>login</mat-icon>
           {{ 'LANDING.CTA_BUTTON' | translate }}
         </a>

@@ -20,7 +20,9 @@
       "OR": "or",
       "NO_ACCOUNT": "Don't have an account?",
       "REGISTER": "Register",
-      "BACK_TO_HOME": "Back to home"
+      "BACK_TO_HOME": "Back to home",
+      "COMPANY_PROMPT": "Hiring for your company?",
+      "REGISTER_COMPANY": "Register a company"
     },
     "LOGOUT": {
       "TITLE": "Logout",
@@ -37,6 +39,28 @@
       "HAVE_ACCOUNT": "Already have an account?",
       "LOGIN": "Log in",
       "BACK_TO_HOME": "Back to home"
+    },
+    "REGISTER_COMPANY": {
+      "TAGLINE": "Post jobs and manage applications in one place",
+      "TITLE": "Register your company",
+      "SUBTITLE": "Create a company profile and its owner account",
+      "COMPANY_SECTION": "Company",
+      "OWNER_SECTION": "Owner account",
+      "BUTTON": "Register company",
+      "LOADING": "Registering...",
+      "SUCCESS": "Company \"{{name}}\" is registered. Welcome!",
+      "FIELDS": {
+        "NAME": "Company name",
+        "INDUSTRY": "Industry",
+        "EMPLOYEE_COUNT": "Number of employees",
+        "CITY": "City",
+        "ADDRESS": "Address",
+        "EMAIL": "Company email",
+        "EMAIL_HINT": "Shown on the company profile",
+        "PHONE": "Company phone",
+        "WEBSITE": "Website",
+        "LOGIN_EMAIL_HINT": "You will log in with this email"
+      }
     },
     "FORGOT_PASSWORD": {
       "TAGLINE": "Get back into your account",
@@ -111,6 +135,7 @@
     "CTA_TITLE": "Already have an account?",
     "CTA_TEXT": "Log in to manage your company, job posts and applications.",
     "CTA_BUTTON": "Log in",
+    "CTA_REGISTER_COMPANY": "Register a company",
     "FEATURE_JOBS": "Job posts with a public link",
     "FEATURE_PIPELINE": "Kanban hiring pipeline",
     "FEATURE_CURRENCIES": "Licenses in KM, EUR and USD"
