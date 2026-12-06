@@ -1,4 +1,5 @@
 ﻿using Market.Domain.Entities.Finance;
+using Market.Domain.Entities.Lookups;
 
 namespace Market.Application.Abstractions;
 
@@ -11,6 +12,13 @@ public interface IAppDbContext
 
     DbSet<CurrencyEntity> Currencies { get; }
     DbSet<ExchangeRateEntity> ExchangeRates { get; }
+
+    DbSet<CityEntity> Cities { get; }
+    DbSet<IndustryEntity> Industries { get; }
+    DbSet<JobCategoryEntity> JobCategories { get; }
+    DbSet<EmploymentTypeEntity> EmploymentTypes { get; }
+    DbSet<SeniorityLevelEntity> SeniorityLevels { get; }
+    DbSet<WorkModeEntity> WorkModes { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }
