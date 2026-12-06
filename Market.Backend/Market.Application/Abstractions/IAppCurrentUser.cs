@@ -21,17 +21,7 @@ public interface IAppCurrentUser
     bool IsAuthenticated { get; }
 
     /// <summary>
-    /// Indicates whether the user is an administrator.
+    /// Indicates whether the user is a platform administrator.
     /// </summary>
     bool IsAdmin { get; }
-
-    /// <summary>
-    /// Indicates whether the user is a manager.
-    /// </summary>
-    bool IsManager { get; }
-
-    /// <summary>
-    /// Indicates whether the user is a regular employee.
-    /// </summary>
-    bool IsEmployee { get; }
 }

@@ -18,6 +18,7 @@ public sealed class UpdateMeCommandHandler(IAppDbContext ctx, IAppCurrentUser cu
         user.Lastname = request.Lastname.Trim();
         user.Address = request.Address.TrimToNull();
         user.City = request.City.TrimToNull();
+        user.Phone = request.Phone.TrimToNull();
 
         await ctx.SaveChangesAsync(ct);
     }

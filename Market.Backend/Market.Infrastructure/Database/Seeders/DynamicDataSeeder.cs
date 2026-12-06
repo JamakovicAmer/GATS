@@ -22,7 +22,8 @@ public static class DynamicDataSeeder
 
     /// <summary>
     /// Creates demo users if there are none yet.
-    /// Roles and IsEnabled are set explicitly (the database has no default values for them).
+    /// IsAdmin and IsEnabled are set explicitly (IsEnabled has no default value in the database).
+    /// Company owners, recruiters and viewers are added with the companies (#7).
     /// </summary>
     private static async Task SeedUsersAsync(DatabaseContext context)
     {
@@ -39,39 +40,8 @@ public static class DynamicDataSeeder
             PasswordHash = hasher.HashPassword(null!, "Admin123!"),
             Address = "Maršala Tita 1",
             City = "Sarajevo",
+            Phone = "+387 33 123 456",
             IsAdmin = true,
-            IsManager = false,
-            IsEmployee = false,
-            IsEnabled = true,
-            CreatedAtUtc = DateTime.UtcNow
-        };
-
-        var manager = new MarketUserEntity
-        {
-            Firstname = "Manager",
-            Lastname = "Market",
-            Email = "manager@market.local",
-            PasswordHash = hasher.HashPassword(null!, "Manager123!"),
-            Address = "Ferhadija 12",
-            City = "Sarajevo",
-            IsAdmin = false,
-            IsManager = true,
-            IsEmployee = false,
-            IsEnabled = true,
-            CreatedAtUtc = DateTime.UtcNow
-        };
-
-        var employee = new MarketUserEntity
-        {
-            Firstname = "Employee",
-            Lastname = "Market",
-            Email = "employee@market.local",
-            PasswordHash = hasher.HashPassword(null!, "Employee123!"),
-            Address = "Kralja Tvrtka 5",
-            City = "Zenica",
-            IsAdmin = false,
-            IsManager = false,
-            IsEmployee = true,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow
         };
@@ -85,8 +55,6 @@ public static class DynamicDataSeeder
             Address = "Zmaja od Bosne 8",
             City = "Sarajevo",
             IsAdmin = false,
-            IsManager = false,
-            IsEmployee = true,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow
         };
@@ -100,13 +68,11 @@ public static class DynamicDataSeeder
             Address = "Titova 3",
             City = "Tuzla",
             IsAdmin = false,
-            IsManager = false,
-            IsEmployee = true,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow
         };
 
-        // Demo users without a role
+        // Demo users without a platform role
         var customer1 = new MarketUserEntity
         {
             Firstname = "Nina",
@@ -115,9 +81,8 @@ public static class DynamicDataSeeder
             PasswordHash = hasher.HashPassword(null!, "Customer123!"),
             Address = "Bulevar Meše Selimovića 15",
             City = "Sarajevo",
+            Phone = "+387 61 234 567",
             IsAdmin = false,
-            IsManager = false,
-            IsEmployee = false,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow.AddDays(-30)
         };
@@ -131,8 +96,6 @@ public static class DynamicDataSeeder
             Address = "Kneza Domagoja 22",
             City = "Mostar",
             IsAdmin = false,
-            IsManager = false,
-            IsEmployee = false,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow.AddDays(-25)
         };
@@ -146,16 +109,12 @@ public static class DynamicDataSeeder
             Address = "Trg slobode 4",
             City = "Tuzla",
             IsAdmin = false,
-            IsManager = false,
-            IsEmployee = false,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow.AddDays(-20)
         };
 
         context.Users.AddRange(
             admin,
-            manager,
-            employee,
             dummyForSwagger,
             dummyForTests,
             customer1,

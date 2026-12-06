@@ -24,5 +24,8 @@ public sealed class UpdateMeCommandValidator : AbstractValidator<UpdateMeCommand
         RuleFor(x => x.City)
             .MaximumLength(MarketUserEntity.Constraints.CityMaxLength)
             .WithMessage($"Grad može imati najviše {MarketUserEntity.Constraints.CityMaxLength} znakova.");
+
+        RuleFor(x => x.Phone)
+            .ValidOptionalPhone();
     }
 }

@@ -34,5 +34,8 @@ public sealed class RegisterCommandValidator : AbstractValidator<RegisterCommand
         RuleFor(x => x.City)
             .MaximumLength(MarketUserEntity.Constraints.CityMaxLength)
             .WithMessage($"Grad može imati najviše {MarketUserEntity.Constraints.CityMaxLength} znakova.");
+
+        RuleFor(x => x.Phone)
+            .ValidOptionalPhone();
     }
 }

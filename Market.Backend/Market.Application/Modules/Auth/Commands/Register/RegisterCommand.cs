@@ -28,4 +28,9 @@ public sealed class RegisterCommand : IRequest<RegisterCommandDto>
     /// City. (optional)
     /// </summary>
     public string? City { get; init; }
+
+    /// <summary>
+    /// Contact phone, e.g. "+387 61 123 456". (optional)
+    /// </summary>
+    public string? Phone { get; init; }
 }
