@@ -79,7 +79,7 @@ public class AccountIntegrationTests
         Assert.Equal(email, me!.Email);
         Assert.Equal("Titova 10", me.Address);
         Assert.Equal("Sarajevo", me.City);
-        Assert.False(me.IsAdmin || me.IsManager || me.IsEmployee); // a new account is a customer
+        Assert.False(me.IsAdmin); // a new account is never a platform administrator
     }
 
     [Fact]
@@ -187,6 +187,7 @@ public class AccountIntegrationTests
             Lastname = "Hodžić",
             Address = "Ferhadija 1",
             City = "",
+            Phone = " +387 61 123 456 ",
             Email = "drugi@test.local"
         });
         var me = await client.GetFromJsonAsync<GetMeQueryDto>("api/auth/me");
@@ -197,7 +198,28 @@ public class AccountIntegrationTests
         Assert.Equal("Hodžić", me.Lastname);
         Assert.Equal("Ferhadija 1", me.Address);
         Assert.Null(me.City); // an empty field is stored as "no value"
+        Assert.Equal("+387 61 123 456", me.Phone);
         Assert.Equal(email, me.Email);
+    }
+
+    [Fact]
+    public async Task Put_Me_InvalidPhone_ShouldReturnFieldErrorOnPhone()
+    {
+        // Arrange
+        var (_, tokens) = await RegisterAsync();
+        var client = CreateClient(tokens.AccessToken);
+
+        // Act
+        var response = await client.PutAsJsonAsync("api/auth/me", new
+        {
+            Firstname = "Armin",
+            Lastname = "Ihtijarevic",
+            Phone = "061-ABC"
+        });
+
+        // Assert
+        var errors = await ReadFieldErrorsAsync(response);
+        Assert.Contains(errors, e => e.Field.Equals("phone", StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]

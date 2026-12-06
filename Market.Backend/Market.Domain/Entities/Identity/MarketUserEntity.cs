@@ -20,9 +20,16 @@ public sealed class MarketUserEntity : BaseEntity
     /// </summary>
     public string? City { get; set; }
 
+    /// <summary>
+    /// Contact phone, e.g. "+387 61 123 456". (optional)
+    /// </summary>
+    public string? Phone { get; set; }
+
+    /// <summary>
+    /// Administrator of the whole platform (not of a company).
+    /// Roles inside a company (Owner, Recruiter, Viewer) belong to the company membership, not to the user.
+    /// </summary>
     public bool IsAdmin { get; set; }
-    public bool IsManager { get; set; }
-    public bool IsEmployee { get; set; }
     public int TokenVersion { get; set; } = 0;// For global revocation
     public bool IsEnabled { get; set; } = true; // New accounts are enabled unless explicitly disabled
     public ICollection<RefreshTokenEntity> RefreshTokens { get; private set; } = new List<RefreshTokenEntity>();
@@ -42,5 +49,7 @@ public sealed class MarketUserEntity : BaseEntity
         public const int AddressMaxLength = 200;
 
         public const int CityMaxLength = 100;
+
+        public const int PhoneMaxLength = 30;
     }
 }

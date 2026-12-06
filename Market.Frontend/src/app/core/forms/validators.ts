@@ -4,6 +4,10 @@ import { ErrorStateMatcher } from '@angular/material/core';
 /** Najmanja dužina lozinke – isto pravilo kao na backendu (registracija, nova lozinka). */
 export const PASSWORD_MIN_LENGTH = 8;
 
+/** Same limits as PhoneRules on the backend (E.164 allows at most 15 digits). */
+export const PHONE_MIN_DIGITS = 6;
+export const PHONE_MAX_DIGITS = 15;
+
 /**
  * Validatori koje Angular nema (dopuna za Validators.required, Validators.min, ...).
  *
@@ -84,6 +88,22 @@ export class AppValidators {
       }
       return end.getTime() > start.getTime() ? null : { dateRange: true };
     };
+  }
+
+  /**
+   * Optional phone, same rule as PhoneRules on the backend: an optional leading "+", then digits
+   * grouped with spaces, "/", "-" or parentheses, 6 to 15 digits in total. Empty → valid
+   * (use Validators.required for a required phone). Error: { phone: true }
+   */
+  static phone(control: AbstractControl): ValidationErrors | null {
+    const value = control.value;
+    if (value === null || value === undefined || String(value).trim() === '') {
+      return null;
+    }
+    const text = String(value).trim();
+    const digits = (text.match(/\d/g) ?? []).length;
+    const valid = /^\+?[0-9 ()/-]+$/.test(text) && digits >= PHONE_MIN_DIGITS && digits <= PHONE_MAX_DIGITS;
+    return valid ? null : { phone: true };
   }
 
   /**

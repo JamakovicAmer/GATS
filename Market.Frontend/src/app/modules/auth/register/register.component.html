@@ -92,6 +92,13 @@
               <mat-hint>{{ 'COMMON.OPTIONAL' | translate }}</mat-hint>
               <mat-error><app-fit-field-error [control]="form.controls.city" /></mat-error>
             </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'ACCOUNT.FIELDS.PHONE' | translate }}</mat-label>
+              <input matInput formControlName="phone" type="tel" autocomplete="tel" />
+              <mat-hint>{{ 'COMMON.OPTIONAL' | translate }}</mat-hint>
+              <mat-error><app-fit-field-error [control]="form.controls.phone" /></mat-error>
+            </mat-form-field>
           </div>
 
           <div class="actions">

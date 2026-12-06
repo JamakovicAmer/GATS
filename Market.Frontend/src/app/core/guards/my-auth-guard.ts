@@ -35,11 +35,8 @@ export const myAuthGuard: CanActivateFn = (
   const authData = (route.data['auth'] ?? {}) as MyAuthRouteData;
 
   const requireAdmin = authData.requireAdmin === true;
-  const requireManager = authData.requireManager === true;
-  const requireEmployee = authData.requireEmployee === true;
-  // traženje bilo koje uloge podrazumijeva i prijavu
-  const requireAuth =
-    authData.requireAuth === true || requireAdmin || requireManager || requireEmployee;
+  // requiring the admin role also requires login
+  const requireAuth = authData.requireAuth === true || requireAdmin;
 
   // Ako ne traži auth → pusti (javne rute)
   if (!requireAuth) {
@@ -53,11 +50,8 @@ export const myAuthGuard: CanActivateFn = (
   }
 
   // 2) role check – ako user nema traženu ulogu → njegova početna ruta
-  if (
-    (requireAdmin && !user.isAdmin) ||
-    (requireManager && !user.isManager) ||
-    (requireEmployee && !user.isEmployee)
-  ) {
+  // Company roles (Owner/Recruiter/Viewer) are checked per company, not here.
+  if (requireAdmin && !user.isAdmin) {
     return router.createUrlTree([currentUser.getDefaultRoute()]);
   }
 
@@ -67,8 +61,6 @@ export const myAuthGuard: CanActivateFn = (
 export interface MyAuthRouteData {
   requireAuth?: boolean;
   requireAdmin?: boolean;
-  requireManager?: boolean;
-  requireEmployee?: boolean;
 }
 
 export function myAuthData(data: MyAuthRouteData): { auth: MyAuthRouteData } {

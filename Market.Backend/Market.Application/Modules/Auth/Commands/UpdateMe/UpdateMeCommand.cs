@@ -18,4 +18,9 @@ public sealed class UpdateMeCommand : IRequest
     /// City; empty or null removes it. (optional)
     /// </summary>
     public string? City { get; init; }
+
+    /// <summary>
+    /// Contact phone, e.g. "+387 61 123 456". (optional)
+    /// </summary>
+    public string? Phone { get; init; }
 }

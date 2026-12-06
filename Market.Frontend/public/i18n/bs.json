@@ -70,6 +70,8 @@
       "EMAIL": "Email",
       "ADDRESS": "Adresa",
       "CITY": "Grad",
+      "PHONE": "Telefon",
+      "PHONE_HINT": "Nije obavezno, npr. +387 61 123 456",
       "PASSWORD": "Lozinka",
       "CONFIRM_PASSWORD": "Ponovite lozinku",
       "CURRENT_PASSWORD": "Trenutna lozinka",
@@ -142,9 +144,7 @@
   "ADMIN_PANEL": {
     "TITLE": "Admin Panel",
     "ROLES": {
-      "ADMIN": "Administrator",
-      "MANAGER": "Menadžer",
-      "EMPLOYEE": "Zaposlenik"
+      "ADMIN": "Administrator"
     },
     "MENU": {
       "HOME": "Početna",

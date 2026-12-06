@@ -24,6 +24,7 @@ interface RegisterForm {
   confirmPassword: FormControl<string>;
   address: FormControl<string>;
   city: FormControl<string>;
+  phone: FormControl<string>;
 }
 
 /**
@@ -88,6 +89,10 @@ export class RegisterComponent extends BaseComponent {
       city: new FormControl('', {
         nonNullable: true,
         validators: [Validators.maxLength(this.limits.cityMaxLength)]
+      }),
+      phone: new FormControl('', {
+        nonNullable: true,
+        validators: [Validators.maxLength(this.limits.phoneMaxLength), AppValidators.phone]
       })
     },
     // CROSS-FIELD: validator na GRUPI, jer poredi dva polja
@@ -108,7 +113,8 @@ export class RegisterComponent extends BaseComponent {
       password: value.password,
       // prazno polje → null (adresa i grad nisu obavezni)
       address: value.address.trim() || null,
-      city: value.city.trim() || null
+      city: value.city.trim() || null,
+      phone: value.phone.trim() || null
     };
 
     this.startLoading();

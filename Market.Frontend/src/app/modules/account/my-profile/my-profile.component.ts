@@ -22,6 +22,7 @@ interface ProfileForm {
   lastname: FormControl<string>;
   address: FormControl<string>;
   city: FormControl<string>;
+  phone: FormControl<string>;
 }
 
 /** Forma (b): promjena lozinke (POST /api/auth/change-password). */
@@ -107,7 +108,8 @@ export class MyProfileComponent
             firstname: me.firstname,
             lastname: me.lastname,
             address: me.address ?? '',
-            city: me.city ?? ''
+            city: me.city ?? '',
+            phone: me.phone ?? ''
           });
           this.stopLoading();
         },
@@ -130,7 +132,8 @@ export class MyProfileComponent
       lastname: value.lastname.trim(),
       // prazno polje → null (adresa i grad nisu obavezni)
       address: value.address.trim() || null,
-      city: value.city.trim() || null
+      city: value.city.trim() || null,
+      phone: value.phone.trim() || null
     };
 
     this.startLoading();
@@ -195,6 +198,10 @@ export class MyProfileComponent
       city: new FormControl('', {
         nonNullable: true,
         validators: [Validators.maxLength(this.limits.cityMaxLength)]
+      }),
+      phone: new FormControl('', {
+        nonNullable: true,
+        validators: [Validators.maxLength(this.limits.phoneMaxLength), AppValidators.phone]
       })
     });
   }
