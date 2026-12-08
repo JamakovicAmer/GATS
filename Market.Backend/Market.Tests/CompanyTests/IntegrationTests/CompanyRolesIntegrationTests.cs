@@ -1,3 +1,4 @@
+using Market.Application.Common;
 using Market.Application.Modules.Auth.Commands.Login;
 using Market.Application.Modules.Companies.Queries.GetCurrent;
 using Market.Application.Modules.Companies.Queries.GetMy;
@@ -135,7 +136,7 @@ public class CompanyRolesIntegrationTests
         using (var scope = _factory.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
-            var member = await db.CompanyMembers.SingleAsync(m => m.CompanyId == company.CompanyId && m.UserId == userId);
+            var member = await db.CompanyMembers.IgnoreQueryFilters([QueryFilters.Tenant]).SingleAsync(m => m.CompanyId == company.CompanyId && m.UserId == userId);
             member.IsActive = false;
             await db.SaveChangesAsync();
         }

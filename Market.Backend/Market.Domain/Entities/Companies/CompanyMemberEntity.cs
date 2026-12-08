@@ -6,7 +6,7 @@ namespace Market.Domain.Entities.Companies;
 /// <summary>
 /// Membership of a user in a company, with the user's role and employee code in that company.
 /// </summary>
-public class CompanyMemberEntity : BaseEntity
+public class CompanyMemberEntity : BaseEntity, ITenantEntity
 {
     public int CompanyId { get; set; }
     public CompanyEntity? Company { get; set; }
