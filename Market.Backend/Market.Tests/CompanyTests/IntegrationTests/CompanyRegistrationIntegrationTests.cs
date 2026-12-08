@@ -1,3 +1,4 @@
+using Market.Application.Common;
 using Market.Application.Modules.Auth.Queries.GetMe;
 using Market.Application.Modules.Companies.Commands.Register;
 using Market.Domain.Entities.Companies;
@@ -70,7 +71,9 @@ public class CompanyRegistrationIntegrationTests
         // Assert: the owner is the first member of the new company
         using var scope = _factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+        // No company request here, so the tenant filter would hide every membership
         var member = await db.CompanyMembers
+            .IgnoreQueryFilters([QueryFilters.Tenant])
             .Include(m => m.Company)
             .SingleAsync(m => m.CompanyId == result.CompanyId);
 
