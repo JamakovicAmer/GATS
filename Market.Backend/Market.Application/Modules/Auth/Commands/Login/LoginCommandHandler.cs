@@ -27,7 +27,7 @@ public sealed class LoginCommandHandler(
             throw new MarketUnauthorizedException(InvalidCredentialsMessage);
 
         // New access/refresh pair; the refresh token is stored as a hash (see UserSessionExtensions)
-        var tokens = ctx.StartSession(jwt, user, request.Fingerprint);
+        var tokens = await ctx.StartSessionAsync(jwt, user, ct, request.Fingerprint);
 
         await ctx.SaveChangesAsync(ct);
 

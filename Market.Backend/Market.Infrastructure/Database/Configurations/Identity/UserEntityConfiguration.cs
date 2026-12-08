@@ -50,6 +50,12 @@ public sealed class UserEntityConfiguration : IEntityTypeConfiguration<MarketUse
         b.Property(x => x.TokenVersion)
             .HasDefaultValue(0);
 
+        // Only a remembered choice: deleting a company never deletes users
+        b.HasOne<CompanyEntity>()
+            .WithMany()
+            .HasForeignKey(x => x.ActiveCompanyId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         // Navigation
         b.HasMany(x => x.RefreshTokens)
             .WithOne(x => x.User)

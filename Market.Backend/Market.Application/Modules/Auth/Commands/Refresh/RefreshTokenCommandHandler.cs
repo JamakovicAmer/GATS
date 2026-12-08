@@ -73,8 +73,8 @@ public sealed class RefreshTokenCommandHandler(
         rt.RevokedAtUtc = nowUtc;
 
         // 6) Issue a NEW pair (access + refresh) and 7) save the NEW refresh token (HASH only) in the database
-        //    (see UserSessionExtensions.StartSession; the pair contains both the RAW token and its HASH)
-        var pair = ctx.StartSession(jwt, user, request.Fingerprint);
+        //    (see UserSessionExtensions.StartSessionAsync; the pair contains both the RAW token and its HASH)
+        var pair = await ctx.StartSessionAsync(jwt, user, ct, request.Fingerprint);
         await ctx.SaveChangesAsync(ct);
 
         // 8) Return the RAW refresh token and access token to the client

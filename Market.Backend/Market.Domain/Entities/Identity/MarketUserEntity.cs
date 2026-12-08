@@ -30,6 +30,13 @@ public sealed class MarketUserEntity : BaseEntity
     /// Roles inside a company (Owner, Recruiter, Viewer) belong to the company membership, not to the user.
     /// </summary>
     public bool IsAdmin { get; set; }
+
+    /// <summary>
+    /// Company the user worked in last (the "active company" in the access token).
+    /// Used on login and refresh; changed by switching the company. Null for users without a company.
+    /// </summary>
+    public int? ActiveCompanyId { get; set; }
+
     public int TokenVersion { get; set; } = 0;// For global revocation
     public bool IsEnabled { get; set; } = true; // New accounts are enabled unless explicitly disabled
     public ICollection<RefreshTokenEntity> RefreshTokens { get; private set; } = new List<RefreshTokenEntity>();

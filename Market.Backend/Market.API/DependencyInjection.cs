@@ -1,5 +1,7 @@
-﻿using Market.API.Filters;
+﻿using Market.API.Authorization;
+using Market.API.Filters;
 using Market.Application.Abstractions;
+using Market.Domain.Entities.Companies;
 using Market.Infrastructure.Common;
 using Market.Shared.Constants;
 using Market.Shared.Dtos;
@@ -109,7 +111,23 @@ public static class DependencyInjection
             o.AddPolicy(PolicyNames.Admin, policy => policy
                 .RequireAuthenticatedUser()
                 .RequireClaim("is_admin", "true"));
+
+            // Company roles: checked per active company in the database (CompanyRoleAuthorizationHandler)
+            o.AddPolicy(PolicyNames.CompanyMember, policy => policy
+                .RequireAuthenticatedUser()
+                .AddRequirements(new CompanyRoleRequirement(CompanyRole.Owner, CompanyRole.Recruiter, CompanyRole.Viewer)));
+
+            o.AddPolicy(PolicyNames.CompanyRecruiter, policy => policy
+                .RequireAuthenticatedUser()
+                .AddRequirements(new CompanyRoleRequirement(CompanyRole.Owner, CompanyRole.Recruiter)));
+
+            o.AddPolicy(PolicyNames.CompanyOwner, policy => policy
+                .RequireAuthenticatedUser()
+                .AddRequirements(new CompanyRoleRequirement(CompanyRole.Owner)));
         });
+
+        // Scoped, because it uses the scoped ICurrentTenantService (database)
+        services.AddScoped<IAuthorizationHandler, CompanyRoleAuthorizationHandler>();
 
         // Swagger with Bearer auth
         services.AddEndpointsApiExplorer();

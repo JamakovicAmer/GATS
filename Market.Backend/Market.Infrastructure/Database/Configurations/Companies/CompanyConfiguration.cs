@@ -1,4 +1,3 @@
-using Market.Domain.Entities.Companies;
 
 namespace Market.Infrastructure.Database.Configurations.Companies;
 
@@ -25,6 +24,7 @@ public sealed class CompanyConfiguration : IEntityTypeConfiguration<CompanyEntit
             .HasIndex(x => x.Slug)
             .IsUnique();
 
+        builder.Property(x => x.Description).HasMaxLength(CompanyEntity.Constraints.DescriptionMaxLength);
         builder.Property(x => x.Mission).HasMaxLength(CompanyEntity.Constraints.MissionMaxLength);
         builder.Property(x => x.Vision).HasMaxLength(CompanyEntity.Constraints.VisionMaxLength);
         builder.Property(x => x.Website).HasMaxLength(CompanyEntity.Constraints.WebsiteMaxLength);

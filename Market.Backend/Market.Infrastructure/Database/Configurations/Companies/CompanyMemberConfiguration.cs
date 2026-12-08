@@ -1,4 +1,3 @@
-using Market.Domain.Entities.Companies;
 
 namespace Market.Infrastructure.Database.Configurations.Companies;
 

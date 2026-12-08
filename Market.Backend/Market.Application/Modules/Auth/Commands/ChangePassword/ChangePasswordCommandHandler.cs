@@ -37,7 +37,7 @@ public sealed class ChangePasswordCommandHandler(
         await ctx.RevokeAllSessionsAsync(user, timeProvider.GetUtcNow().UtcDateTime, ct);
 
         // ...which continues with a new pair. Issued AFTER TokenVersion++, so the new access token has the new "ver".
-        var tokens = ctx.StartSession(jwt, user);
+        var tokens = await ctx.StartSessionAsync(jwt, user, ct);
 
         await ctx.SaveChangesAsync(ct);
 

@@ -1,5 +1,4 @@
 using Market.Application.Modules.Auth.Common;
-using Market.Domain.Entities.Companies;
 
 namespace Market.Application.Modules.Companies.Commands.Register;
 
@@ -73,7 +72,7 @@ public sealed class RegisterCompanyCommandHandler(
         await ctx.SaveChangesAsync(ct);
 
         // The owner is logged in right away; the access token needs the Id assigned above.
-        var tokens = ctx.StartSession(jwt, owner);
+        var tokens = await ctx.StartSessionAsync(jwt, owner, ct);
         await ctx.SaveChangesAsync(ct);
 
         return new RegisterCompanyCommandDto
