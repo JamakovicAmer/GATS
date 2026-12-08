@@ -1,0 +1,99 @@
+<div class="container">
+  <div class="header-card">
+    <div class="title-section">
+      <a mat-icon-button routerLink="/admin/license-plans" [attr.aria-label]="'COMMON.BACK' | translate">
+        <mat-icon>arrow_back</mat-icon>
+      </a>
+      <div class="title-icon"><mat-icon>workspace_premium</mat-icon></div>
+      <h1>{{ (isEditMode ? 'LICENSE_PLANS.EDIT_TITLE' : 'LICENSE_PLANS.ADD_TITLE') | translate }}</h1>
+    </div>
+  </div>
+
+  <div class="section-card">
+    @if (isLoading && isEditMode && !model) {
+      <div class="state">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="plan-form">
+        @if (errorMessage) {
+          <div class="error-banner full" role="alert">
+            <mat-icon>error</mat-icon>
+            <span>{{ errorMessage }}</span>
+          </div>
+        }
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'LICENSE_PLANS.FORM.NAME' | translate }}</mat-label>
+          <input matInput formControlName="name" [maxlength]="limits.nameMaxLength" />
+          <mat-error><app-fit-field-error [control]="form.controls.name" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'LICENSE_PLANS.FORM.SORT_ORDER' | translate }}</mat-label>
+          <input matInput type="number" formControlName="sortOrder" min="0" step="1" />
+          <mat-hint>{{ 'LICENSE_PLANS.FORM.SORT_ORDER_HINT' | translate }}</mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.sortOrder" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>{{ 'LICENSE_PLANS.FORM.DESCRIPTION' | translate }}</mat-label>
+          <textarea matInput formControlName="description" rows="3" [maxlength]="limits.descriptionMaxLength"></textarea>
+          <mat-hint align="end">{{ form.controls.description.value.length }}/{{ limits.descriptionMaxLength }}</mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.description" /></mat-error>
+        </mat-form-field>
+
+        <div class="checks full">
+          <mat-checkbox formControlName="isFree">{{ 'LICENSE_PLANS.FORM.IS_FREE' | translate }}</mat-checkbox>
+          <mat-checkbox formControlName="isActive">{{ 'LICENSE_PLANS.FORM.IS_ACTIVE' | translate }}</mat-checkbox>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'LICENSE_PLANS.FORM.PRICE' | translate }}</mat-label>
+          <input matInput type="number" formControlName="price" min="0" step="0.01" />
+          @if (form.controls.isFree.value) {
+            <mat-hint>{{ 'LICENSE_PLANS.FORM.FREE_PRICE_HINT' | translate }}</mat-hint>
+          }
+          <mat-error><app-fit-field-error [control]="form.controls.price" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'LICENSE_PLANS.FORM.CURRENCY' | translate }}</mat-label>
+          <mat-select formControlName="priceCurrencyId">
+            @for (currency of currencies; track currency.id) {
+              <mat-option [value]="currency.id">{{ currency.code }} – {{ currency.name }}</mat-option>
+            }
+          </mat-select>
+          <mat-hint>{{ 'LICENSE_PLANS.FORM.CURRENCY_HINT' | translate }}</mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.priceCurrencyId" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'LICENSE_PLANS.FORM.DURATION' | translate }}</mat-label>
+          <input matInput type="number" formControlName="durationDays" [min]="limits.minDurationDays" [max]="limits.maxDurationDays" step="1" />
+          <span matTextSuffix>{{ 'LICENSE_PLANS.DAYS_SUFFIX' | translate }}</span>
+          <mat-error><app-fit-field-error [control]="form.controls.durationDays" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'LICENSE_PLANS.FORM.MAX_POSTS' | translate }}</mat-label>
+          <input matInput type="number" formControlName="maxActiveJobPosts" min="1" step="1" />
+          <mat-hint>{{ 'LICENSE_PLANS.FORM.MAX_POSTS_HINT' | translate }}</mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.maxActiveJobPosts" /></mat-error>
+        </mat-form-field>
+
+        <div class="form-actions full">
+          <a mat-button routerLink="/admin/license-plans">{{ 'COMMON.CANCEL' | translate }}</a>
+          <button mat-raised-button color="primary" type="submit" [disabled]="isLoading">
+            @if (isLoading) {
+              <mat-spinner diameter="18"></mat-spinner>
+            } @else {
+              <mat-icon>save</mat-icon>
+            }
+            {{ 'COMMON.SAVE' | translate }}
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</div>

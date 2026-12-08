@@ -2,6 +2,8 @@ namespace Market.Application.Modules.Finance.Currencies.Queries.List;
 
 public sealed class ListCurrenciesQueryDto
 {
+    /// <summary>For forms that store a currency by Id (e.g. the price currency of a license plan).</summary>
+    public required int Id { get; init; }
     public required string Code { get; init; }
     public required string Name { get; init; }
     public required string Symbol { get; init; }

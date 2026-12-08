@@ -174,12 +174,47 @@
     },
     "MENU": {
       "HOME": "Home",
+      "LICENSE_PLANS": "License plans",
       "LOGOUT": "Logout"
     }
   },
   "ADMIN_HOME": {
     "TITLE": "Work in progress",
     "TEXT": "The admin panel is being rebuilt for GATS. Companies, team members and licenses will be managed here."
+  },
+  "LICENSE_PLANS": {
+    "TITLE": "License plans",
+    "SEARCH": "Search by name",
+    "ACTIVE": "Active",
+    "INACTIVE": "Inactive",
+    "FILTER_PRICE": "Price",
+    "FREE": "Free",
+    "PAID": "Paid",
+    "NEW": "New plan",
+    "ADD_TITLE": "New license plan",
+    "EDIT_TITLE": "Edit license plan",
+    "NO_DATA": "No plans match the filters.",
+    "DAYS": "{{days}} days",
+    "DAYS_SUFFIX": "days",
+    "UNLIMITED": "Unlimited",
+    "SAVED": "License plan saved.",
+    "DELETED": "License plan deleted.",
+    "DELETE_CONFIRM": "Delete the plan \"{{name}}\"? Companies will no longer be able to buy it. To only stop selling it, deactivate it instead.",
+    "FORM": {
+      "NAME": "Name",
+      "DESCRIPTION": "Description",
+      "PRICE": "Price",
+      "CURRENCY": "Price currency",
+      "CURRENCY_HINT": "Companies can pay in another currency, converted at payment.",
+      "DURATION": "Duration",
+      "MAX_POSTS": "Active job posts",
+      "MAX_POSTS_HINT": "Empty = unlimited",
+      "IS_FREE": "Free plan (trial, once per company)",
+      "IS_ACTIVE": "Active (can be bought)",
+      "SORT_ORDER": "Order",
+      "SORT_ORDER_HINT": "Smaller first on the plans page",
+      "FREE_PRICE_HINT": "A free plan always costs 0."
+    }
   },
   "COMPANY": {
     "TITLE": "Company",

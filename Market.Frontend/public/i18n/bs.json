@@ -174,12 +174,47 @@
     },
     "MENU": {
       "HOME": "Početna",
+      "LICENSE_PLANS": "Planovi licenci",
       "LOGOUT": "Odjava"
     }
   },
   "ADMIN_HOME": {
     "TITLE": "Radovi u toku",
     "TEXT": "Admin panel se prilagođava za GATS. Ovdje će se upravljati firmama, članovima timova i licencama."
+  },
+  "LICENSE_PLANS": {
+    "TITLE": "Planovi licenci",
+    "SEARCH": "Pretraga po nazivu",
+    "ACTIVE": "Aktivni",
+    "INACTIVE": "Neaktivni",
+    "FILTER_PRICE": "Cijena",
+    "FREE": "Besplatan",
+    "PAID": "Plaćeni",
+    "NEW": "Novi plan",
+    "ADD_TITLE": "Novi plan licence",
+    "EDIT_TITLE": "Izmjena plana licence",
+    "NO_DATA": "Nema planova za odabrane filtere.",
+    "DAYS": "{{days}} dana",
+    "DAYS_SUFFIX": "dana",
+    "UNLIMITED": "Neograničeno",
+    "SAVED": "Plan licence je sačuvan.",
+    "DELETED": "Plan licence je obrisan.",
+    "DELETE_CONFIRM": "Obrisati plan \"{{name}}\"? Firme ga više neće moći kupiti. Ako ga samo želite skloniti iz prodaje, deaktivirajte ga.",
+    "FORM": {
+      "NAME": "Naziv",
+      "DESCRIPTION": "Opis",
+      "PRICE": "Cijena",
+      "CURRENCY": "Valuta cijene",
+      "CURRENCY_HINT": "Firme mogu platiti i u drugoj valuti, preračunato pri plaćanju.",
+      "DURATION": "Trajanje",
+      "MAX_POSTS": "Aktivnih oglasa",
+      "MAX_POSTS_HINT": "Prazno = neograničeno",
+      "IS_FREE": "Besplatan plan (probni, jednom po firmi)",
+      "IS_ACTIVE": "Aktivan (može se kupiti)",
+      "SORT_ORDER": "Redoslijed",
+      "SORT_ORDER_HINT": "Manji broj je prvi na stranici planova",
+      "FREE_PRICE_HINT": "Besplatan plan uvijek košta 0."
+    }
   },
   "COMPANY": {
     "TITLE": "Firma",

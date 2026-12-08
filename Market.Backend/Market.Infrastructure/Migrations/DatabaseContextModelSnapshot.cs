@@ -523,6 +523,126 @@ namespace Market.Infrastructure.Migrations
                     b.ToTable("RefreshTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Licensing.LicensePlanEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("DurationDays")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsFree")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("MaxActiveJobPosts")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("PriceCurrencyId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.HasIndex("PriceCurrencyId");
+
+                    b.ToTable("LicensePlans", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Probni period: jedan oglas, jednom po firmi.",
+                            DurationDays = 14,
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsFree = true,
+                            MaxActiveJobPosts = 1,
+                            Name = "Free",
+                            Price = 0m,
+                            PriceCurrencyId = 2,
+                            SortOrder = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Za male firme: do 5 aktivnih oglasa.",
+                            DurationDays = 30,
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsFree = false,
+                            MaxActiveJobPosts = 5,
+                            Name = "Basic",
+                            Price = 50m,
+                            PriceCurrencyId = 2,
+                            SortOrder = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Za firme koje stalno zapošljavaju: do 20 aktivnih oglasa.",
+                            DurationDays = 30,
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsFree = false,
+                            MaxActiveJobPosts = 20,
+                            Name = "Pro",
+                            Price = 100m,
+                            PriceCurrencyId = 2,
+                            SortOrder = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Bez ograničenja broja aktivnih oglasa.",
+                            DurationDays = 30,
+                            IsActive = true,
+                            IsDeleted = false,
+                            IsFree = false,
+                            Name = "Unlimited",
+                            Price = 250m,
+                            PriceCurrencyId = 2,
+                            SortOrder = 4
+                        });
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Lookups.CityEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -1255,6 +1375,17 @@ namespace Market.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Market.Domain.Entities.Licensing.LicensePlanEntity", b =>
+                {
+                    b.HasOne("Market.Domain.Entities.Finance.CurrencyEntity", "PriceCurrency")
+                        .WithMany()
+                        .HasForeignKey("PriceCurrencyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("PriceCurrency");
                 });
 
             modelBuilder.Entity("Market.Domain.Entities.Companies.CompanyEntity", b =>

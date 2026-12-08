@@ -1,0 +1,72 @@
+@use '../admin-page';
+
+.container {
+  @include admin-page.container;
+}
+
+.header-card {
+  @include admin-page.header-card;
+}
+
+.table-card {
+  @include admin-page.table-card;
+}
+
+.state {
+  @include admin-page.state;
+}
+
+.search-field {
+  width: 220px;
+}
+
+.filter-field {
+  width: 150px;
+}
+
+table {
+  transition: opacity 0.2s ease;
+
+  &.loading {
+    opacity: 0.5;
+  }
+}
+
+.name {
+  font-weight: 600;
+}
+
+.badge {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+
+  &.free {
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+}
+
+.icon-active {
+  color: #66bb6a;
+}
+
+.icon-inactive {
+  color: #ef5350;
+}
+
+.error-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #c62828;
+}
+
+.no-data {
+  padding: 32px;
+  text-align: center;
+  color: admin-page.$text-secondary;
+}

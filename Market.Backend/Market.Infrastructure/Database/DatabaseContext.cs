@@ -1,6 +1,7 @@
 ﻿using Market.Application.Abstractions;
 using Market.Infrastructure.Common;
 using Market.Domain.Entities.Finance;
+using Market.Domain.Entities.Licensing;
 using Market.Domain.Entities.Lookups;
 
 namespace Market.Infrastructure.Database;
@@ -23,6 +24,8 @@ public partial class DatabaseContext : DbContext, IAppDbContext
 
     public DbSet<CompanyEntity> Companies => Set<CompanyEntity>();
     public DbSet<CompanyMemberEntity> CompanyMembers => Set<CompanyMemberEntity>();
+
+    public DbSet<LicensePlanEntity> LicensePlans => Set<LicensePlanEntity>();
 
     private readonly TimeProvider _clock;
     private readonly TenantContext? _tenant;

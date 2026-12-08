@@ -55,6 +55,8 @@ Svaki folder predstavlja jedan backend kontroler:
 | `auth/` | `/api/auth` | prijava (`login`), obnova tokena (`refresh`), odjava (`logout`), registracija (`register`), zaboravljena i nova lozinka (`forgot-password`, `reset-password`), profil (`me`) i promjena lozinke (`change-password`) |
 | `currencies/` | `/Currencies` | valute i kursevi: lista valuta, konverzija iznosa te (Admin) lista, unos i brisanje kurseva i osvježavanje kurseva iz vanjskog izvora |
 | `lookups/` | `/Lookups` | all lookup lists for dropdowns and filters (cities, industries, job categories, employment types, seniority levels, work modes), anonymous |
+| `companies/` | `/Companies` | company registration (anonymous), the user's companies, switching the active company, reading and (Owner) updating the active company |
+| `license-plans/` | `/LicensePlans` | (Admin) license plans: list with paging and filters, details, create, update, delete |
 
 ---
 
