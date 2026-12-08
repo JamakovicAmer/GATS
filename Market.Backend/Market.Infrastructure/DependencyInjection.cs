@@ -27,8 +27,14 @@ public static class DependencyInjection
             .ValidateOnStart();
 
         // DbContext: InMemory for automated integration tests; SQL Server otherwise
+        // Multi-tenancy: the company of the request (set after the membership check) and the write guard
+        services.AddScoped<TenantContext>();
+        services.AddScoped<TenantSaveChangesInterceptor>();
+
         services.AddDbContext<DatabaseContext>((sp, options) =>
         {
+            options.AddInterceptors(sp.GetRequiredService<TenantSaveChangesInterceptor>());
+
             if (env.IsIntegrationTests())
             {
                 options.UseInMemoryDatabase("IntegrationTestsDb");
