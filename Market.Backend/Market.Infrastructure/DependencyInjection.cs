@@ -52,6 +52,7 @@ public static class DependencyInjection
         // HttpContext accessor + current user
         services.AddHttpContextAccessor();
         services.AddScoped<IAppCurrentUser, AppCurrentUser>();
+        services.AddScoped<ICurrentTenantService, CurrentTenantService>();
 
         // TimeProvider (if used in handlers/services)
         services.AddSingleton<TimeProvider>(TimeProvider.System);

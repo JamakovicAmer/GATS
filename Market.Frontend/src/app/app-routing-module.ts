@@ -11,6 +11,13 @@ const routes: Routes = [
       import('./modules/admin/admin-module').then(m => m.AdminModule)
   },
   {
+    path: 'company',
+    canActivate: [myAuthGuard],
+    data: myAuthData({ requireCompany: true }),
+    loadChildren: () =>
+      import('./modules/company/company-module').then(m => m.CompanyModule)
+  },
+  {
     path: 'auth',
     loadChildren: () =>
       import('./modules/auth/auth-module').then(m => m.AuthModule)

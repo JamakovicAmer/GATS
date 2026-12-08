@@ -68,6 +68,7 @@ public class CompanyEntity : BaseEntity
     {
         public const int NameMaxLength = 150;
         public const int SlugMaxLength = 150;
+        public const int DescriptionMaxLength = 4000;
         public const int MissionMaxLength = 1000;
         public const int VisionMaxLength = 1000;
         public const int WebsiteMaxLength = 300;
@@ -78,5 +79,6 @@ public class CompanyEntity : BaseEntity
         public const int SocialUrlMaxLength = 300;
         public const int MinEmployeeCount = 1;
         public const int MaxEmployeeCount = 1_000_000;
+        public const int MinFoundedYear = 1800;
     }
 }

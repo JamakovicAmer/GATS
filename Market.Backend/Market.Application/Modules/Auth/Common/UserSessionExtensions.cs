@@ -8,16 +8,24 @@ public static class UserSessionExtensions
 {
     /// <summary>
     /// Issues a new access/refresh token pair for <paramref name="user"/> and adds the refresh token
-    /// (its HASH only) to the context. Used by login, refresh, register and change password.
+    /// (its HASH only) to the context. Used by login, refresh, register, change password and company switch.
     /// The user must already have an Id (a new user is saved first), because the access token contains it.
+    /// <para>
+    /// The token is issued for the user's active company (see <see cref="ResolveActiveCompanyAsync"/>),
+    /// and <c>ActiveCompanyId</c> is updated on the tracked user, so the handler's SaveChanges stores it.
+    /// </para>
     /// </summary>
-    public static JwtTokenPair StartSession(
+    public static async Task<JwtTokenPair> StartSessionAsync(
         this IAppDbContext ctx,
         IJwtTokenService jwt,
         MarketUserEntity user,
+        CancellationToken ct,
         string? fingerprint = null)
     {
-        var tokens = jwt.IssueTokens(user);
+        var activeCompany = await ctx.ResolveActiveCompanyAsync(user, ct);
+        user.ActiveCompanyId = activeCompany?.CompanyId;
+
+        var tokens = jwt.IssueTokens(user, activeCompany);
 
         ctx.RefreshTokens.Add(new RefreshTokenEntity
         {
@@ -28,6 +36,27 @@ public static class UserSessionExtensions
         });
 
         return tokens;
+    }
+
+    /// <summary>
+    /// The company the token is issued for: the remembered <c>ActiveCompanyId</c> if the user is still an active member
+    /// of that active company, otherwise the company the user joined first. Null for users without a company.
+    /// </summary>
+    public static async Task<ActiveCompanyInfo?> ResolveActiveCompanyAsync(
+        this IAppDbContext ctx,
+        MarketUserEntity user,
+        CancellationToken ct)
+    {
+        var memberships = await ctx.CompanyMembers
+            .AsNoTracking()
+            .Where(m => m.UserId == user.Id && m.IsActive && m.Company!.IsActive)
+            .OrderBy(m => m.JoinedAtUtc)
+            .ThenBy(m => m.CompanyId)
+            .Select(m => new ActiveCompanyInfo(m.CompanyId, m.Role))
+            .ToListAsync(ct);
+
+        return memberships.FirstOrDefault(m => m.CompanyId == user.ActiveCompanyId)
+            ?? memberships.FirstOrDefault();
     }
 
     /// <summary>

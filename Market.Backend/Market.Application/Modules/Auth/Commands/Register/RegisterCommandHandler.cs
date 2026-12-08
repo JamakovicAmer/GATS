@@ -38,7 +38,7 @@ public sealed class RegisterCommandHandler(
         await ctx.SaveChangesAsync(ct);
 
         // The user is logged in right away, like after login
-        var tokens = ctx.StartSession(jwt, user);
+        var tokens = await ctx.StartSessionAsync(jwt, user, ct);
         await ctx.SaveChangesAsync(ct);
 
         return new RegisterCommandDto

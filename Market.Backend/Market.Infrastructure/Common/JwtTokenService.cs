@@ -1,5 +1,6 @@
 ﻿using Market.Application.Abstractions;
 using Market.Application.Common;
+using Market.Shared.Constants;
 using Market.Shared.Options;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
@@ -20,7 +21,7 @@ public sealed class JwtTokenService : IJwtTokenService
         _time = time ?? throw new ArgumentNullException(nameof(time));
     }
 
-    public JwtTokenPair IssueTokens(MarketUserEntity user)
+    public JwtTokenPair IssueTokens(MarketUserEntity user, ActiveCompanyInfo? activeCompany = null)
     {
         // Now from TimeProvider (consistent with the rest of the app)
         var nowInstant = _time.GetUtcNow();
@@ -39,6 +40,12 @@ public sealed class JwtTokenService : IJwtTokenService
             new(JwtRegisteredClaimNames.Iat, ToUnixTimeSeconds(nowInstant).ToString(), ClaimValueTypes.Integer64),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString("N"))
         };
+
+        if (activeCompany is not null)
+        {
+            claims.Add(new(AppClaimTypes.CompanyId, activeCompany.CompanyId.ToString()));
+            claims.Add(new(AppClaimTypes.CompanyRole, activeCompany.Role.ToString()));
+        }
 
         // --- Signature ---
         var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.Key));

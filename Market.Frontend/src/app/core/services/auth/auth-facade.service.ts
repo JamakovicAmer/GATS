@@ -19,6 +19,8 @@ import {
 
 import { CompaniesApiService } from '../../../api-services/companies/companies-api.service';
 import {
+  CompanyRole,
+  parseCompanyRole,
   RegisterCompanyCommand,
   RegisterCompanyCommandDto
 } from '../../../api-services/companies/companies-api.model';
@@ -58,6 +60,8 @@ export class AuthFacadeService {
   /** computed signali nad current userom */
   isAuthenticated = computed(() => !!this._currentUser());
   isAdmin = computed(() => this._currentUser()?.isAdmin ?? false);
+  hasCompany = computed(() => this._currentUser()?.companyId != null);
+  companyRole = computed<CompanyRole | null>(() => this._currentUser()?.companyRole ?? null);
 
   /** Istek access tokena (ms od epohe), iz JWT "exp" claima. */
   private accessTokenExpiresAtMs: number | null = null;
@@ -108,6 +112,21 @@ export class AuthFacadeService {
         this.storage.saveLogin(response);
         this.decodeAndSetUser(response.accessToken);
       })
+    );
+  }
+
+  /**
+   * Makes another company of the user active. The server returns new tokens for that company
+   * (and revokes the current refresh token), so they are stored like after login.
+   */
+  switchCompany(companyId: number): Observable<void> {
+    const refreshToken = this.storage.getRefreshToken() ?? '';
+    return this.companiesApi.switch({ companyId, refreshToken }).pipe(
+      tap((response: LoginCommandDto) => {
+        this.storage.saveLogin(response);
+        this.decodeAndSetUser(response.accessToken);
+      }),
+      map(() => void 0)
     );
   }
 
@@ -235,6 +254,8 @@ export class AuthFacadeService {
         userId: Number(payload.sub),
         email: payload.email,
         isAdmin: payload.is_admin === 'true',
+        companyId: payload.company_id ? Number(payload.company_id) : null,
+        companyRole: parseCompanyRole(payload.company_role),
         tokenVersion: Number(payload.ver),
       };
 

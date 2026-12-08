@@ -1,0 +1,101 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav mode="side" opened class="sidenav">
+    <div class="sidebar-header">
+      <div class="user-info">
+        <div class="user-avatar">
+          <mat-icon>business</mat-icon>
+        </div>
+        <div class="user-details">
+          <div class="company-name">{{ activeCompany?.name ?? ('COMPANY.TITLE' | translate) }}</div>
+          <div class="user-email">{{ auth.currentUser()?.email }}</div>
+          <div class="user-role">
+            @switch (auth.companyRole()) {
+              @case (CompanyRole.Owner) {
+                <mat-chip class="role-chip owner">
+                  <mat-icon>verified_user</mat-icon>
+                  {{ 'COMPANY.ROLES.OWNER' | translate }}
+                </mat-chip>
+              }
+              @case (CompanyRole.Recruiter) {
+                <mat-chip class="role-chip recruiter">
+                  <mat-icon>person_search</mat-icon>
+                  {{ 'COMPANY.ROLES.RECRUITER' | translate }}
+                </mat-chip>
+              }
+              @case (CompanyRole.Viewer) {
+                <mat-chip class="role-chip viewer">
+                  <mat-icon>visibility</mat-icon>
+                  {{ 'COMPANY.ROLES.VIEWER' | translate }}
+                </mat-chip>
+              }
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="language-selector">
+        <button mat-icon-button [matMenuTriggerFor]="langMenu" class="lang-button">
+          <span class="flag-icon">{{ getCurrentLanguage()?.flag }}</span>
+          <mat-icon>arrow_drop_down</mat-icon>
+        </button>
+
+        <mat-menu #langMenu="matMenu">
+          @for (lang of languages; track lang.code) {
+            <button mat-menu-item (click)="switchLanguage(lang.code)" [class.active-lang]="currentLang === lang.code">
+              <span class="flag-icon">{{ lang.flag }}</span>
+              <span>{{ lang.name }}</span>
+              @if (currentLang === lang.code) {
+                <mat-icon class="check-icon">check</mat-icon>
+              }
+            </button>
+          }
+        </mat-menu>
+      </div>
+    </div>
+
+    <!-- company switcher: only for members of more than one company -->
+    @if (companies.length > 1) {
+      <div class="company-switcher">
+        <button mat-stroked-button type="button" [matMenuTriggerFor]="companyMenu" [disabled]="isSwitching">
+          <mat-icon>swap_horiz</mat-icon>
+          {{ 'COMPANY.SWITCH' | translate }}
+        </button>
+        <mat-menu #companyMenu="matMenu">
+          @for (company of companies; track company.companyId) {
+            <button mat-menu-item (click)="switchCompany(company)" [class.active-lang]="company.isActive">
+              <mat-icon>business</mat-icon>
+              <span>{{ company.name }}</span>
+              @if (company.isActive) {
+                <mat-icon class="check-icon">check</mat-icon>
+              }
+            </button>
+          }
+        </mat-menu>
+      </div>
+    }
+
+    <mat-nav-list>
+      <a mat-list-item routerLink="/company" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>{{ 'COMPANY.MENU.HOME' | translate }}</span>
+      </a>
+      <a mat-list-item routerLink="/company/info" routerLinkActive="active">
+        <mat-icon matListItemIcon>business</mat-icon>
+        <span matListItemTitle>{{ 'COMPANY.MENU.INFO' | translate }}</span>
+      </a>
+      <a mat-list-item routerLink="/company/profile" routerLinkActive="active">
+        <mat-icon matListItemIcon>manage_accounts</mat-icon>
+        <span matListItemTitle>{{ 'COMPANY.MENU.PROFILE' | translate }}</span>
+      </a>
+
+      <a mat-list-item routerLink="/auth/logout" routerLinkActive="active" class="logout-item">
+        <mat-icon matListItemIcon>logout</mat-icon>
+        <span matListItemTitle>{{ 'COMPANY.MENU.LOGOUT' | translate }}</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="main-content">
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

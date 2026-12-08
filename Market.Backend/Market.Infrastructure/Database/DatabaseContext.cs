@@ -1,5 +1,4 @@
 ﻿using Market.Application.Abstractions;
-using Market.Domain.Entities.Companies;
 using Market.Domain.Entities.Finance;
 using Market.Domain.Entities.Lookups;
 
