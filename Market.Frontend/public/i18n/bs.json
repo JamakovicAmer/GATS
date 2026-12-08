@@ -124,6 +124,7 @@
       "LOGIN": "Prijava",
       "CONVERTER": "Konvertor valuta",
       "MY_PROFILE": "Moj profil",
+      "MY_COMPANY": "Moja firma",
       "ADMIN_PANEL": "Admin panel",
       "LOGOUT": "Odjava"
     }
@@ -179,6 +180,40 @@
   "ADMIN_HOME": {
     "TITLE": "Radovi u toku",
     "TEXT": "Admin panel se prilagođava za GATS. Ovdje će se upravljati firmama, članovima timova i licencama."
+  },
+  "COMPANY": {
+    "TITLE": "Firma",
+    "SWITCH": "Promijeni firmu",
+    "SWITCHED": "Aktivna firma: {{name}}",
+    "ROLES": {
+      "OWNER": "Vlasnik",
+      "RECRUITER": "Regruter",
+      "VIEWER": "Posmatrač"
+    },
+    "MENU": {
+      "HOME": "Početna",
+      "INFO": "Podaci o firmi",
+      "PROFILE": "Moj profil",
+      "LOGOUT": "Odjava"
+    },
+    "HOME": {
+      "TITLE": "Dobrodošli",
+      "TEXT": "Ovo je radni prostor vaše firme. Ovdje ćete upravljati oglasima, prijavama, timom i licencama.",
+      "OWNER": "Kao vlasnik možete mijenjati podatke firme, upravljati timom i kupovati licence.",
+      "RECRUITER": "Kao regruter radite s oglasima i prijavama.",
+      "VIEWER": "Kao posmatrač vidite oglase i prijave, ali ih ne možete mijenjati."
+    },
+    "INFO": {
+      "TITLE": "Podaci o firmi",
+      "SLUG": "Javni link: /companies/{{slug}}",
+      "NAME_HINT": "Promjena naziva ne mijenja javni link.",
+      "READ_ONLY": "Samo vlasnik firme može mijenjati ove podatke.",
+      "FOUNDED_YEAR": "Godina osnivanja",
+      "DESCRIPTION": "Opis",
+      "MISSION": "Misija",
+      "VISION": "Vizija",
+      "SAVED": "Podaci o firmi su sačuvani."
+    }
   },
   "COMMON": {
     "YES": "Da",

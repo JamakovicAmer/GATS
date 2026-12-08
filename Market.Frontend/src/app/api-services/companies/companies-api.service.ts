@@ -2,11 +2,19 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { RegisterCompanyCommand, RegisterCompanyCommandDto } from './companies-api.model';
+import { LoginCommandDto } from '../auth/auth-api.model';
+import {
+  GetCurrentCompanyQueryDto,
+  GetMyCompaniesQueryDto,
+  RegisterCompanyCommand,
+  RegisterCompanyCommandDto,
+  SwitchCompanyCommand,
+  UpdateCurrentCompanyCommand
+} from './companies-api.model';
 
 /**
- * Companies (tenants). To register a company use AuthFacadeService.registerCompany(),
- * which also logs the owner in.
+ * Companies (tenants). Calls that change tokens (register, switch) are used through AuthFacadeService,
+ * which also stores the new tokens.
  */
 @Injectable({
   providedIn: 'root'
@@ -20,5 +28,33 @@ export class CompaniesApiService {
    */
   register(payload: RegisterCompanyCommand): Observable<RegisterCompanyCommandDto> {
     return this.http.post<RegisterCompanyCommandDto>(`${this.baseUrl}/register`, payload);
+  }
+
+  /**
+   * GET /Companies/my – companies of the current user (company switcher)
+   */
+  getMy(): Observable<GetMyCompaniesQueryDto[]> {
+    return this.http.get<GetMyCompaniesQueryDto[]>(`${this.baseUrl}/my`);
+  }
+
+  /**
+   * POST /Companies/switch → new tokens for another company of the user
+   */
+  switch(payload: SwitchCompanyCommand): Observable<LoginCommandDto> {
+    return this.http.post<LoginCommandDto>(`${this.baseUrl}/switch`, payload);
+  }
+
+  /**
+   * GET /Companies/current – the active company (any member)
+   */
+  getCurrent(): Observable<GetCurrentCompanyQueryDto> {
+    return this.http.get<GetCurrentCompanyQueryDto>(`${this.baseUrl}/current`);
+  }
+
+  /**
+   * PUT /Companies/current – Owner only (others get 403)
+   */
+  updateCurrent(payload: UpdateCurrentCompanyCommand): Observable<void> {
+    return this.http.put<void>(`${this.baseUrl}/current`, payload);
   }
 }

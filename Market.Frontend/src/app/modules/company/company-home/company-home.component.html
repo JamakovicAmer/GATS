@@ -1,0 +1,25 @@
+<div class="company-home">
+  <mat-card class="home-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="avatar-icon">dashboard</mat-icon>
+      <mat-card-title>{{ 'COMPANY.HOME.TITLE' | translate }}</mat-card-title>
+      <mat-card-subtitle>{{ currentUser.currentUser()?.email }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p>{{ 'COMPANY.HOME.TEXT' | translate }}</p>
+      @switch (currentUser.companyRole()) {
+        @case (CompanyRole.Owner) { <p>{{ 'COMPANY.HOME.OWNER' | translate }}</p> }
+        @case (CompanyRole.Recruiter) { <p>{{ 'COMPANY.HOME.RECRUITER' | translate }}</p> }
+        @case (CompanyRole.Viewer) { <p>{{ 'COMPANY.HOME.VIEWER' | translate }}</p> }
+      }
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <a mat-flat-button routerLink="/company/info">
+        <mat-icon>business</mat-icon>
+        {{ 'COMPANY.MENU.INFO' | translate }}
+      </a>
+    </mat-card-actions>
+  </mat-card>
+</div>

@@ -124,6 +124,7 @@
       "LOGIN": "Log in",
       "CONVERTER": "Currency converter",
       "MY_PROFILE": "My profile",
+      "MY_COMPANY": "My company",
       "ADMIN_PANEL": "Admin panel",
       "LOGOUT": "Log out"
     }
@@ -179,6 +180,40 @@
   "ADMIN_HOME": {
     "TITLE": "Work in progress",
     "TEXT": "The admin panel is being rebuilt for GATS. Companies, team members and licenses will be managed here."
+  },
+  "COMPANY": {
+    "TITLE": "Company",
+    "SWITCH": "Switch company",
+    "SWITCHED": "Active company: {{name}}",
+    "ROLES": {
+      "OWNER": "Owner",
+      "RECRUITER": "Recruiter",
+      "VIEWER": "Viewer"
+    },
+    "MENU": {
+      "HOME": "Home",
+      "INFO": "Company data",
+      "PROFILE": "My profile",
+      "LOGOUT": "Log out"
+    },
+    "HOME": {
+      "TITLE": "Welcome",
+      "TEXT": "This is the work area of your company. Job posts, applications, the team and licenses will be managed here.",
+      "OWNER": "As the owner you can change the company data, manage the team and buy licenses.",
+      "RECRUITER": "As a recruiter you work with job posts and applications.",
+      "VIEWER": "As a viewer you can see job posts and applications, but not change them."
+    },
+    "INFO": {
+      "TITLE": "Company data",
+      "SLUG": "Public link: /companies/{{slug}}",
+      "NAME_HINT": "Changing the name does not change the public link.",
+      "READ_ONLY": "Only the company owner can change these data.",
+      "FOUNDED_YEAR": "Founded (year)",
+      "DESCRIPTION": "Description",
+      "MISSION": "Mission",
+      "VISION": "Vision",
+      "SAVED": "Company data saved."
+    }
   },
   "COMMON": {
     "YES": "Yes",
