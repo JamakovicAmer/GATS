@@ -70,10 +70,15 @@ Ako HTTPS certifikat ne radi, pokrenite backend s profilom `http` i u `src/envir
 |---|---|---|
 | `admin@market.local` | `Admin123!` | platform administrator (`/admin`) |
 | `nina.bijedic@email.com`, `iris.memic@email.com`, `azra.smajic@email.com` | `Customer123!` | users without a platform role |
+| `vlasnik@neretvasoft.local` | `Company123!` | Owner, Neretva Soft d.o.o. (`/company`) |
+| `regruter@neretvasoft.local` | `Company123!` | Recruiter, Neretva Soft d.o.o.; Viewer, Bosna Logistika d.o.o. (company switcher) |
+| `posmatrac@neretvasoft.local` | `Company123!` | Viewer, Neretva Soft d.o.o. |
+| `vlasnik@bosnalogistika.local` | `Company123!` | Owner, Bosna Logistika d.o.o. |
+| `regruter@bosnalogistika.local` | `Company123!` | Recruiter, Bosna Logistika d.o.o. |
 | `string` | `string` | za Swagger |
 | `test` | `test123` | za testove |
 
-Administrator nakon prijave ide na `/admin`, svi ostali na `/client`. Roles inside a company (Owner, Recruiter, Viewer) are stored per company membership, not on the user; demo company users come with the companies (#7). Novi kupac se može registrovati na `/auth/register` (odmah je prijavljen). Lozinka mora imati najmanje 8 znakova, bar jedno slovo i jednu cifru.
+Administrator nakon prijave ide na `/admin`, članovi firme na `/company`, svi ostali na `/client`. Roles inside a company (Owner, Recruiter, Viewer) are stored per company membership, not on the user; a user in several companies switches the active company in the sidebar. Novi kupac se može registrovati na `/auth/register` (odmah je prijavljen). Lozinka mora imati najmanje 8 znakova, bar jedno slovo i jednu cifru.
 
 ## Okruženja (environments)
 

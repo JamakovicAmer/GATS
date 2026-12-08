@@ -15,6 +15,16 @@ public class CustomWebApplicationFactory<TProgram> : WebApplicationFactory<Progr
     public const string AdminEmail = "admin@market.local";
     public const string AdminPassword = "Admin123!";
 
+    // Seeded demo companies and their users (see DynamicDataSeeder.SeedCompaniesAsync)
+    public const string CompanyUserPassword = "Company123!";
+    public const string NeretvaSlug = "neretva-soft-d-o-o";
+    public const string BosnaSlug = "bosna-logistika-d-o-o";
+    public const string NeretvaOwnerEmail = "vlasnik@neretvasoft.local";
+    public const string NeretvaRecruiterEmail = "regruter@neretvasoft.local"; // also Viewer in Bosna Logistika
+    public const string NeretvaViewerEmail = "posmatrac@neretvasoft.local";
+    public const string BosnaOwnerEmail = "vlasnik@bosnalogistika.local";
+    public const string BosnaRecruiterEmail = "regruter@bosnalogistika.local";
+
     /// <summary>
     /// JWT signing key used only by integration tests. appsettings.json has an empty key on purpose
     /// (the real key comes from appsettings.Development.json or the environment), so tests supply their own.
