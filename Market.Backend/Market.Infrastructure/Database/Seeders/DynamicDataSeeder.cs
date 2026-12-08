@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Market.Domain.Entities.Companies;
 using Market.Domain.Entities.Finance;
 using Market.Domain.Entities.Identity;
 
@@ -17,13 +18,131 @@ public static class DynamicDataSeeder
         // or EnsureCreated (in-memory database in tests) before seeding.
 
         await SeedUsersAsync(context);
+        await SeedCompaniesAsync(context);
         await SeedExchangeRatesAsync(context);
+    }
+
+    /// <summary>Password of every demo company user.</summary>
+    public const string CompanyUserPassword = "Company123!";
+
+    /// <summary>
+    /// Two demo companies with a user for every company role:
+    /// <list type="bullet">
+    /// <item>Neretva Soft (Mostar): Owner, Recruiter, Viewer,</item>
+    /// <item>Bosna Logistika (Sarajevo): Owner, Recruiter, and the Neretva Soft recruiter as Viewer –
+    /// a user in two companies, to show the company switcher.</item>
+    /// </list>
+    /// Each company is added only if its slug does not exist yet; existing users (by email) are reused.
+    /// The context has no current company here, so every membership names its company itself.
+    /// </summary>
+    private static async Task SeedCompaniesAsync(DatabaseContext context)
+    {
+        var hasher = new PasswordHasher<MarketUserEntity>();
+        var it = await context.Industries.FirstAsync(i => i.Name == "Information technology");
+        var logistics = await context.Industries.FirstAsync(i => i.Name == "Logistics and transport");
+        var mostar = await context.Cities.FirstAsync(c => c.Name == "Mostar");
+        var sarajevo = await context.Cities.FirstAsync(c => c.Name == "Sarajevo");
+
+        async Task<MarketUserEntity> UserAsync(string firstname, string lastname, string email, string phone)
+        {
+            var existing = await context.Users.FirstOrDefaultAsync(u => u.Email == email);
+            if (existing is not null)
+                return existing;
+
+            var user = new MarketUserEntity
+            {
+                Firstname = firstname,
+                Lastname = lastname,
+                Email = email,
+                Phone = phone,
+                PasswordHash = hasher.HashPassword(null!, CompanyUserPassword),
+                IsAdmin = false,
+                IsEnabled = true
+            };
+            context.Users.Add(user);
+            return user;
+        }
+
+        var neretvaOwner = await UserAsync("Amer", "Buza", "vlasnik@neretvasoft.local", "+387 61 111 001");
+        var neretvaRecruiter = await UserAsync("Amar", "Sehic", "regruter@neretvasoft.local", "+387 61 111 002");
+        var neretvaViewer = await UserAsync("Armin", "Ihtijarevic", "posmatrac@neretvasoft.local", "+387 61 111 003");
+        var bosnaOwner = await UserAsync("Amar", "Jamakovic", "vlasnik@bosnalogistika.local", "+387 62 222 001");
+        var bosnaRecruiter = await UserAsync("Armin", "Buza", "regruter@bosnalogistika.local", "+387 62 222 002");
+
+        await AddCompanyAsync(context, new CompanyEntity
+        {
+            Name = "Neretva Soft d.o.o.",
+            Slug = "neretva-soft-d-o-o",
+            Description = "Razvijamo web i mobilne aplikacije za klijente iz regije i EU.",
+            Mission = "Kvalitetan softver isporučen na vrijeme.",
+            Vision = "Najpoželjniji IT poslodavac u Hercegovini.",
+            IndustryId = it.Id,
+            EmployeeCount = 45,
+            FoundedYear = 2014,
+            Website = "https://neretvasoft.local",
+            Email = "info@neretvasoft.local",
+            Phone = "+387 36 100 200",
+            Address = "Kneza Domagoja 12",
+            CityId = mostar.Id,
+            IsActive = true
+        },
+        [(neretvaOwner, CompanyRole.Owner), (neretvaRecruiter, CompanyRole.Recruiter), (neretvaViewer, CompanyRole.Viewer)]);
+
+        await AddCompanyAsync(context, new CompanyEntity
+        {
+            Name = "Bosna Logistika d.o.o.",
+            Slug = "bosna-logistika-d-o-o",
+            Description = "Međunarodni drumski transport i skladištenje.",
+            Mission = "Sigurna i tačna isporuka robe.",
+            Vision = "Vodeća logistička firma u BiH.",
+            IndustryId = logistics.Id,
+            EmployeeCount = 120,
+            FoundedYear = 2005,
+            Website = "https://bosnalogistika.local",
+            Email = "kontakt@bosnalogistika.local",
+            Phone = "+387 33 300 400",
+            Address = "Džemala Bijedića 160",
+            CityId = sarajevo.Id,
+            IsActive = true
+        },
+        [(bosnaOwner, CompanyRole.Owner), (bosnaRecruiter, CompanyRole.Recruiter), (neretvaRecruiter, CompanyRole.Viewer)]);
+    }
+
+    /// <summary>
+    /// Adds the company with its members (employee codes 0001, 0002... in the given order), unless the slug exists.
+    /// </summary>
+    private static async Task AddCompanyAsync(
+        DatabaseContext context,
+        CompanyEntity company,
+        (MarketUserEntity User, CompanyRole Role)[] members)
+    {
+        // deleted companies count too: a slug is never reused
+        if (await context.Companies.IgnoreQueryFilters().AnyAsync(c => c.Slug == company.Slug))
+            return;
+
+        var joinedAtUtc = DateTime.UtcNow.AddDays(-60);
+        for (var i = 0; i < members.Length; i++)
+        {
+            company.Members.Add(new CompanyMemberEntity
+            {
+                User = members[i].User,
+                Role = members[i].Role,
+                EmployeeCode = (i + 1).ToString("0000"),
+                // a few minutes apart: the first company a user joined is the default active one
+                JoinedAtUtc = joinedAtUtc.AddMinutes(i),
+                IsActive = true
+            });
+        }
+
+        context.Companies.Add(company);
+        await context.SaveChangesAsync();
+        Console.WriteLine($"✅ Dynamic seed: company \"{company.Name}\" with {members.Length} members added.");
     }
 
     /// <summary>
     /// Creates demo users if there are none yet.
     /// IsAdmin and IsEnabled are set explicitly (IsEnabled has no default value in the database).
-    /// Company owners, recruiters and viewers are added with the companies (#7).
+    /// Company owners, recruiters and viewers are added with the companies (see SeedCompaniesAsync).
     /// </summary>
     private static async Task SeedUsersAsync(DatabaseContext context)
     {
