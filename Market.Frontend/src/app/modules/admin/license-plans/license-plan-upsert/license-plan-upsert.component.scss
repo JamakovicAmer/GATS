@@ -1,0 +1,47 @@
+@use '../../admin-page';
+
+.container {
+  @include admin-page.container(900px);
+}
+
+.header-card {
+  @include admin-page.header-card;
+}
+
+.section-card {
+  @include admin-page.section-card;
+}
+
+.error-banner {
+  @include admin-page.error-banner;
+}
+
+.state {
+  @include admin-page.state;
+}
+
+.plan-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.checks {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}

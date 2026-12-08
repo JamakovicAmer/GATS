@@ -10,6 +10,7 @@ import { PageResult } from '../../core/models/paging/page-result';
  * Corresponds to: ListCurrenciesQueryDto.cs
  */
 export interface ListCurrenciesQueryDto {
+  id: number;
   /** ISO 4217, npr. "BAM", "EUR" */
   code: string;
   name: string;

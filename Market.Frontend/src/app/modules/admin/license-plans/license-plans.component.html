@@ -1,0 +1,131 @@
+<div class="container">
+  <div class="header-card">
+    <div class="title-section">
+      <div class="title-icon"><mat-icon>workspace_premium</mat-icon></div>
+      <h1>{{ 'LICENSE_PLANS.TITLE' | translate }}</h1>
+    </div>
+
+    <div class="actions">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+        <mat-label>{{ 'LICENSE_PLANS.SEARCH' | translate }}</mat-label>
+        <input matInput type="search" [formControl]="searchControl" autocomplete="off" />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+        <mat-label>{{ 'COMMON.STATUS' | translate }}</mat-label>
+        <mat-select [formControl]="activeControl">
+          <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+          <mat-option [value]="true">{{ 'LICENSE_PLANS.ACTIVE' | translate }}</mat-option>
+          <mat-option [value]="false">{{ 'LICENSE_PLANS.INACTIVE' | translate }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+        <mat-label>{{ 'LICENSE_PLANS.FILTER_PRICE' | translate }}</mat-label>
+        <mat-select [formControl]="freeControl">
+          <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+          <mat-option [value]="true">{{ 'LICENSE_PLANS.FREE' | translate }}</mat-option>
+          <mat-option [value]="false">{{ 'LICENSE_PLANS.PAID' | translate }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <a mat-raised-button color="primary" routerLink="/admin/license-plans/add">
+        <mat-icon>add</mat-icon>
+        {{ 'LICENSE_PLANS.NEW' | translate }}
+      </a>
+    </div>
+  </div>
+
+  @if (isLoading && items.length === 0) {
+    <app-fit-table-skeleton [rows]="4" [columns]="6" [showActions]="true" />
+  } @else if (errorMessage) {
+    <div class="state">
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <button mat-stroked-button color="primary" type="button" (click)="loadPagedData()">
+        <mat-icon>refresh</mat-icon>
+        {{ 'COMMON.RETRY' | translate }}
+      </button>
+    </div>
+  } @else {
+    <div class="table-card">
+      <table mat-table [dataSource]="items" [class.loading]="isLoading">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>{{ 'LICENSE_PLANS.FORM.NAME' | translate }}</th>
+          <td mat-cell *matCellDef="let plan">
+            <span class="name">{{ plan.name }}</span>
+            @if (plan.isFree) {
+              <span class="badge free">{{ 'LICENSE_PLANS.FREE' | translate }}</span>
+            }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="price">
+          <th mat-header-cell *matHeaderCellDef>{{ 'LICENSE_PLANS.FORM.PRICE' | translate }}</th>
+          <td mat-cell *matCellDef="let plan">{{ plan.price | number: '1.2-2' }} {{ plan.priceCurrencyCode }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="duration">
+          <th mat-header-cell *matHeaderCellDef>{{ 'LICENSE_PLANS.FORM.DURATION' | translate }}</th>
+          <td mat-cell *matCellDef="let plan">{{ 'LICENSE_PLANS.DAYS' | translate: { days: plan.durationDays } }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="maxPosts">
+          <th mat-header-cell *matHeaderCellDef>{{ 'LICENSE_PLANS.FORM.MAX_POSTS' | translate }}</th>
+          <td mat-cell *matCellDef="let plan">
+            {{ plan.maxActiveJobPosts ?? ('LICENSE_PLANS.UNLIMITED' | translate) }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="isActive">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.STATUS' | translate }}</th>
+          <td mat-cell *matCellDef="let plan">
+            <mat-icon [class.icon-active]="plan.isActive" [class.icon-inactive]="!plan.isActive">
+              {{ plan.isActive ? 'check_circle' : 'cancel' }}
+            </mat-icon>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="sortOrder">
+          <th mat-header-cell *matHeaderCellDef>{{ 'LICENSE_PLANS.FORM.SORT_ORDER' | translate }}</th>
+          <td mat-cell *matCellDef="let plan">{{ plan.sortOrder }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</th>
+          <td mat-cell *matCellDef="let plan">
+            <a
+              mat-icon-button
+              color="primary"
+              [routerLink]="['/admin/license-plans', plan.id, 'edit']"
+              [matTooltip]="'COMMON.EDIT' | translate"
+            >
+              <mat-icon>edit</mat-icon>
+            </a>
+            <button
+              mat-icon-button
+              color="warn"
+              type="button"
+              (click)="onDelete(plan)"
+              [matTooltip]="'COMMON.DELETE' | translate"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+            {{ 'LICENSE_PLANS.NO_DATA' | translate }}
+          </td>
+        </tr>
+      </table>
+
+      <app-fit-paginator-bar [vm]="this" />
+    </div>
+  }
+</div>
