@@ -14,6 +14,7 @@ public sealed class ListCurrenciesQueryHandler(IAppDbContext ctx, TimeProvider t
             .ThenBy(c => c.Code)
             .Select(c => new
             {
+                c.Id,
                 c.Code,
                 c.Name,
                 c.Symbol,
@@ -33,6 +34,7 @@ public sealed class ListCurrenciesQueryHandler(IAppDbContext ctx, TimeProvider t
         return currencies
             .Select(c => new ListCurrenciesQueryDto
             {
+                Id = c.Id,
                 Code = c.Code,
                 Name = c.Name,
                 Symbol = c.Symbol,
