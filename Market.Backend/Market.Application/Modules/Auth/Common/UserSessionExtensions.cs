@@ -47,7 +47,9 @@ public static class UserSessionExtensions
         MarketUserEntity user,
         CancellationToken ct)
     {
+        // The user's memberships in all companies, so the tenant filter is switched off
         var memberships = await ctx.CompanyMembers
+            .IgnoreQueryFilters([QueryFilters.Tenant])
             .AsNoTracking()
             .Where(m => m.UserId == user.Id && m.IsActive && m.Company!.IsActive)
             .OrderBy(m => m.JoinedAtUtc)

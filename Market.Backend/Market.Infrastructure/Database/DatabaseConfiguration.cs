@@ -1,4 +1,5 @@
-﻿using Market.Domain.Common;
+﻿using Market.Application.Common;
+using Market.Domain.Common;
 using Market.Infrastructure.Database.Seeders;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using System.Linq.Expressions;
@@ -61,25 +62,45 @@ public partial class DatabaseContext
         // učitaj sve konfiguracije iz Infrastructure.Database.Configurations
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(DatabaseContext).Assembly);
 
-        ApplyGlobalFielters(modelBuilder);
+        ApplyGlobalFilters(modelBuilder);
 
         StaticDataSeeder.Seed(modelBuilder); // static data
     }
 
-    private void ApplyGlobalFielters(ModelBuilder modelBuilder)
+    /// <summary>
+    /// Named global filters (EF Core 10), so a query can switch off one of them (see QueryFilters):
+    /// <list type="bullet">
+    /// <item>SoftDelete on every BaseEntity: <c>e.IsDeleted == false</c>,</item>
+    /// <item>Tenant on every ITenantEntity: <c>e.CompanyId == CurrentCompanyId</c>. Without a confirmed company
+    /// CurrentCompanyId is null and the comparison is false, so nothing is visible ("fail closed").</item>
+    /// </list>
+    /// </summary>
+    private void ApplyGlobalFilters(ModelBuilder modelBuilder)
     {
-        // Apply a global filter to all entities inheriting from BaseEntity
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())
         {
-            if (typeof(BaseEntity).IsAssignableFrom(entityType.ClrType))
-            {
-                var parameter = Expression.Parameter(entityType.ClrType, "e");
-                var prop = Expression.Property(parameter, nameof(BaseEntity.IsDeleted));
-                var compare = Expression.Equal(prop, Expression.Constant(false));
-                var lambda = Expression.Lambda(compare, parameter);
+            var clrType = entityType.ClrType;
+            var parameter = Expression.Parameter(clrType, "e");
 
-                modelBuilder.Entity(entityType.ClrType)
-                            .HasQueryFilter(lambda);
+            if (typeof(BaseEntity).IsAssignableFrom(clrType))
+            {
+                var isDeleted = Expression.Property(parameter, nameof(BaseEntity.IsDeleted));
+                var notDeleted = Expression.Equal(isDeleted, Expression.Constant(false));
+
+                modelBuilder.Entity(clrType)
+                    .HasQueryFilter(QueryFilters.SoftDelete, Expression.Lambda(notDeleted, parameter));
+            }
+
+            if (typeof(ITenantEntity).IsAssignableFrom(clrType))
+            {
+                // (int?)e.CompanyId == this.CurrentCompanyId – "this" makes EF read the value per query
+                var companyId = Expression.Convert(
+                    Expression.Property(parameter, nameof(ITenantEntity.CompanyId)), typeof(int?));
+                var current = Expression.Property(Expression.Constant(this), nameof(CurrentCompanyId));
+                var sameCompany = Expression.Equal(companyId, current);
+
+                modelBuilder.Entity(clrType)
+                    .HasQueryFilter(QueryFilters.Tenant, Expression.Lambda(sameCompany, parameter));
             }
         }
     }

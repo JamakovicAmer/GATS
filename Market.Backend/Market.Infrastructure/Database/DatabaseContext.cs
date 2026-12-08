@@ -1,4 +1,5 @@
 ﻿using Market.Application.Abstractions;
+using Market.Infrastructure.Common;
 using Market.Domain.Entities.Finance;
 using Market.Domain.Entities.Lookups;
 
@@ -24,8 +25,22 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<CompanyMemberEntity> CompanyMembers => Set<CompanyMemberEntity>();
 
     private readonly TimeProvider _clock;
-    public DatabaseContext(DbContextOptions<DatabaseContext> options, TimeProvider clock) : base(options)
+    private readonly TenantContext? _tenant;
+
+    /// <param name="tenant">
+    /// Current company of the request (registered as scoped). Null only when the context is created by hand
+    /// (unit tests): then no tenant data is visible, exactly as in a request without a confirmed company.
+    /// </param>
+    public DatabaseContext(DbContextOptions<DatabaseContext> options, TimeProvider clock, TenantContext? tenant = null)
+        : base(options)
     {
         _clock = clock;
+        _tenant = tenant;
     }
+
+    /// <summary>
+    /// Company whose rows the tenant query filter shows. Read by EF on every query (not cached in the model),
+    /// so one model serves all companies.
+    /// </summary>
+    public int? CurrentCompanyId => _tenant?.CompanyId;
 }

@@ -15,7 +15,8 @@ public sealed class SwitchCompanyCommandHandler(
         var userId = currentUser.UserId ?? throw new MarketUnauthorizedException("Korisnik nije prijavljen.");
 
         // 404 instead of 403: a user must not learn which company Ids exist
-        var isMember = await ctx.CompanyMembers.AnyAsync(
+        // Another company than the active one, so the tenant filter is switched off
+        var isMember = await ctx.CompanyMembers.IgnoreQueryFilters([QueryFilters.Tenant]).AnyAsync(
             m => m.CompanyId == request.CompanyId && m.UserId == userId && m.IsActive && m.Company!.IsActive, ct);
         if (!isMember)
             throw new MarketNotFoundException("Firma nije pronađena među vašim firmama.");

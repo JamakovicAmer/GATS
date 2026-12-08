@@ -11,7 +11,9 @@ public sealed class GetMyCompaniesQueryHandler(
         var userId = currentUser.UserId ?? throw new MarketUnauthorizedException("Korisnik nije prijavljen.");
         var activeCompanyId = tenant.CompanyId;
 
+        // Memberships of the user in all companies, so the tenant filter is switched off
         return await ctx.CompanyMembers
+            .IgnoreQueryFilters([QueryFilters.Tenant])
             .AsNoTracking()
             .Where(m => m.UserId == userId && m.IsActive && m.Company!.IsActive)
             .OrderBy(m => m.Company!.Name)

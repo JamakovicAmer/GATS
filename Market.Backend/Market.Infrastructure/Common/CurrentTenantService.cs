@@ -1,4 +1,5 @@
 using Market.Application.Abstractions;
+using Market.Application.Common;
 using Market.Application.Common.Exceptions;
 using Market.Infrastructure.Database;
 using Market.Shared.Constants;
@@ -14,7 +15,8 @@ namespace Market.Infrastructure.Common;
 public sealed class CurrentTenantService(
     IHttpContextAccessor httpContextAccessor,
     IAppCurrentUser currentUser,
-    DatabaseContext db)
+    DatabaseContext db,
+    TenantContext tenantContext)
     : ICurrentTenantService
 {
     private bool _loaded;
@@ -35,7 +37,9 @@ public sealed class CurrentTenantService(
 
         if (companyId is not null && userId is not null)
         {
+            // The tenant filter is not set yet (it is set below), so it is switched off for this one query
             _membership = await db.CompanyMembers
+                .IgnoreQueryFilters([QueryFilters.Tenant])
                 .AsNoTracking()
                 .Where(m => m.CompanyId == companyId
                             && m.UserId == userId
@@ -44,6 +48,10 @@ public sealed class CurrentTenantService(
                 .Select(m => new TenantMembership(m.CompanyId, m.UserId, m.Id, m.Role))
                 .FirstOrDefaultAsync(ct);
         }
+
+        // From now on queries of this request see the data of this company only
+        if (_membership is not null)
+            tenantContext.Set(_membership.CompanyId);
 
         _loaded = true;
         return _membership;
