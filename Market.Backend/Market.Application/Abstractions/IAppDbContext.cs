@@ -1,4 +1,5 @@
 ﻿using Market.Domain.Entities.Finance;
+using Market.Domain.Entities.Licensing;
 using Market.Domain.Entities.Lookups;
 
 namespace Market.Application.Abstractions;
@@ -22,6 +23,8 @@ public interface IAppDbContext
 
     DbSet<CompanyEntity> Companies { get; }
     DbSet<CompanyMemberEntity> CompanyMembers { get; }
+
+    DbSet<LicensePlanEntity> LicensePlans { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

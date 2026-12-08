@@ -1,4 +1,5 @@
 ﻿using Market.Domain.Entities.Finance;
+using Market.Domain.Entities.Licensing;
 using Market.Domain.Entities.Lookups;
 
 namespace Market.Infrastructure.Database.Seeders;
@@ -17,6 +18,42 @@ public static class StaticDataSeeder
     {
         SeedCurrencies(modelBuilder);
         SeedLookups(modelBuilder);
+        SeedLicensePlans(modelBuilder);
+    }
+
+    /// <summary>
+    /// License plans from the approved topic, priced in EUR (currency Id 2). Production data: companies can buy
+    /// them right after deployment; the administrator can change or add plans later.
+    /// </summary>
+    private static void SeedLicensePlans(ModelBuilder modelBuilder)
+    {
+        const int eur = 2;
+
+        modelBuilder.Entity<LicensePlanEntity>().HasData(
+            new LicensePlanEntity
+            {
+                Id = 1, Name = "Free", Description = "Probni period: jedan oglas, jednom po firmi.",
+                Price = 0m, PriceCurrencyId = eur, DurationDays = 14, MaxActiveJobPosts = 1,
+                IsFree = true, IsActive = true, SortOrder = 1, CreatedAtUtc = SeedDateUtc
+            },
+            new LicensePlanEntity
+            {
+                Id = 2, Name = "Basic", Description = "Za male firme: do 5 aktivnih oglasa.",
+                Price = 50m, PriceCurrencyId = eur, DurationDays = 30, MaxActiveJobPosts = 5,
+                IsFree = false, IsActive = true, SortOrder = 2, CreatedAtUtc = SeedDateUtc
+            },
+            new LicensePlanEntity
+            {
+                Id = 3, Name = "Pro", Description = "Za firme koje stalno zapošljavaju: do 20 aktivnih oglasa.",
+                Price = 100m, PriceCurrencyId = eur, DurationDays = 30, MaxActiveJobPosts = 20,
+                IsFree = false, IsActive = true, SortOrder = 3, CreatedAtUtc = SeedDateUtc
+            },
+            new LicensePlanEntity
+            {
+                Id = 4, Name = "Unlimited", Description = "Bez ograničenja broja aktivnih oglasa.",
+                Price = 250m, PriceCurrencyId = eur, DurationDays = 30, MaxActiveJobPosts = null,
+                IsFree = false, IsActive = true, SortOrder = 4, CreatedAtUtc = SeedDateUtc
+            });
     }
 
     /// <summary>
