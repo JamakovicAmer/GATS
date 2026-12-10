@@ -263,6 +263,7 @@
       "UNLIMITED_POSTS": "Neograničen broj aktivnih oglasa",
       "CHOOSE": "Odaberi",
       "CHOSEN": "Odabrano",
+      "FREE_USED": "Već iskorišteno",
       "NO_PLANS": "Trenutno nema dostupnih planova."
     },
     "CURRENT": {
@@ -281,7 +282,12 @@
       "PAY": "Plati {{amount}} {{currency}}",
       "CONFIRM_TITLE": "Potvrda plaćanja",
       "CONFIRM_MESSAGE": "Platiti {{amount}} {{currency}} za plan \"{{plan}}\"? Plaćanje je simulirano i licenca je odmah aktivna.",
-      "PAID": "Plaćanje je uspješno (referenca {{reference}}). Licenca je aktivna."
+      "PAID": "Plaćanje je uspješno (referenca {{reference}}). Licenca je aktivna.",
+      "FREE_NOTE": "Besplatan plan je probni period: nema plaćanja, a svaka firma ga može aktivirati samo jednom.",
+      "ACTIVATE_FREE": "Aktiviraj besplatno",
+      "FREE_CONFIRM_TITLE": "Aktivacija besplatnog plana",
+      "FREE_CONFIRM_MESSAGE": "Aktivirati plan \"{{plan}}\" na {{days}} dana? Svaka firma to može uraditi samo jednom.",
+      "FREE_ACTIVATED": "Besplatan plan je aktivan."
     }
   },
   "COMMON": {

@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
+  ActivateFreeLicenseCommandDto,
   GetCurrentLicenseQueryDto,
   ListLicenseOffersQueryDto,
   PurchaseLicenseCommand,
@@ -33,5 +34,10 @@ export class LicensesApiService {
   /** POST /Licenses/purchase → 201 (simulated payment) */
   purchase(payload: PurchaseLicenseCommand): Observable<PurchaseLicenseCommandDto> {
     return this.http.post<PurchaseLicenseCommandDto>(`${this.baseUrl}/purchase`, payload);
+  }
+
+  /** POST /Licenses/activate-free → 201 (trial, once per company, no payment) */
+  activateFree(): Observable<ActivateFreeLicenseCommandDto> {
+    return this.http.post<ActivateFreeLicenseCommandDto>(`${this.baseUrl}/activate-free`, null);
   }
 }
