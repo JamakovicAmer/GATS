@@ -6,6 +6,7 @@ import { AccountModule } from '../account/account-module';
 import { CompanyLayoutComponent } from './company-layout/company-layout.component';
 import { CompanyHomeComponent } from './company-home/company-home.component';
 import { CompanyInfoComponent } from './company-info/company-info.component';
+import { LicensePlansPageComponent } from './license-plans/license-plans-page.component';
 
 /**
  * Company area (/company/...): pages for members of the active company.
@@ -15,7 +16,8 @@ import { CompanyInfoComponent } from './company-info/company-info.component';
   declarations: [
     CompanyLayoutComponent,
     CompanyHomeComponent,
-    CompanyInfoComponent
+    CompanyInfoComponent,
+    LicensePlansPageComponent
   ],
   imports: [
     SharedModule,
