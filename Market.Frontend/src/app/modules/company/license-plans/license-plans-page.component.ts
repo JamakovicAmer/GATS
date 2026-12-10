@@ -44,6 +44,8 @@ export class LicensePlansPageComponent implements OnInit {
 
   /** valid license of the company; while there is one, no other plan can be bought */
   currentLicense: CurrentLicenseDto | null = null;
+  /** the free plan can be activated only once per company */
+  freePlanUsed = false;
   isPaying = false;
 
   offers: ListLicenseOffersQueryDto | null = null;
@@ -95,7 +97,10 @@ export class LicensePlansPageComponent implements OnInit {
       .getCurrent()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (result) => (this.currentLicense = result.license),
+        next: (result) => {
+          this.currentLicense = result.license;
+          this.freePlanUsed = result.freePlanUsed;
+        },
         error: (err) => this.toaster.error(getErrorMessage(err))
       });
   }
@@ -130,6 +135,38 @@ export class LicensePlansPageComponent implements OnInit {
           this.loadOffers();
         }
       });
+  }
+
+  /** Free plan: confirmation, then activation without payment. */
+  activateFree(plan: LicenseOfferDto): void {
+    this.dialogHelper
+      .confirm('LICENSES.CHECKOUT.FREE_CONFIRM_TITLE', 'LICENSES.CHECKOUT.FREE_CONFIRM_MESSAGE', {
+        plan: plan.name,
+        days: plan.durationDays
+      }, 'redeem')
+      .pipe(
+        filter((result) => result?.button === DialogButton.YES),
+        tap(() => (this.isPaying = true)),
+        switchMap(() => this.api.activateFree())
+      )
+      .subscribe({
+        next: () => {
+          this.isPaying = false;
+          this.toaster.success(this.translate.instant('LICENSES.CHECKOUT.FREE_ACTIVATED'));
+          this.loadCurrentLicense();
+          this.clearSelection();
+        },
+        error: (err) => {
+          this.isPaying = false;
+          this.toaster.error(getErrorMessage(err));
+          this.loadCurrentLicense();
+        }
+      });
+  }
+
+  /** Free plan already used, or a valid license exists: the plan cannot be chosen. */
+  canChoose(plan: LicenseOfferDto): boolean {
+    return !this.currentLicense && !(plan.isFree && this.freePlanUsed);
   }
 
   changeCurrency(currency: string): void {

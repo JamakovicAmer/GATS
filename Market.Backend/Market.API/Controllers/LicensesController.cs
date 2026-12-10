@@ -1,3 +1,4 @@
+using Market.Application.Modules.Licensing.Licenses.Commands.ActivateFree;
 using Market.Application.Modules.Licensing.Licenses.Commands.Purchase;
 using Market.Application.Modules.Licensing.Licenses.Queries.GetCurrent;
 using Market.Application.Modules.Licensing.Licenses.Queries.ListOffers;
@@ -51,6 +52,21 @@ public class LicensesController(ISender sender) : ControllerBase
     public async Task<ActionResult<PurchaseLicenseCommandDto>> Purchase(PurchaseLicenseCommand command, CancellationToken ct)
     {
         var result = await sender.Send(command, ct);
+        return CreatedAtAction(nameof(Current), null, result);
+    }
+
+    /// <summary>
+    /// Activates the free (trial) plan without payment, once per company.
+    /// Already used, or a valid license exists → 409.
+    /// </summary>
+    [HttpPost("activate-free")]
+    [Authorize(Policy = PolicyNames.CompanyOwner)]
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ActivateFreeLicenseCommandDto>> ActivateFree(CancellationToken ct)
+    {
+        var result = await sender.Send(new ActivateFreeLicenseCommand(), ct);
         return CreatedAtAction(nameof(Current), null, result);
     }
 }

@@ -32,11 +32,14 @@ public sealed class GetCurrentLicenseQueryHandler(IAppDbContext ctx, ICurrentTen
             })
             .FirstOrDefaultAsync(ct);
 
+        var freePlanUsed = await ctx.CompanyLicenses.AnyAsync(l => l.IsFree, ct);
+
         if (license is null)
-            return new GetCurrentLicenseQueryDto();
+            return new GetCurrentLicenseQueryDto { FreePlanUsed = freePlanUsed };
 
         return new GetCurrentLicenseQueryDto
         {
+            FreePlanUsed = freePlanUsed,
             License = new CurrentLicenseDto
             {
                 Id = license.Id,

@@ -41,6 +41,8 @@ export interface LicenseOfferDto {
 export interface GetCurrentLicenseQueryDto {
   /** null = no valid license, job posts cannot be published */
   license: CurrentLicenseDto | null;
+  /** the company already had the free plan (only once per company) */
+  freePlanUsed: boolean;
 }
 
 export interface CurrentLicenseDto {
@@ -72,6 +74,13 @@ export interface PurchaseLicenseCommand {
   currency: string;
   /** the amount the owner confirmed; if the price changed meanwhile the API returns 409 */
   expectedAmount: number;
+}
+
+/** Response of POST /Licenses/activate-free (201); already used or a valid license exists → 409 */
+export interface ActivateFreeLicenseCommandDto {
+  licenseId: number;
+  planName: string;
+  endsAtUtc: string;
 }
 
 /** Response of POST /Licenses/purchase (201) */

@@ -263,6 +263,7 @@
       "UNLIMITED_POSTS": "Unlimited active job posts",
       "CHOOSE": "Choose",
       "CHOSEN": "Chosen",
+      "FREE_USED": "Already used",
       "NO_PLANS": "No plans are available at the moment."
     },
     "CURRENT": {
@@ -281,7 +282,12 @@
       "PAY": "Pay {{amount}} {{currency}}",
       "CONFIRM_TITLE": "Confirm payment",
       "CONFIRM_MESSAGE": "Pay {{amount}} {{currency}} for the plan \"{{plan}}\"? The payment is simulated and the license is active at once.",
-      "PAID": "Payment successful (reference {{reference}}). The license is active."
+      "PAID": "Payment successful (reference {{reference}}). The license is active.",
+      "FREE_NOTE": "The free plan is a trial: no payment, and each company can activate it only once.",
+      "ACTIVATE_FREE": "Activate for free",
+      "FREE_CONFIRM_TITLE": "Activate the free plan",
+      "FREE_CONFIRM_MESSAGE": "Activate the plan \"{{plan}}\" for {{days}} days? Each company can do this only once.",
+      "FREE_ACTIVATED": "The free plan is active."
     }
   },
   "COMMON": {

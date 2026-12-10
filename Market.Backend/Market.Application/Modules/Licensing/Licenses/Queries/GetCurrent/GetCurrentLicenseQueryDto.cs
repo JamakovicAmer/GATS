@@ -4,6 +4,9 @@ public sealed class GetCurrentLicenseQueryDto
 {
     /// <summary>Null = the company has no valid license and cannot publish job posts.</summary>
     public CurrentLicenseDto? License { get; init; }
+
+    /// <summary>The company already had the free plan (it can be activated only once).</summary>
+    public required bool FreePlanUsed { get; init; }
 }
 
 public sealed class CurrentLicenseDto

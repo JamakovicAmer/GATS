@@ -578,6 +578,11 @@ namespace Market.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CompanyId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_CompanyLicenses_CompanyId_Free")
+                        .HasFilter("[IsFree] = 1 AND [IsDeleted] = 0");
+
                     b.HasIndex("LicensePlanId");
 
                     b.HasIndex("PlanCurrencyId");
