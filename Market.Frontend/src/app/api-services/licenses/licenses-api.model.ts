@@ -61,6 +61,24 @@ export interface CurrentLicenseDto {
   paidCurrency: string | null;
 }
 
+/**
+ * Response of GET /Licenses/current/refund-preview (owner); no valid license → 404
+ * Corresponds to: GetRefundPreviewQueryDto.cs
+ */
+export interface GetRefundPreviewQueryDto {
+  licenseId: number;
+  planName: string;
+  isFree: boolean;
+  totalDays: number;
+  /** whole unused days that are refunded (the current day counts as used) */
+  unusedDays: number;
+  paidAmount: number;
+  /** refund in the payment currency, rounded toward zero */
+  refundAmount: number;
+  /** null for a free license */
+  currency: string | null;
+}
+
 // === COMMANDS (WRITE) ===
 
 /**
@@ -92,4 +110,15 @@ export interface PurchaseLicenseCommandDto {
   amount: number;
   currency: string;
   endsAtUtc: string;
+}
+
+/** Response of POST /Licenses/current/cancel (owner); no valid license → 404 */
+export interface CancelLicenseCommandDto {
+  licenseId: number;
+  unusedDays: number;
+  /** 0 when nothing was paid or no whole day was left */
+  refundAmount: number;
+  currency: string | null;
+  /** e.g. "REF-20261206-1A2B3C4D"; null when there was no refund */
+  refundReference: string | null;
 }

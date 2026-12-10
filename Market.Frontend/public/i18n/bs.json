@@ -272,6 +272,14 @@
       "PAID": "plaćeno {{amount}} {{currency}}",
       "ONE_AT_A_TIME": "Firma ima jednu licencu u isto vrijeme. Za promjenu plana prvo otkažite trenutnu licencu."
     },
+    "CANCEL": {
+      "BUTTON": "Otkaži licencu",
+      "TITLE": "Otkazivanje licence",
+      "MESSAGE_REFUND": "Otkazati licencu \"{{plan}}\"? Neiskorišteno je {{days}} od {{total}} dana, pa će biti vraćeno {{amount}} {{currency}} u valuti u kojoj ste platili. Licenca prestaje odmah.",
+      "MESSAGE_NO_REFUND": "Otkazati licencu \"{{plan}}\"? Ništa neće biti vraćeno (besplatan plan ili nema cijelog neiskorištenog dana). Licenca prestaje odmah.",
+      "DONE": "Licenca je otkazana.",
+      "DONE_REFUND": "Licenca je otkazana. Vraćeno je {{amount}} {{currency}} (referenca {{reference}})."
+    },
     "CHECKOUT": {
       "TITLE": "Pregled prije plaćanja",
       "PLAN_PRICE": "Cijena plana",

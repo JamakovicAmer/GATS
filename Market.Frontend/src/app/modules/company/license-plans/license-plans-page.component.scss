@@ -194,3 +194,8 @@ $primary-blue: #4a90e2;
   flex-direction: column;
   gap: 4px;
 }
+
+.cancel-button {
+  margin-left: auto;
+  flex-shrink: 0;
+}

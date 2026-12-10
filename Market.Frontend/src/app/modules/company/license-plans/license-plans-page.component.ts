@@ -13,7 +13,7 @@ import { LicensesApiService } from '../../../api-services/licenses/licenses-api.
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
 import { currencyLabel } from '../../../core/locale/currency-label';
 import { ToasterService } from '../../../core/services/toaster.service';
-import { DialogButton } from '../../shared/models/dialog-config.model';
+import { DialogButton, DialogType } from '../../shared/models/dialog-config.model';
 import { DialogHelperService } from '../../shared/services/dialog-helper.service';
 
 /**
@@ -155,6 +155,61 @@ export class LicensePlansPageComponent implements OnInit {
           this.toaster.success(this.translate.instant('LICENSES.CHECKOUT.FREE_ACTIVATED'));
           this.loadCurrentLicense();
           this.clearSelection();
+        },
+        error: (err) => {
+          this.isPaying = false;
+          this.toaster.error(getErrorMessage(err));
+          this.loadCurrentLicense();
+        }
+      });
+  }
+
+  /**
+   * Cancel the current license: first the refund preview from the server (the same calculation as the
+   * cancellation), then a warning dialog with the amount, then the cancellation.
+   */
+  cancelLicense(): void {
+    this.isPaying = true;
+    this.api
+      .getRefundPreview()
+      .pipe(
+        switchMap((preview) => {
+          this.isPaying = false;
+          const messageKey = preview.refundAmount > 0
+            ? 'LICENSES.CANCEL.MESSAGE_REFUND'
+            : 'LICENSES.CANCEL.MESSAGE_NO_REFUND';
+          return this.dialogHelper.open({
+            type: DialogType.WARNING,
+            titleKey: 'LICENSES.CANCEL.TITLE',
+            messageKey,
+            messageParams: {
+              plan: preview.planName,
+              days: preview.unusedDays,
+              total: preview.totalDays,
+              amount: this.formatAmount(preview.refundAmount),
+              currency: currencyLabel(preview.currency)
+            },
+            icon: 'cancel',
+            buttons: [{ type: DialogButton.NO }, { type: DialogButton.YES, color: 'warn' }]
+          });
+        }),
+        filter((result) => result?.button === DialogButton.YES),
+        tap(() => (this.isPaying = true)),
+        switchMap(() => this.api.cancelCurrent())
+      )
+      .subscribe({
+        next: (result) => {
+          this.isPaying = false;
+          this.toaster.success(
+            result.refundReference
+              ? this.translate.instant('LICENSES.CANCEL.DONE_REFUND', {
+                  amount: this.formatAmount(result.refundAmount),
+                  currency: currencyLabel(result.currency),
+                  reference: result.refundReference
+                })
+              : this.translate.instant('LICENSES.CANCEL.DONE')
+          );
+          this.loadCurrentLicense();
         },
         error: (err) => {
           this.isPaying = false;

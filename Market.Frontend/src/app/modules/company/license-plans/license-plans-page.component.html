@@ -34,6 +34,10 @@
         </span>
         <span class="muted">{{ 'LICENSES.CURRENT.ONE_AT_A_TIME' | translate }}</span>
       </div>
+      <button mat-stroked-button color="warn" type="button" class="cancel-button" (click)="cancelLicense()" [disabled]="isPaying">
+        <mat-icon>cancel</mat-icon>
+        {{ 'LICENSES.CANCEL.BUTTON' | translate }}
+      </button>
     </mat-card>
   }
 
