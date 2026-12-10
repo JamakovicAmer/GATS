@@ -1,0 +1,135 @@
+<div class="plans-page">
+  <div class="page-header">
+    <h1 class="page-title">
+      <mat-icon>workspace_premium</mat-icon>
+      {{ 'LICENSES.PLANS.TITLE' | translate }}
+    </h1>
+
+    <!-- payment currency: prices are recalculated with the rate valid now -->
+    <mat-button-toggle-group
+      class="currency-toggle"
+      [value]="currency"
+      (change)="changeCurrency($event.value)"
+      [disabled]="isLoading"
+      [attr.aria-label]="'LICENSES.PLANS.CURRENCY' | translate"
+    >
+      @for (code of offers?.paymentCurrencies ?? ['BAM', 'EUR', 'USD']; track code) {
+        <mat-button-toggle [value]="code">{{ currencyLabel(code) }}</mat-button-toggle>
+      }
+    </mat-button-toggle-group>
+  </div>
+
+  <p class="subtitle">{{ 'LICENSES.PLANS.SUBTITLE' | translate }}</p>
+
+  @if (errorMessage) {
+    <mat-card appearance="outlined" class="state-card">
+      <mat-icon class="state-icon">error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <button mat-stroked-button color="primary" type="button" (click)="loadOffers()">
+        <mat-icon>refresh</mat-icon>
+        {{ 'COMMON.RETRY' | translate }}
+      </button>
+    </mat-card>
+  } @else if (!offers) {
+    <div class="state-card"><mat-spinner diameter="48"></mat-spinner></div>
+  } @else {
+    <div class="plans-grid" [class.loading]="isLoading">
+      @for (plan of offers.plans; track plan.id) {
+        <mat-card
+          appearance="outlined"
+          class="plan-card"
+          [class.selected]="plan.id === selectedPlanId"
+          [class.free]="plan.isFree"
+        >
+          <mat-card-header>
+            <mat-card-title>{{ plan.name }}</mat-card-title>
+            @if (plan.isFree) {
+              <mat-card-subtitle>{{ 'LICENSES.PLANS.TRIAL' | translate }}</mat-card-subtitle>
+            }
+          </mat-card-header>
+
+          <mat-card-content>
+            <div class="price">
+              <span class="amount">{{ plan.price | number: '1.2-2' }}</span>
+              <span class="currency">{{ currencyLabel(offers.currency) }}</span>
+            </div>
+            @if (!plan.isFree && plan.planCurrency !== offers.currency) {
+              <div class="original-price">
+                {{ 'LICENSES.PLANS.ORIGINAL_PRICE' | translate: { price: (plan.planPrice | number: '1.2-2'), currency: currencyLabel(plan.planCurrency) } }}
+              </div>
+            }
+
+            <ul class="features">
+              <li>
+                <mat-icon>schedule</mat-icon>
+                {{ 'LICENSES.PLANS.DURATION' | translate: { days: plan.durationDays } }}
+              </li>
+              <li>
+                <mat-icon>work</mat-icon>
+                @if (plan.maxActiveJobPosts == null) {
+                  {{ 'LICENSES.PLANS.UNLIMITED_POSTS' | translate }}
+                } @else {
+                  {{ 'LICENSES.PLANS.MAX_POSTS' | translate: { count: plan.maxActiveJobPosts } }}
+                }
+              </li>
+            </ul>
+
+            @if (plan.description) {
+              <p class="description">{{ plan.description }}</p>
+            }
+          </mat-card-content>
+
+          <mat-card-actions>
+            <button
+              mat-flat-button
+              color="primary"
+              type="button"
+              class="choose-button"
+              (click)="selectPlan(plan)"
+              [disabled]="plan.id === selectedPlanId"
+            >
+              {{ (plan.id === selectedPlanId ? 'LICENSES.PLANS.CHOSEN' : 'LICENSES.PLANS.CHOOSE') | translate }}
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      } @empty {
+        <p class="no-data">{{ 'LICENSES.PLANS.NO_PLANS' | translate }}</p>
+      }
+    </div>
+
+    <!-- summary of the chosen plan before payment -->
+    @if (selectedPlan; as plan) {
+      <mat-card appearance="outlined" class="summary-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar class="summary-icon">receipt_long</mat-icon>
+          <mat-card-title>{{ 'LICENSES.CHECKOUT.TITLE' | translate }}</mat-card-title>
+          <mat-card-subtitle>{{ plan.name }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <dl class="summary">
+            <dt>{{ 'LICENSES.CHECKOUT.PLAN_PRICE' | translate }}</dt>
+            <dd>{{ plan.planPrice | number: '1.2-2' }} {{ currencyLabel(plan.planCurrency) }}</dd>
+
+            <dt>{{ 'LICENSES.CHECKOUT.PAYMENT_CURRENCY' | translate }}</dt>
+            <dd>{{ currencyLabel(offers.currency) }}</dd>
+
+            @if (plan.planCurrency !== offers.currency) {
+              <dt>{{ 'LICENSES.CHECKOUT.RATE' | translate }}</dt>
+              <dd>
+                1 {{ currencyLabel(plan.planCurrency) }} = {{ plan.rate | number: '1.2-6' }} {{ currencyLabel(offers.currency) }}
+                <span class="muted">({{ plan.rateDateUtc | date: 'dd.MM.yyyy.' }})</span>
+              </dd>
+            }
+
+            <dt>{{ 'LICENSES.CHECKOUT.TOTAL' | translate }}</dt>
+            <dd class="total">{{ plan.price | number: '1.2-2' }} {{ currencyLabel(offers.currency) }}</dd>
+          </dl>
+          <p class="muted">{{ 'LICENSES.CHECKOUT.RATE_NOTE' | translate }}</p>
+        </mat-card-content>
+        <mat-card-actions align="end">
+          <button mat-button type="button" (click)="clearSelection()">{{ 'COMMON.CANCEL' | translate }}</button>
+        </mat-card-actions>
+      </mat-card>
+    }
+  }
+</div>

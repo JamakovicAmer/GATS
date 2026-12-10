@@ -83,6 +83,12 @@
         <mat-icon matListItemIcon>business</mat-icon>
         <span matListItemTitle>{{ 'COMPANY.MENU.INFO' | translate }}</span>
       </a>
+      @if (auth.companyRole() === CompanyRole.Owner) {
+        <a mat-list-item routerLink="/company/plans" routerLinkActive="active">
+          <mat-icon matListItemIcon>workspace_premium</mat-icon>
+          <span matListItemTitle>{{ 'COMPANY.MENU.PLANS' | translate }}</span>
+        </a>
+      }
       <a mat-list-item routerLink="/company/profile" routerLinkActive="active">
         <mat-icon matListItemIcon>manage_accounts</mat-icon>
         <span matListItemTitle>{{ 'COMPANY.MENU.PROFILE' | translate }}</span>

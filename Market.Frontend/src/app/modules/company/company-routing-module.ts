@@ -4,6 +4,9 @@ import { CompanyLayoutComponent } from './company-layout/company-layout.componen
 import { CompanyHomeComponent } from './company-home/company-home.component';
 import { CompanyInfoComponent } from './company-info/company-info.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
+import { LicensePlansPageComponent } from './license-plans/license-plans-page.component';
+import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
+import { CompanyRole } from '../../api-services/companies/companies-api.model';
 
 // Routes under /company (guard in app-routing-module.ts: user with an active company).
 // Pages for some roles only add myAuthGuard with myAuthData({ companyRoles: [...] }).
@@ -16,6 +19,13 @@ const routes: Routes = [
       // every member can see it; only the Owner can edit (the form is read-only for others)
       { path: 'info', component: CompanyInfoComponent },
       { path: 'profile', component: MyProfileComponent },
+      // licenses are managed by the owner only (the backend checks the role again)
+      {
+        path: 'plans',
+        component: LicensePlansPageComponent,
+        canActivate: [myAuthGuard],
+        data: myAuthData({ requireAuth: true, companyRoles: [CompanyRole.Owner] })
+      },
       { path: '**', redirectTo: '' }
     ]
   }

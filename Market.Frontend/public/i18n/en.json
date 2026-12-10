@@ -228,6 +228,7 @@
     "MENU": {
       "HOME": "Home",
       "INFO": "Company data",
+      "PLANS": "Plans and license",
       "PROFILE": "My profile",
       "LOGOUT": "Log out"
     },
@@ -248,6 +249,29 @@
       "MISSION": "Mission",
       "VISION": "Vision",
       "SAVED": "Company data saved."
+    }
+  },
+  "LICENSES": {
+    "PLANS": {
+      "TITLE": "Plans and license",
+      "SUBTITLE": "Choose a plan and the currency you want to pay in. Prices are converted at the current exchange rate.",
+      "CURRENCY": "Payment currency",
+      "TRIAL": "Trial, once per company",
+      "ORIGINAL_PRICE": "Plan price: {{price}} {{currency}}",
+      "DURATION": "{{days}} days",
+      "MAX_POSTS": "Up to {{count}} active job posts",
+      "UNLIMITED_POSTS": "Unlimited active job posts",
+      "CHOOSE": "Choose",
+      "CHOSEN": "Chosen",
+      "NO_PLANS": "No plans are available at the moment."
+    },
+    "CHECKOUT": {
+      "TITLE": "Summary before payment",
+      "PLAN_PRICE": "Plan price",
+      "PAYMENT_CURRENCY": "Payment currency",
+      "RATE": "Exchange rate",
+      "TOTAL": "Total",
+      "RATE_NOTE": "The amount is calculated again at payment with the rate valid at that moment; that rate is stored with the payment."
     }
   },
   "COMMON": {

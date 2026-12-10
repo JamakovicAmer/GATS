@@ -228,6 +228,7 @@
     "MENU": {
       "HOME": "Početna",
       "INFO": "Podaci o firmi",
+      "PLANS": "Planovi i licenca",
       "PROFILE": "Moj profil",
       "LOGOUT": "Odjava"
     },
@@ -248,6 +249,29 @@
       "MISSION": "Misija",
       "VISION": "Vizija",
       "SAVED": "Podaci o firmi su sačuvani."
+    }
+  },
+  "LICENSES": {
+    "PLANS": {
+      "TITLE": "Planovi i licenca",
+      "SUBTITLE": "Odaberite plan i valutu u kojoj želite platiti. Cijene su preračunate po trenutnom kursu.",
+      "CURRENCY": "Valuta plaćanja",
+      "TRIAL": "Probni, jednom po firmi",
+      "ORIGINAL_PRICE": "Cijena plana: {{price}} {{currency}}",
+      "DURATION": "{{days}} dana",
+      "MAX_POSTS": "Do {{count}} aktivnih oglasa",
+      "UNLIMITED_POSTS": "Neograničen broj aktivnih oglasa",
+      "CHOOSE": "Odaberi",
+      "CHOSEN": "Odabrano",
+      "NO_PLANS": "Trenutno nema dostupnih planova."
+    },
+    "CHECKOUT": {
+      "TITLE": "Pregled prije plaćanja",
+      "PLAN_PRICE": "Cijena plana",
+      "PAYMENT_CURRENCY": "Valuta plaćanja",
+      "RATE": "Kurs",
+      "TOTAL": "Ukupno",
+      "RATE_NOTE": "Iznos se pri plaćanju ponovo računa po kursu koji tada važi; taj kurs se čuva uz uplatu."
     }
   },
   "COMMON": {
