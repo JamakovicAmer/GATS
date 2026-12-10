@@ -1,7 +1,9 @@
 using Market.Application.Modules.Licensing.Licenses.Commands.ActivateFree;
+using Market.Application.Modules.Licensing.Licenses.Commands.Cancel;
 using Market.Application.Modules.Licensing.Licenses.Commands.Purchase;
 using Market.Application.Modules.Licensing.Licenses.Queries.GetCurrent;
 using Market.Application.Modules.Licensing.Licenses.Queries.ListOffers;
+using Market.Application.Modules.Licensing.Licenses.Queries.RefundPreview;
 using Market.Shared.Constants;
 using Market.Shared.Dtos;
 
@@ -68,5 +70,28 @@ public class LicensesController(ISender sender) : ControllerBase
     {
         var result = await sender.Send(new ActivateFreeLicenseCommand(), ct);
         return CreatedAtAction(nameof(Current), null, result);
+    }
+
+    /// <summary>
+    /// What the company would get back if it cancelled the current license now. No valid license → 404.
+    /// </summary>
+    [HttpGet("current/refund-preview")]
+    [Authorize(Policy = PolicyNames.CompanyOwner)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    public async Task<GetRefundPreviewQueryDto> RefundPreview(CancellationToken ct)
+    {
+        return await sender.Send(new GetRefundPreviewQuery(), ct);
+    }
+
+    /// <summary>
+    /// Cancels the current license and refunds the unused whole days in the original payment currency.
+    /// No valid license → 404.
+    /// </summary>
+    [HttpPost("current/cancel")]
+    [Authorize(Policy = PolicyNames.CompanyOwner)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    public async Task<CancelLicenseCommandDto> Cancel(CancellationToken ct)
+    {
+        return await sender.Send(new CancelLicenseCommand(), ct);
     }
 }

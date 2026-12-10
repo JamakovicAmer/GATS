@@ -272,6 +272,14 @@
       "PAID": "paid {{amount}} {{currency}}",
       "ONE_AT_A_TIME": "A company has one license at a time. To change the plan, cancel the current license first."
     },
+    "CANCEL": {
+      "BUTTON": "Cancel license",
+      "TITLE": "Cancel the license",
+      "MESSAGE_REFUND": "Cancel the license \"{{plan}}\"? {{days}} of {{total}} days are unused, so {{amount}} {{currency}} will be refunded in the currency you paid in. The license stops at once.",
+      "MESSAGE_NO_REFUND": "Cancel the license \"{{plan}}\"? Nothing will be refunded (free plan, or no whole unused day). The license stops at once.",
+      "DONE": "The license was cancelled.",
+      "DONE_REFUND": "The license was cancelled. Refunded {{amount}} {{currency}} (reference {{reference}})."
+    },
     "CHECKOUT": {
       "TITLE": "Summary before payment",
       "PLAN_PRICE": "Plan price",

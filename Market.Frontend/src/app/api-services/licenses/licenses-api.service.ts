@@ -4,7 +4,9 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
   ActivateFreeLicenseCommandDto,
+  CancelLicenseCommandDto,
   GetCurrentLicenseQueryDto,
+  GetRefundPreviewQueryDto,
   ListLicenseOffersQueryDto,
   PurchaseLicenseCommand,
   PurchaseLicenseCommandDto
@@ -39,5 +41,15 @@ export class LicensesApiService {
   /** POST /Licenses/activate-free → 201 (trial, once per company, no payment) */
   activateFree(): Observable<ActivateFreeLicenseCommandDto> {
     return this.http.post<ActivateFreeLicenseCommandDto>(`${this.baseUrl}/activate-free`, null);
+  }
+
+  /** GET /Licenses/current/refund-preview → what would be refunded if cancelled now */
+  getRefundPreview(): Observable<GetRefundPreviewQueryDto> {
+    return this.http.get<GetRefundPreviewQueryDto>(`${this.baseUrl}/current/refund-preview`);
+  }
+
+  /** POST /Licenses/current/cancel → cancels the current license and refunds unused days */
+  cancelCurrent(): Observable<CancelLicenseCommandDto> {
+    return this.http.post<CancelLicenseCommandDto>(`${this.baseUrl}/current/cancel`, null);
   }
 }

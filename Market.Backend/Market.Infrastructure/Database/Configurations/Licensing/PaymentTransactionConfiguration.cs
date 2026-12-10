@@ -51,6 +51,12 @@ public sealed class PaymentTransactionConfiguration : IEntityTypeConfiguration<P
             .OnDelete(DeleteBehavior.Restrict);
 
         builder
+            .HasOne(x => x.RelatedTransaction)
+            .WithMany()
+            .HasForeignKey(x => x.RelatedTransactionId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder
             .HasOne(x => x.CreatedByUser)
             .WithMany()
             .HasForeignKey(x => x.CreatedByUserId)

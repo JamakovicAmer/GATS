@@ -42,6 +42,10 @@ public class PaymentTransactionEntity : BaseEntity, ITenantEntity
     /// <summary>Reference of the simulated payment, e.g. "SIM-20261206-1A2B3C4D".</summary>
     public string Reference { get; set; } = string.Empty;
 
+    /// <summary>For a refund: the payment that is (partly) returned. Null for a payment.</summary>
+    public int? RelatedTransactionId { get; set; }
+    public PaymentTransactionEntity? RelatedTransaction { get; set; }
+
     /// <summary>Company member who made the transaction.</summary>
     public int CreatedByUserId { get; set; }
     public MarketUserEntity? CreatedByUser { get; set; }
