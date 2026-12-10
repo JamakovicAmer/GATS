@@ -169,3 +169,28 @@ $primary-blue: #4a90e2;
   text-align: center;
   color: rgba(0, 0, 0, 0.6);
 }
+
+.current-license {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  border-color: #66bb6a;
+  background: #f1f8e9;
+}
+
+.current-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+  color: #43a047;
+}
+
+.current-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

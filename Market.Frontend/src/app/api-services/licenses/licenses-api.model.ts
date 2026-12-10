@@ -33,3 +33,54 @@ export interface LicenseOfferDto {
   /** ISO (UTC), since when the applied rate is valid */
   rateDateUtc: string;
 }
+
+/**
+ * Response of GET /Licenses/current (every company member)
+ * Corresponds to: GetCurrentLicenseQueryDto.cs
+ */
+export interface GetCurrentLicenseQueryDto {
+  /** null = no valid license, job posts cannot be published */
+  license: CurrentLicenseDto | null;
+}
+
+export interface CurrentLicenseDto {
+  id: number;
+  licensePlanId: number;
+  planName: string;
+  isFree: boolean;
+  /** null = unlimited */
+  maxActiveJobPosts: number | null;
+  startsAtUtc: string;
+  endsAtUtc: string;
+  /** whole days left, rounded up */
+  daysLeft: number;
+  /** null for a free license */
+  paidAmount: number | null;
+  paidCurrency: string | null;
+}
+
+// === COMMANDS (WRITE) ===
+
+/**
+ * Body of POST /Licenses/purchase (owner) – simulated payment
+ * Corresponds to: PurchaseLicenseCommand.cs
+ * Already a valid license, a free plan or a changed price → 409.
+ */
+export interface PurchaseLicenseCommand {
+  licensePlanId: number;
+  /** BAM, EUR or USD */
+  currency: string;
+  /** the amount the owner confirmed; if the price changed meanwhile the API returns 409 */
+  expectedAmount: number;
+}
+
+/** Response of POST /Licenses/purchase (201) */
+export interface PurchaseLicenseCommandDto {
+  licenseId: number;
+  transactionId: number;
+  /** e.g. "SIM-20261206-1A2B3C4D" */
+  reference: string;
+  amount: number;
+  currency: string;
+  endsAtUtc: string;
+}
