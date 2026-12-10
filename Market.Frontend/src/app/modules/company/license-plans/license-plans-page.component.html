@@ -21,6 +21,22 @@
 
   <p class="subtitle">{{ 'LICENSES.PLANS.SUBTITLE' | translate }}</p>
 
+  @if (currentLicense; as license) {
+    <mat-card appearance="outlined" class="current-license">
+      <mat-icon class="current-icon">verified</mat-icon>
+      <div class="current-text">
+        <strong>{{ 'LICENSES.CURRENT.TITLE' | translate: { plan: license.planName } }}</strong>
+        <span>
+          {{ 'LICENSES.CURRENT.VALID_UNTIL' | translate: { date: (license.endsAtUtc | date: 'dd.MM.yyyy. HH:mm'), days: license.daysLeft } }}
+          @if (license.paidAmount != null) {
+            · {{ 'LICENSES.CURRENT.PAID' | translate: { amount: (license.paidAmount | number: '1.2-2'), currency: currencyLabel(license.paidCurrency) } }}
+          }
+        </span>
+        <span class="muted">{{ 'LICENSES.CURRENT.ONE_AT_A_TIME' | translate }}</span>
+      </div>
+    </mat-card>
+  }
+
   @if (errorMessage) {
     <mat-card appearance="outlined" class="state-card">
       <mat-icon class="state-icon">error_outline</mat-icon>
@@ -86,7 +102,7 @@
               type="button"
               class="choose-button"
               (click)="selectPlan(plan)"
-              [disabled]="plan.id === selectedPlanId"
+              [disabled]="plan.id === selectedPlanId || !!currentLicense"
             >
               {{ (plan.id === selectedPlanId ? 'LICENSES.PLANS.CHOSEN' : 'LICENSES.PLANS.CHOOSE') | translate }}
             </button>
@@ -99,6 +115,7 @@
 
     <!-- summary of the chosen plan before payment -->
     @if (selectedPlan; as plan) {
+      @if (!currentLicense) {
       <mat-card appearance="outlined" class="summary-card">
         <mat-card-header>
           <mat-icon mat-card-avatar class="summary-icon">receipt_long</mat-icon>
@@ -127,9 +144,22 @@
           <p class="muted">{{ 'LICENSES.CHECKOUT.RATE_NOTE' | translate }}</p>
         </mat-card-content>
         <mat-card-actions align="end">
-          <button mat-button type="button" (click)="clearSelection()">{{ 'COMMON.CANCEL' | translate }}</button>
+          <button mat-button type="button" (click)="clearSelection()" [disabled]="isPaying">
+            {{ 'COMMON.CANCEL' | translate }}
+          </button>
+          @if (!plan.isFree) {
+            <button mat-flat-button color="primary" type="button" (click)="pay(plan)" [disabled]="isPaying || isLoading">
+              @if (isPaying) {
+                <mat-spinner diameter="18"></mat-spinner>
+              } @else {
+                <mat-icon>payments</mat-icon>
+              }
+              {{ 'LICENSES.CHECKOUT.PAY' | translate: { amount: (plan.price | number: '1.2-2'), currency: currencyLabel(offers.currency) } }}
+            </button>
+          }
         </mat-card-actions>
       </mat-card>
+      }
     }
   }
 </div>

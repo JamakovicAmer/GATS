@@ -265,13 +265,23 @@
       "CHOSEN": "Odabrano",
       "NO_PLANS": "Trenutno nema dostupnih planova."
     },
+    "CURRENT": {
+      "TITLE": "Aktivna licenca: {{plan}}",
+      "VALID_UNTIL": "Važi do {{date}} (još {{days}} dana)",
+      "PAID": "plaćeno {{amount}} {{currency}}",
+      "ONE_AT_A_TIME": "Firma ima jednu licencu u isto vrijeme. Za promjenu plana prvo otkažite trenutnu licencu."
+    },
     "CHECKOUT": {
       "TITLE": "Pregled prije plaćanja",
       "PLAN_PRICE": "Cijena plana",
       "PAYMENT_CURRENCY": "Valuta plaćanja",
       "RATE": "Kurs",
       "TOTAL": "Ukupno",
-      "RATE_NOTE": "Iznos se pri plaćanju ponovo računa po kursu koji tada važi; taj kurs se čuva uz uplatu."
+      "RATE_NOTE": "Iznos se pri plaćanju ponovo računa po kursu koji tada važi; taj kurs se čuva uz uplatu.",
+      "PAY": "Plati {{amount}} {{currency}}",
+      "CONFIRM_TITLE": "Potvrda plaćanja",
+      "CONFIRM_MESSAGE": "Platiti {{amount}} {{currency}} za plan \"{{plan}}\"? Plaćanje je simulirano i licenca je odmah aktivna.",
+      "PAID": "Plaćanje je uspješno (referenca {{reference}}). Licenca je aktivna."
     }
   },
   "COMMON": {

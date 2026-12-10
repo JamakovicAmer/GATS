@@ -27,6 +27,10 @@ public partial class DatabaseContext : DbContext, IAppDbContext
 
     public DbSet<LicensePlanEntity> LicensePlans => Set<LicensePlanEntity>();
 
+    public DbSet<CompanyLicenseEntity> CompanyLicenses => Set<CompanyLicenseEntity>();
+
+    public DbSet<PaymentTransactionEntity> PaymentTransactions => Set<PaymentTransactionEntity>();
+
     private readonly TimeProvider _clock;
     private readonly TenantContext? _tenant;
 

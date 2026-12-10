@@ -26,5 +26,9 @@ public interface IAppDbContext
 
     DbSet<LicensePlanEntity> LicensePlans { get; }
 
+    DbSet<CompanyLicenseEntity> CompanyLicenses { get; }
+
+    DbSet<PaymentTransactionEntity> PaymentTransactions { get; }
+
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

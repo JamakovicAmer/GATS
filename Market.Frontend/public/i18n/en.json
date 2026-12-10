@@ -265,13 +265,23 @@
       "CHOSEN": "Chosen",
       "NO_PLANS": "No plans are available at the moment."
     },
+    "CURRENT": {
+      "TITLE": "Active license: {{plan}}",
+      "VALID_UNTIL": "Valid until {{date}} ({{days}} days left)",
+      "PAID": "paid {{amount}} {{currency}}",
+      "ONE_AT_A_TIME": "A company has one license at a time. To change the plan, cancel the current license first."
+    },
     "CHECKOUT": {
       "TITLE": "Summary before payment",
       "PLAN_PRICE": "Plan price",
       "PAYMENT_CURRENCY": "Payment currency",
       "RATE": "Exchange rate",
       "TOTAL": "Total",
-      "RATE_NOTE": "The amount is calculated again at payment with the rate valid at that moment; that rate is stored with the payment."
+      "RATE_NOTE": "The amount is calculated again at payment with the rate valid at that moment; that rate is stored with the payment.",
+      "PAY": "Pay {{amount}} {{currency}}",
+      "CONFIRM_TITLE": "Confirm payment",
+      "CONFIRM_MESSAGE": "Pay {{amount}} {{currency}} for the plan \"{{plan}}\"? The payment is simulated and the license is active at once.",
+      "PAID": "Payment successful (reference {{reference}}). The license is active."
     }
   },
   "COMMON": {
