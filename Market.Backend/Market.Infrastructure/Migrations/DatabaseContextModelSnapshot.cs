@@ -765,6 +765,9 @@ namespace Market.Infrastructure.Migrations
                         .HasMaxLength(40)
                         .HasColumnType("nvarchar(40)");
 
+                    b.Property<int?>("RelatedTransactionId")
+                        .HasColumnType("int");
+
                     b.Property<int>("Type")
                         .HasColumnType("int");
 
@@ -778,6 +781,8 @@ namespace Market.Infrastructure.Migrations
 
                     b.HasIndex("Reference")
                         .IsUnique();
+
+                    b.HasIndex("RelatedTransactionId");
 
                     b.HasIndex("CompanyId", "CreatedAtUtc");
 
@@ -1582,6 +1587,11 @@ namespace Market.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Market.Domain.Entities.Licensing.PaymentTransactionEntity", "RelatedTransaction")
+                        .WithMany()
+                        .HasForeignKey("RelatedTransactionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Company");
 
                     b.Navigation("CompanyLicense");
@@ -1589,6 +1599,8 @@ namespace Market.Infrastructure.Migrations
                     b.Navigation("CreatedByUser");
 
                     b.Navigation("Currency");
+
+                    b.Navigation("RelatedTransaction");
                 });
 
             modelBuilder.Entity("Market.Domain.Entities.Companies.CompanyEntity", b =>
