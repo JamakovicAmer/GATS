@@ -135,6 +135,31 @@ dotnet test
 
 Integracijski testovi koriste in-memory bazu (okruženje `IntegrationTests`).
 
+## Licensing: currencies, exchange rates and rounding
+
+License plans are priced in EUR. A company can pay in **KM (BAM), EUR or USD**; the base currency is KM.
+
+- **Conversion** uses the starter currency converter (`ICurrencyConverter`) with the rate valid at the moment
+  of payment: `amount = plan price × rate(plan currency → KM) / rate(payment currency → KM)`, rounded to the
+  decimal places of the payment currency, away from zero (e.g. 50 EUR = 97.79 KM, because 50 × 1.95583 = 97.7915).
+- **Price check**: the plans page shows the converted price; the purchase converts again and returns 409 if the
+  amount the owner confirmed is no longer the current price, so nobody pays an amount they did not see.
+- **Stored with every payment** (`PaymentTransactions`): payment currency, amount, the applied rate
+  (plan currency → payment currency), the rate of the payment currency to KM, since when the rates were valid,
+  and the amount in KM. Reports and refunds never use today's rates.
+- **Amount in KM** = plan price × rate(plan currency → KM), rounded to 2 decimals away from zero. It is
+  calculated from the plan price and not from the already rounded amount, so it is rounded only once.
+- **Refund** (cancelling a license): only whole unused days are refunded; the day of cancellation counts as
+  used. `refund = paid amount × unused days / license days`, in the **original payment currency and with the
+  original rate**, rounded **toward zero** to the currency's decimal places, so the refund is never more than
+  the exact share. The KM amount of the refund is calculated the same way from the KM amount of the payment.
+- **Changing the plan or the currency**: a company has one valid license at a time. To change the plan or pay
+  in another currency, the owner cancels the current license (refund) and buys a new one.
+- **Free plan**: no payment and no refund; each company can activate it only once (also after it expired or
+  was cancelled).
+- Payments are **simulated** (no payment provider); a reference such as `SIM-20261206-1A2B3C4D`
+  (refund: `REF-...`) stands in for a provider transaction id.
+
 ## Šta starter sadrži
 
 | Dio | Rute | Ko |
