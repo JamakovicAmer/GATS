@@ -33,6 +33,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<PaymentTransactionEntity> PaymentTransactions => Set<PaymentTransactionEntity>();
 
     public DbSet<JobPostEntity> JobPosts => Set<JobPostEntity>();
+    public DbSet<PipelineStageEntity> PipelineStages => Set<PipelineStageEntity>();
 
     private readonly TimeProvider _clock;
     private readonly TenantContext? _tenant;
