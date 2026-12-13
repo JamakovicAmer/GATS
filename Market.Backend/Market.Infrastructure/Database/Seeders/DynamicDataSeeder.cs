@@ -192,7 +192,7 @@ public static class DynamicDataSeeder
         };
 
         // Demo users without a platform role
-        var customer1 = new MarketUserEntity
+        var user1 = new MarketUserEntity
         {
             Firstname = "Nina",
             Lastname = "Bijedić",
@@ -206,7 +206,7 @@ public static class DynamicDataSeeder
             CreatedAtUtc = DateTime.UtcNow.AddDays(-30)
         };
 
-        var customer2 = new MarketUserEntity
+        var user2 = new MarketUserEntity
         {
             Firstname = "Iris",
             Lastname = "Memić",
@@ -219,7 +219,7 @@ public static class DynamicDataSeeder
             CreatedAtUtc = DateTime.UtcNow.AddDays(-25)
         };
 
-        var customer3 = new MarketUserEntity
+        var user3 = new MarketUserEntity
         {
             Firstname = "Azra",
             Lastname = "Smajić",
@@ -236,9 +236,9 @@ public static class DynamicDataSeeder
             admin,
             dummyForSwagger,
             dummyForTests,
-            customer1,
-            customer2,
-            customer3
+            user1,
+            user2,
+            user3
         );
 
         await context.SaveChangesAsync();

@@ -23,7 +23,7 @@ public sealed class RegisterCompanyCommandHandler(
         if (!await ctx.Cities.AnyAsync(c => c.Id == request.CityId, ct))
             throw new MarketNotFoundException($"Grad (ID={request.CityId}) nije pronađen.");
 
-        // Same check as customer registration: case-insensitive, the unique index stays as the last guard.
+        // Same check as user registration: case-insensitive, the unique index stays as the last guard.
         var email = request.Email.Trim().ToLowerInvariant();
         if (await ctx.Users.AnyAsync(u => u.Email.ToLower() == email, ct))
             throw new MarketConflictException("Email je već registrovan.");

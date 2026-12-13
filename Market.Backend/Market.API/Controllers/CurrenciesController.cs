@@ -9,7 +9,7 @@ using Market.Shared.Constants;
 namespace Market.API.Controllers;
 
 /// <summary>
-/// Currencies and exchange rates. Prices and orders stay in KM (BAM); conversion is for display only.
+/// Currencies and exchange rates. The base currency is KM (BAM); licenses are paid in KM, EUR or USD (see LicensesController).
 /// </summary>
 [ApiController]
 [Route("[controller]")]

@@ -30,7 +30,7 @@
       "REDIRECT_IN": "Preusmjeravanje za {{seconds}}s"
     },
     "REGISTER": {
-      "TAGLINE": "Napravite nalog za kupovinu",
+      "TAGLINE": "Napravite lični nalog",
       "TITLE": "Registracija",
       "SUBTITLE": "Unesite podatke za novi nalog",
       "BUTTON": "Registruj se",
@@ -106,7 +106,7 @@
       "TITLE": "Moj profil",
       "LOADING": "Učitavanje profila...",
       "DATA_TITLE": "Lični podaci",
-      "DATA_SUBTITLE": "Ime i adresa za dostavu narudžbi",
+      "DATA_SUBTITLE": "Ime, adresa i telefon",
       "EMAIL_HINT": "Email se ovdje ne mijenja.",
       "ADDRESS_HINT": "Ulica i broj, npr. Maršala Tita 1",
       "SAVED": "Profil je sačuvan."
@@ -142,8 +142,7 @@
     "FEATURE_CURRENCIES": "Licence u KM, EUR i USD"
   },
   "CURRENCY": {
-    "SELECT": "Valuta za prikaz cijena",
-    "KM_NOTE": "Narudžba se obračunava u KM; iznos u drugoj valuti je informativan."
+    "SELECT": "Valuta za prikaz cijena"
   },
   "CONVERTER": {
     "TITLE": "Konvertor valuta",

@@ -66,7 +66,7 @@ public static class DependencyInjection
         // Currency conversion (reads rates from the database)
         services.AddScoped<ICurrencyConverter, CurrencyConverter>();
 
-        // Uploaded files (product images) in wwwroot/uploads
+        // Uploaded files (company and job post images) in wwwroot/uploads
         services.AddSingleton<IFileStorage, LocalFileStorage>();
 
         AddCaching(services, configuration);

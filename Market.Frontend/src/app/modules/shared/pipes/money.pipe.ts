@@ -3,9 +3,9 @@ import { inject, LOCALE_ID, Pipe, PipeTransform } from '@angular/core';
 import { CurrencyService } from '../../../core/services/currency/currency.service';
 
 /**
- * Iznos u KM → tekst u valuti koju je kupac odabrao u headeru (npr. "51,13 €").
+ * Iznos u KM → tekst u valuti koju je korisnik odabrao u headeru (npr. "51,13 €").
  *
- *   {{ product.price | money }}
+ *   {{ amountInKm | money }}
  *
  * Format (decimalni zarez, simbol iza iznosa) je po bs-BA lokalu (vidi core/locale/app-locale.ts),
  * a broj decimala i simbol dolaze iz liste valuta sa servera.
@@ -16,7 +16,7 @@ import { CurrencyService } from '../../../core/services/currency/currency.servic
  * nakon promjene valute u headeru i dalje pokazivao staru valutu. Impure pipe se izvršava pri
  * svakoj provjeri promjena (isto rade AsyncPipe i TranslatePipe) – zato ispod pamtimo zadnji
  * rezultat i formatiramo ponovo samo kad se promijene iznos ili valuta.
- * Alternativa bez impure pipe-a: {{ product.price | money: currency.selected() }} u SVAKOM
+ * Alternativa bez impure pipe-a: {{ amountInKm | money: currency.selected() }} u SVAKOM
  * templateu (pure pipe sa valutom kao argumentom) – ispravno, ali lako se zaboravi argument.
  *
  * Napomena: ovo je SAMO prikaz. Narudžba se obračunava u KM, a tačan iznos računa server.

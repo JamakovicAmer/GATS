@@ -15,7 +15,7 @@ import {
 } from './currencies-api.model';
 
 /**
- * Valute i kursna lista. Cijene i narudžbe su u KM; konverzija je samo za prikaz.
+ * Currencies and exchange rates. The base currency is KM; conversion here is for display only.
  * Za prikaz cijena u odabranoj valuti koristi CurrencyService + pipe "money", ne ovaj servis direktno.
  */
 @Injectable({

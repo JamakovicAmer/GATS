@@ -2,7 +2,7 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { CurrenciesApiService } from '../../../api-services/currencies/currencies-api.service';
 import { ListCurrenciesQueryDto } from '../../../api-services/currencies/currencies-api.model';
 
-/** Valuta u kojoj kupac želi VIDJETI cijene. */
+/** Currency the user wants to SEE amounts in. */
 export interface DisplayCurrency {
   code: string;
   name: string;
@@ -28,10 +28,10 @@ export const BASE_CURRENCY: DisplayCurrency = {
  *
  * - Lista valuta (GET /Currencies) se učitava jednom, na prvu upotrebu (ensureLoaded).
  * - Odabir se pamti u localStorage; default je KM.
- * - fromBase() je SAMO za prikaz: cijene, korpa i narudžbe su u KM, a server računa iznose.
+ * - fromBase() is for display ONLY: amounts are calculated on the server.
  *   Tačna konverzija za određeni datum ide preko GET /Currencies/convert (stranica /converter).
  *
- * U templateu se ne koristi direktno – za cijene koristi pipe: {{ product.price | money }}.
+ * U templateu se ne koristi direktno – za cijene koristi pipe: {{ amountInKm | money }}.
  */
 @Injectable({ providedIn: 'root' })
 export class CurrencyService {

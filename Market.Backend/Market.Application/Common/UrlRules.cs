@@ -16,7 +16,7 @@ public static class UrlRules
     }
 
     /// <summary>
-    /// True for an application route such as <c>/products?categoryId=2</c>.
+    /// True for an application route such as <c>/jobs?cityId=2</c>.
     /// <c>//host/...</c> and backslashes are rejected, because browsers treat them as links to another site.
     /// </summary>
     public static bool IsRelativeRoute(string? value)
