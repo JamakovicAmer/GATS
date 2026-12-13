@@ -143,6 +143,7 @@ public static class DynamicDataSeeder
                 post.Status = JobPostStatus.Draft;
                 post.ApplicationDeadlineUtc = deadline;
                 post.SalaryCurrencyId = bam;
+                post.Stages = PipelineStageEntity.CreateSystemStages(company.Id);
                 context.JobPosts.Add(post);
             }
 
