@@ -32,6 +32,7 @@ public interface IAppDbContext
     DbSet<PaymentTransactionEntity> PaymentTransactions { get; }
 
     DbSet<JobPostEntity> JobPosts { get; }
+    DbSet<PipelineStageEntity> PipelineStages { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

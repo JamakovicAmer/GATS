@@ -630,6 +630,49 @@ namespace Market.Infrastructure.Migrations
                     b.ToTable("JobPosts", (string)null);
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Jobs.PipelineStageEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("JobPostId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StageType")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId");
+
+                    b.HasIndex("JobPostId", "SortOrder");
+
+                    b.ToTable("PipelineStages", (string)null);
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Licensing.CompanyLicenseEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -1697,6 +1740,25 @@ namespace Market.Infrastructure.Migrations
                     b.Navigation("WorkMode");
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Jobs.PipelineStageEntity", b =>
+                {
+                    b.HasOne("Market.Domain.Entities.Companies.CompanyEntity", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Market.Domain.Entities.Jobs.JobPostEntity", "JobPost")
+                        .WithMany("Stages")
+                        .HasForeignKey("JobPostId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+
+                    b.Navigation("JobPost");
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Licensing.CompanyLicenseEntity", b =>
                 {
                     b.HasOne("Market.Domain.Entities.Companies.CompanyEntity", "Company")
@@ -1790,6 +1852,11 @@ namespace Market.Infrastructure.Migrations
             modelBuilder.Entity("Market.Domain.Entities.Identity.MarketUserEntity", b =>
                 {
                     b.Navigation("RefreshTokens");
+                });
+
+            modelBuilder.Entity("Market.Domain.Entities.Jobs.JobPostEntity", b =>
+                {
+                    b.Navigation("Stages");
                 });
 
             modelBuilder.Entity("Market.Domain.Entities.Licensing.CompanyLicenseEntity", b =>

@@ -63,6 +63,9 @@ public class JobPostEntity : BaseEntity, ITenantEntity
     public int CreatedByUserId { get; set; }
     public MarketUserEntity? CreatedByUser { get; set; }
 
+    /// <summary>Pipeline stages of this post (the system stages are added when the post is created).</summary>
+    public List<PipelineStageEntity> Stages { get; set; } = [];
+
     /// <summary>
     /// Single source of truth for technical/business constraints.
     /// Used in validators and EF configuration.

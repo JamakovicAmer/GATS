@@ -360,6 +360,27 @@
       "IS_PUBLIC": "Show the salary in the public job post"
     }
   },
+  "PIPELINE": {
+    "TITLE": "Pipeline stages",
+    "HINT": "Applications move through these stages from left to right on the board. Applied, Hired and Rejected always exist; add your own stages between them.",
+    "SYSTEM": {
+      "2": "Applied",
+      "3": "Hired",
+      "4": "Rejected"
+    },
+    "SYSTEM_HINT": "System stage, cannot be changed",
+    "NEW_STAGE": "New stage",
+    "LIMIT": "A job post can have at most {{max}} custom stages.",
+    "MOVE_UP": "Move up",
+    "MOVE_DOWN": "Move down",
+    "ADDED": "The stage has been added.",
+    "RENAMED": "The stage has been renamed.",
+    "DELETED": "The stage has been deleted.",
+    "DELETE_CONFIRM": "Delete the stage \"{{name}}\"?",
+    "READ_ONLY": "Only the owner and recruiters can change the stages.",
+    "CLOSED": "The stages of a closed or archived job post cannot be changed.",
+    "OPEN": "Pipeline stages"
+  },
   "COMMON": {
     "YES": "Yes",
     "NO": "No",

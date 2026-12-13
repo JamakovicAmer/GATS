@@ -19,6 +19,8 @@ public sealed class CreateJobPostCommandHandler(IAppDbContext ctx, ICurrentTenan
             CreatedByUserId = membership.UserId
         };
         JobPostRules.Apply(post, request);
+        // Applied, Hired and Rejected; CompanyId 0 is filled in by the interceptor like for the post
+        post.Stages = PipelineStageEntity.CreateSystemStages(companyId: 0);
 
         ctx.JobPosts.Add(post);
         await ctx.SaveChangesAsync(ct);

@@ -8,6 +8,7 @@ import { LicensePlansPageComponent } from './license-plans/license-plans-page.co
 import { PaymentsComponent } from './payments/payments.component';
 import { JobPostsComponent } from './job-posts/job-posts.component';
 import { JobPostUpsertComponent } from './job-posts/job-post-upsert/job-post-upsert.component';
+import { JobPipelineComponent } from './job-posts/job-pipeline/job-pipeline.component';
 import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
 import { CompanyRole } from '../../api-services/companies/companies-api.model';
 
@@ -24,6 +25,8 @@ const routes: Routes = [
       { path: 'profile', component: MyProfileComponent },
       // every member sees the list; Owner and Recruiter add and edit (the backend checks the role again)
       { path: 'jobs', component: JobPostsComponent },
+      // every member sees the stages; changes are shown to Owner and Recruiter only
+      { path: 'jobs/:id/stages', component: JobPipelineComponent },
       {
         path: 'jobs/add',
         component: JobPostUpsertComponent,
