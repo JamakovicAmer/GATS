@@ -1,0 +1,159 @@
+<div class="container">
+  <div class="header-card">
+    <div class="title-section">
+      <div class="title-icon"><mat-icon>work</mat-icon></div>
+      <h1>{{ 'JOB_POSTS.TITLE' | translate }}</h1>
+    </div>
+
+    <div class="actions">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+        <mat-label>{{ 'JOB_POSTS.SEARCH' | translate }}</mat-label>
+        <input matInput type="search" [formControl]="searchControl" autocomplete="off" />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+        <mat-label>{{ 'COMMON.STATUS' | translate }}</mat-label>
+        <mat-select [formControl]="statusControl">
+          <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+          @for (status of statuses; track status) {
+            <mat-option [value]="status">{{ 'JOB_POSTS.STATUS.' + status | translate }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+        <mat-label>{{ 'JOB_POSTS.FORM.CITY' | translate }}</mat-label>
+        <mat-select [formControl]="cityControl">
+          <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+          @for (city of cities; track city.id) {
+            <mat-option [value]="city.id">{{ city.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+        <mat-label>{{ 'JOB_POSTS.FORM.CATEGORY' | translate }}</mat-label>
+        <mat-select [formControl]="categoryControl">
+          <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+          @for (category of categories; track category.id) {
+            <mat-option [value]="category.id">{{ category.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      @if (canManage()) {
+        <a mat-raised-button color="primary" routerLink="/company/jobs/add">
+          <mat-icon>add</mat-icon>
+          {{ 'JOB_POSTS.NEW' | translate }}
+        </a>
+      }
+    </div>
+  </div>
+
+  @if (isLoading && items.length === 0) {
+    <app-fit-table-skeleton [rows]="4" [columns]="7" [showActions]="true" />
+  } @else if (errorMessage) {
+    <div class="state">
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <button mat-stroked-button color="primary" type="button" (click)="loadPagedData()">
+        <mat-icon>refresh</mat-icon>
+        {{ 'COMMON.RETRY' | translate }}
+      </button>
+    </div>
+  } @else {
+    <div class="table-card">
+      <table mat-table [dataSource]="items" [class.loading]="isLoading">
+        <ng-container matColumnDef="title">
+          <th mat-header-cell *matHeaderCellDef>{{ 'JOB_POSTS.FORM.TITLE' | translate }}</th>
+          <td mat-cell *matCellDef="let post">
+            <span class="name">{{ post.title }}</span>
+            <div class="sub">{{ post.jobCategoryName }} · {{ post.employmentTypeName }}</div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.STATUS' | translate }}</th>
+          <td mat-cell *matCellDef="let post">
+            <span class="badge" [class]="'status-' + post.status">{{ 'JOB_POSTS.STATUS.' + post.status | translate }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="city">
+          <th mat-header-cell *matHeaderCellDef>{{ 'JOB_POSTS.FORM.CITY' | translate }}</th>
+          <td mat-cell *matCellDef="let post">{{ post.cityName }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="salary">
+          <th mat-header-cell *matHeaderCellDef>{{ 'JOB_POSTS.SALARY' | translate }}</th>
+          <td mat-cell *matCellDef="let post">
+            @if (post.salaryMin != null || post.salaryMax != null) {
+              {{ post.salaryMin != null ? (post.salaryMin | number: '1.0-2') : '…' }}
+              – {{ post.salaryMax != null ? (post.salaryMax | number: '1.0-2') : '…' }}
+              {{ currencyLabel(post.salaryCurrencyCode) }}
+            } @else {
+              <span class="muted">{{ 'JOB_POSTS.NO_SALARY' | translate }}</span>
+            }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="positions">
+          <th mat-header-cell *matHeaderCellDef>{{ 'JOB_POSTS.FORM.POSITIONS' | translate }}</th>
+          <td mat-cell *matCellDef="let post">{{ post.openPositions }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="deadline">
+          <th mat-header-cell *matHeaderCellDef>{{ 'JOB_POSTS.FORM.DEADLINE' | translate }}</th>
+          <td mat-cell *matCellDef="let post">{{ post.applicationDeadlineUtc | date: 'dd.MM.yyyy' : 'UTC' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="createdBy">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.CREATED_BY' | translate }}</th>
+          <td mat-cell *matCellDef="let post">
+            {{ post.createdBy }}
+            <div class="sub">{{ post.createdAtUtc | date: 'dd.MM.yyyy' }}</div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</th>
+          <td mat-cell *matCellDef="let post">
+            @if (canEdit(post)) {
+              <a
+                mat-icon-button
+                color="primary"
+                [routerLink]="['/company/jobs', post.id, 'edit']"
+                [matTooltip]="'COMMON.EDIT' | translate"
+              >
+                <mat-icon>edit</mat-icon>
+              </a>
+            }
+            @if (canManage() && post.status === JobPostStatus.Draft) {
+              <button
+                mat-icon-button
+                color="warn"
+                type="button"
+                (click)="onDelete(post)"
+                [matTooltip]="'COMMON.DELETE' | translate"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            }
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+            {{ 'JOB_POSTS.NO_DATA' | translate }}
+          </td>
+        </tr>
+      </table>
+
+      <app-fit-paginator-bar [vm]="this" />
+    </div>
+  }
+</div>

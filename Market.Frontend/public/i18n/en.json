@@ -227,6 +227,7 @@
     "MENU": {
       "HOME": "Home",
       "INFO": "Company data",
+      "JOBS": "Job posts",
       "PLANS": "Plans and license",
       "PAYMENTS": "Payments",
       "PROFILE": "My profile",
@@ -319,6 +320,44 @@
       "FREE_CONFIRM_TITLE": "Activate the free plan",
       "FREE_CONFIRM_MESSAGE": "Activate the plan \"{{plan}}\" for {{days}} days? Each company can do this only once.",
       "FREE_ACTIVATED": "The free plan is active."
+    }
+  },
+  "JOB_POSTS": {
+    "TITLE": "Job posts",
+    "SEARCH": "Search by title",
+    "NEW": "New job post",
+    "ADD_TITLE": "New job post",
+    "EDIT_TITLE": "Edit job post",
+    "SALARY": "Salary",
+    "NO_SALARY": "Not stated",
+    "NO_DATA": "No job posts match the filters.",
+    "SAVED": "The job post has been saved.",
+    "DELETED": "The job post has been deleted.",
+    "DELETE_CONFIRM": "Delete the draft \"{{name}}\"? This cannot be undone.",
+    "STATUS": {
+      "1": "Draft",
+      "2": "Published",
+      "3": "Closed",
+      "4": "Archived"
+    },
+    "FORM": {
+      "TITLE": "Title",
+      "DESCRIPTION": "Description",
+      "CITY": "City",
+      "CATEGORY": "Category",
+      "EMPLOYMENT_TYPE": "Employment type",
+      "SENIORITY": "Seniority",
+      "WORK_MODE": "Work mode",
+      "POSITIONS": "Open positions",
+      "DEADLINE": "Application deadline",
+      "DEADLINE_HINT": "Applications are accepted until the end of this day.",
+      "SALARY_MIN": "From",
+      "SALARY_MAX": "Up to",
+      "SALARY_HINT": "Monthly amount; both fields are optional.",
+      "SALARY_RANGE": "\"Up to\" cannot be lower than \"From\".",
+      "CURRENCY": "Currency",
+      "IS_GROSS": "Gross amount",
+      "IS_PUBLIC": "Show the salary in the public job post"
     }
   },
   "COMMON": {

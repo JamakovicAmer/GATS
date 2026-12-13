@@ -1,0 +1,154 @@
+<div class="container">
+  <div class="header-card">
+    <div class="title-section">
+      <a mat-icon-button routerLink="/company/jobs" [attr.aria-label]="'COMMON.BACK' | translate">
+        <mat-icon>arrow_back</mat-icon>
+      </a>
+      <div class="title-icon"><mat-icon>work</mat-icon></div>
+      <h1>{{ (isEditMode ? 'JOB_POSTS.EDIT_TITLE' : 'JOB_POSTS.ADD_TITLE') | translate }}</h1>
+    </div>
+  </div>
+
+  <div class="section-card">
+    @if (isLoading && isEditMode && !model) {
+      <div class="state">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="post-form">
+        @if (errorMessage) {
+          <div class="error-banner full" role="alert">
+            <mat-icon>error</mat-icon>
+            <span>{{ errorMessage }}</span>
+          </div>
+        }
+
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>{{ 'JOB_POSTS.FORM.TITLE' | translate }}</mat-label>
+          <input matInput formControlName="title" [maxlength]="limits.titleMaxLength" />
+          <mat-error><app-fit-field-error [control]="form.controls.title" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>{{ 'JOB_POSTS.FORM.DESCRIPTION' | translate }}</mat-label>
+          <textarea matInput formControlName="description" rows="8" [maxlength]="limits.descriptionMaxLength"></textarea>
+          <mat-hint align="end">{{ form.controls.description.value.length }}/{{ limits.descriptionMaxLength }}</mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.description" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'JOB_POSTS.FORM.CITY' | translate }}</mat-label>
+          <mat-select formControlName="cityId">
+            @for (city of lookups?.cities ?? []; track city.id) {
+              <mat-option [value]="city.id">{{ city.name }} ({{ city.countryCode }})</mat-option>
+            }
+          </mat-select>
+          <mat-error><app-fit-field-error [control]="form.controls.cityId" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'JOB_POSTS.FORM.CATEGORY' | translate }}</mat-label>
+          <mat-select formControlName="jobCategoryId">
+            @for (item of lookups?.jobCategories ?? []; track item.id) {
+              <mat-option [value]="item.id">{{ item.name }}</mat-option>
+            }
+          </mat-select>
+          <mat-error><app-fit-field-error [control]="form.controls.jobCategoryId" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'JOB_POSTS.FORM.EMPLOYMENT_TYPE' | translate }}</mat-label>
+          <mat-select formControlName="employmentTypeId">
+            @for (item of lookups?.employmentTypes ?? []; track item.id) {
+              <mat-option [value]="item.id">{{ item.name }}</mat-option>
+            }
+          </mat-select>
+          <mat-error><app-fit-field-error [control]="form.controls.employmentTypeId" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'JOB_POSTS.FORM.SENIORITY' | translate }}</mat-label>
+          <mat-select formControlName="seniorityLevelId">
+            @for (item of lookups?.seniorityLevels ?? []; track item.id) {
+              <mat-option [value]="item.id">{{ item.name }}</mat-option>
+            }
+          </mat-select>
+          <mat-error><app-fit-field-error [control]="form.controls.seniorityLevelId" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'JOB_POSTS.FORM.WORK_MODE' | translate }}</mat-label>
+          <mat-select formControlName="workModeId">
+            @for (item of lookups?.workModes ?? []; track item.id) {
+              <mat-option [value]="item.id">{{ item.name }}</mat-option>
+            }
+          </mat-select>
+          <mat-error><app-fit-field-error [control]="form.controls.workModeId" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'JOB_POSTS.FORM.POSITIONS' | translate }}</mat-label>
+          <input matInput type="number" formControlName="openPositions" [min]="limits.minOpenPositions" [max]="limits.maxOpenPositions" step="1" />
+          <mat-error><app-fit-field-error [control]="form.controls.openPositions" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'JOB_POSTS.FORM.DEADLINE' | translate }}</mat-label>
+          <input matInput [matDatepicker]="deadlinePicker" formControlName="applicationDeadline" [min]="minDeadline" [max]="maxDeadline" />
+          <mat-datepicker-toggle matIconSuffix [for]="deadlinePicker"></mat-datepicker-toggle>
+          <mat-datepicker #deadlinePicker></mat-datepicker>
+          <mat-hint>{{ 'JOB_POSTS.FORM.DEADLINE_HINT' | translate }}</mat-hint>
+          <mat-error><app-fit-field-error [control]="form.controls.applicationDeadline" /></mat-error>
+        </mat-form-field>
+
+        <h2 class="section-title full">{{ 'JOB_POSTS.SALARY' | translate }}</h2>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'JOB_POSTS.FORM.SALARY_MIN' | translate }}</mat-label>
+          <input matInput type="number" formControlName="salaryMin" min="0" step="50" />
+          <mat-error><app-fit-field-error [control]="form.controls.salaryMin" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'JOB_POSTS.FORM.SALARY_MAX' | translate }}</mat-label>
+          <input matInput type="number" formControlName="salaryMax" min="0" step="50" [errorStateMatcher]="salaryMatcher" />
+          <mat-hint>{{ 'JOB_POSTS.FORM.SALARY_HINT' | translate }}</mat-hint>
+          <mat-error>
+            @if (form.hasError('salaryRange')) {
+              {{ 'JOB_POSTS.FORM.SALARY_RANGE' | translate }}
+            } @else {
+              <app-fit-field-error [control]="form.controls.salaryMax" />
+            }
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'JOB_POSTS.FORM.CURRENCY' | translate }}</mat-label>
+          <mat-select formControlName="salaryCurrencyId">
+            @for (currency of currencies; track currency.id) {
+              <mat-option [value]="currency.id">{{ currencyLabel(currency.code) }} – {{ currency.name }}</mat-option>
+            }
+          </mat-select>
+          <mat-error><app-fit-field-error [control]="form.controls.salaryCurrencyId" /></mat-error>
+        </mat-form-field>
+
+        <div class="checks">
+          <mat-checkbox formControlName="isSalaryGross">{{ 'JOB_POSTS.FORM.IS_GROSS' | translate }}</mat-checkbox>
+          <mat-checkbox formControlName="isSalaryPublic">{{ 'JOB_POSTS.FORM.IS_PUBLIC' | translate }}</mat-checkbox>
+        </div>
+
+        <div class="form-actions full">
+          <a mat-button routerLink="/company/jobs">{{ 'COMMON.CANCEL' | translate }}</a>
+          <button mat-raised-button color="primary" type="submit" [disabled]="isLoading">
+            @if (isLoading) {
+              <mat-spinner diameter="18"></mat-spinner>
+            } @else {
+              <mat-icon>save</mat-icon>
+            }
+            {{ 'COMMON.SAVE' | translate }}
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</div>
