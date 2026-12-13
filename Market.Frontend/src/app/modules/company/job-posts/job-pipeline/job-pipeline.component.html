@@ -1,0 +1,106 @@
+<div class="container">
+  <div class="header-card">
+    <div class="title-section">
+      <a mat-icon-button routerLink="/company/jobs" [attr.aria-label]="'COMMON.BACK' | translate">
+        <mat-icon>arrow_back</mat-icon>
+      </a>
+      <div class="title-icon"><mat-icon>view_kanban</mat-icon></div>
+      <div>
+        <h1>{{ 'PIPELINE.TITLE' | translate }}</h1>
+        @if (post) {
+          <div class="subtitle">{{ post.title }}</div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    @if (!post) {
+      <div class="state">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+    } @else {
+      <p class="hint">{{ 'PIPELINE.HINT' | translate }}</p>
+
+      <ol class="stages" [class.loading]="isLoading">
+        @for (stage of stages; track stage.id; let first = $first) {
+          <li class="stage" [class.system]="stage.isSystem">
+            <span class="position">{{ stage.sortOrder }}</span>
+
+            @if (editingId === stage.id) {
+              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="name-field">
+                <input
+                  matInput
+                  [formControl]="editNameControl"
+                  [maxlength]="limits.nameMaxLength"
+                  (keydown.enter)="saveRename(stage)"
+                  (keydown.escape)="cancelRename()"
+                />
+                <mat-error><app-fit-field-error [control]="editNameControl" /></mat-error>
+              </mat-form-field>
+              <button mat-icon-button color="primary" type="button" (click)="saveRename(stage)" [matTooltip]="'COMMON.SAVE' | translate">
+                <mat-icon>check</mat-icon>
+              </button>
+              <button mat-icon-button type="button" (click)="cancelRename()" [matTooltip]="'COMMON.CANCEL' | translate">
+                <mat-icon>close</mat-icon>
+              </button>
+            } @else {
+              <span class="name">{{ stageName(stage) }}</span>
+              @if (stage.isSystem) {
+                <mat-icon class="lock" [matTooltip]="'PIPELINE.SYSTEM_HINT' | translate">lock</mat-icon>
+              } @else if (canEdit) {
+                <span class="actions">
+                  <button
+                    mat-icon-button
+                    type="button"
+                    [disabled]="isLoading || customStages[0].id === stage.id"
+                    (click)="move(stage, -1)"
+                    [matTooltip]="'PIPELINE.MOVE_UP' | translate"
+                  >
+                    <mat-icon>arrow_upward</mat-icon>
+                  </button>
+                  <button
+                    mat-icon-button
+                    type="button"
+                    [disabled]="isLoading || customStages[customStages.length - 1].id === stage.id"
+                    (click)="move(stage, 1)"
+                    [matTooltip]="'PIPELINE.MOVE_DOWN' | translate"
+                  >
+                    <mat-icon>arrow_downward</mat-icon>
+                  </button>
+                  <button mat-icon-button color="primary" type="button" [disabled]="isLoading" (click)="startRename(stage)" [matTooltip]="'COMMON.EDIT' | translate">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button mat-icon-button color="warn" type="button" [disabled]="isLoading" (click)="remove(stage)" [matTooltip]="'COMMON.DELETE' | translate">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </span>
+              }
+            }
+          </li>
+        }
+      </ol>
+
+      @if (canEdit) {
+        <form class="add-form" (ngSubmit)="add()">
+          <mat-form-field appearance="outline" class="name-field">
+            <mat-label>{{ 'PIPELINE.NEW_STAGE' | translate }}</mat-label>
+            <input matInput [formControl]="newNameControl" [maxlength]="limits.nameMaxLength" />
+            @if (limitReached) {
+              <mat-hint>{{ 'PIPELINE.LIMIT' | translate: { max: limits.maxCustomStages } }}</mat-hint>
+            }
+            <mat-error><app-fit-field-error [control]="newNameControl" /></mat-error>
+          </mat-form-field>
+          <button mat-raised-button color="primary" type="submit" [disabled]="isLoading || limitReached">
+            <mat-icon>add</mat-icon>
+            {{ 'COMMON.ADD' | translate }}
+          </button>
+        </form>
+      } @else if (!canManageRole()) {
+        <p class="hint">{{ 'PIPELINE.READ_ONLY' | translate }}</p>
+      } @else {
+        <p class="hint">{{ 'PIPELINE.CLOSED' | translate }}</p>
+      }
+    }
+  </div>
+</div>

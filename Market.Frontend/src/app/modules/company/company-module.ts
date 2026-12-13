@@ -10,6 +10,7 @@ import { LicensePlansPageComponent } from './license-plans/license-plans-page.co
 import { PaymentsComponent } from './payments/payments.component';
 import { JobPostsComponent } from './job-posts/job-posts.component';
 import { JobPostUpsertComponent } from './job-posts/job-post-upsert/job-post-upsert.component';
+import { JobPipelineComponent } from './job-posts/job-pipeline/job-pipeline.component';
 
 /**
  * Company area (/company/...): pages for members of the active company.
@@ -23,7 +24,8 @@ import { JobPostUpsertComponent } from './job-posts/job-post-upsert/job-post-ups
     LicensePlansPageComponent,
     PaymentsComponent,
     JobPostsComponent,
-    JobPostUpsertComponent
+    JobPostUpsertComponent,
+    JobPipelineComponent
   ],
   imports: [
     SharedModule,

@@ -1,0 +1,92 @@
+@use '../../../admin/admin-page';
+
+.container {
+  @include admin-page.container(760px);
+}
+
+.header-card {
+  @include admin-page.header-card;
+}
+
+.section-card {
+  @include admin-page.section-card;
+}
+
+.state {
+  @include admin-page.state;
+}
+
+.subtitle,
+.hint {
+  font-size: 13px;
+  color: admin-page.$text-secondary;
+}
+
+.hint {
+  margin: 0 0 16px;
+}
+
+.stages {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  transition: opacity 0.2s ease;
+
+  &.loading {
+    opacity: 0.5;
+  }
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+  border: 1px solid #e0e0e0;
+  border-left: 4px solid #4a90e2;
+  border-radius: 8px;
+  background: #fff;
+
+  &.system {
+    border-left-color: #90a4ae;
+    background: #f7f9fa;
+  }
+}
+
+.position {
+  width: 24px;
+  font-weight: 600;
+  color: admin-page.$text-secondary;
+}
+
+.name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.lock {
+  color: #90a4ae;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.actions {
+  display: flex;
+}
+
+.name-field {
+  flex: 1;
+}
+
+.add-form {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  button {
+    margin-top: 8px;
+  }
+}

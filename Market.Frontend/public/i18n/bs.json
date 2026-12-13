@@ -360,6 +360,27 @@
       "IS_PUBLIC": "Prikaži platu u javnom oglasu"
     }
   },
+  "PIPELINE": {
+    "TITLE": "Faze pipelinea",
+    "HINT": "Prijave prolaze kroz ove faze slijeva nadesno na tabli. Faze Prijavljen, Zaposlen i Odbijen uvijek postoje; vlastite faze dodajte između njih.",
+    "SYSTEM": {
+      "2": "Prijavljen",
+      "3": "Zaposlen",
+      "4": "Odbijen"
+    },
+    "SYSTEM_HINT": "Sistemska faza, ne može se mijenjati",
+    "NEW_STAGE": "Nova faza",
+    "LIMIT": "Oglas može imati najviše {{max}} vlastitih faza.",
+    "MOVE_UP": "Pomjeri gore",
+    "MOVE_DOWN": "Pomjeri dolje",
+    "ADDED": "Faza je dodana.",
+    "RENAMED": "Faza je preimenovana.",
+    "DELETED": "Faza je obrisana.",
+    "DELETE_CONFIRM": "Obrisati fazu \"{{name}}\"?",
+    "READ_ONLY": "Faze mogu mijenjati samo vlasnik i regruteri.",
+    "CLOSED": "Faze zatvorenog ili arhiviranog oglasa se ne mogu mijenjati.",
+    "OPEN": "Faze pipelinea"
+  },
   "COMMON": {
     "YES": "Da",
     "NO": "Ne",
