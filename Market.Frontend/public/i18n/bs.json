@@ -227,6 +227,7 @@
     "MENU": {
       "HOME": "Početna",
       "INFO": "Podaci o firmi",
+      "JOBS": "Oglasi",
       "PLANS": "Planovi i licenca",
       "PAYMENTS": "Uplate i povrati",
       "PROFILE": "Moj profil",
@@ -319,6 +320,44 @@
       "FREE_CONFIRM_TITLE": "Aktivacija besplatnog plana",
       "FREE_CONFIRM_MESSAGE": "Aktivirati plan \"{{plan}}\" na {{days}} dana? Svaka firma to može uraditi samo jednom.",
       "FREE_ACTIVATED": "Besplatan plan je aktivan."
+    }
+  },
+  "JOB_POSTS": {
+    "TITLE": "Oglasi",
+    "SEARCH": "Pretraga po naslovu",
+    "NEW": "Novi oglas",
+    "ADD_TITLE": "Novi oglas",
+    "EDIT_TITLE": "Uređivanje oglasa",
+    "SALARY": "Plata",
+    "NO_SALARY": "Nije navedena",
+    "NO_DATA": "Nema oglasa za odabrane filtere.",
+    "SAVED": "Oglas je sačuvan.",
+    "DELETED": "Oglas je obrisan.",
+    "DELETE_CONFIRM": "Obrisati nacrt \"{{name}}\"? Brisanje se ne može poništiti.",
+    "STATUS": {
+      "1": "Nacrt",
+      "2": "Objavljen",
+      "3": "Zatvoren",
+      "4": "Arhiviran"
+    },
+    "FORM": {
+      "TITLE": "Naslov",
+      "DESCRIPTION": "Opis",
+      "CITY": "Grad",
+      "CATEGORY": "Kategorija",
+      "EMPLOYMENT_TYPE": "Vrsta zaposlenja",
+      "SENIORITY": "Nivo iskustva",
+      "WORK_MODE": "Način rada",
+      "POSITIONS": "Broj pozicija",
+      "DEADLINE": "Rok za prijave",
+      "DEADLINE_HINT": "Prijave se primaju do kraja ovog dana.",
+      "SALARY_MIN": "Od",
+      "SALARY_MAX": "Do",
+      "SALARY_HINT": "Mjesečni iznos; oba polja nisu obavezna.",
+      "SALARY_RANGE": "Iznos \"Do\" ne može biti manji od iznosa \"Od\".",
+      "CURRENCY": "Valuta",
+      "IS_GROSS": "Bruto iznos",
+      "IS_PUBLIC": "Prikaži platu u javnom oglasu"
     }
   },
   "COMMON": {

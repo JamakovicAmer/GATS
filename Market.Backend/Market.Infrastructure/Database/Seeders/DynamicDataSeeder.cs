@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Market.Domain.Entities.Companies;
 using Market.Domain.Entities.Finance;
 using Market.Domain.Entities.Identity;
+using Market.Domain.Entities.Jobs;
 
 namespace Market.Infrastructure.Database.Seeders;
 
@@ -19,6 +20,7 @@ public static class DynamicDataSeeder
 
         await SeedUsersAsync(context);
         await SeedCompaniesAsync(context);
+        await SeedJobPostsAsync(context);
         await SeedExchangeRatesAsync(context);
     }
 
@@ -106,6 +108,87 @@ public static class DynamicDataSeeder
             IsActive = true
         },
         [(bosnaOwner, CompanyRole.Owner), (bosnaRecruiter, CompanyRole.Recruiter), (neretvaRecruiter, CompanyRole.Viewer)]);
+    }
+
+    /// <summary>
+    /// Demo job posts (drafts) of the seeded companies, added only if the company has no job posts yet.
+    /// Publishing comes with the license check, so the posts start as drafts.
+    /// </summary>
+    private static async Task SeedJobPostsAsync(DatabaseContext context)
+    {
+        async Task<int> Id<T>(IQueryable<T> set, string name) where T : Domain.Entities.Lookups.LookupEntity =>
+            await set.Where(x => x.Name == name).Select(x => x.Id).FirstAsync();
+
+        var bam = await context.Currencies.Where(c => c.Code == "BAM").Select(c => c.Id).FirstAsync();
+        var deadline = DateTime.UtcNow.Date.AddDays(31).AddTicks(-1);
+
+        async Task AddAsync(string slug, params JobPostEntity[] posts)
+        {
+            // no current company in the seeder: the query switches off the tenant filter and names the company
+            var company = await context.Companies.FirstOrDefaultAsync(c => c.Slug == slug);
+            if (company is null || await context.JobPosts.IgnoreQueryFilters().AnyAsync(p => p.CompanyId == company.Id))
+                return;
+
+            var authorId = await context.CompanyMembers.IgnoreQueryFilters()
+                .Where(m => m.CompanyId == company.Id)
+                .OrderBy(m => m.EmployeeCode)
+                .Select(m => m.UserId)
+                .FirstAsync();
+
+            foreach (var post in posts)
+            {
+                post.CompanyId = company.Id;
+                post.CreatedByUserId = authorId;
+                post.PublicToken = Guid.NewGuid();
+                post.Status = JobPostStatus.Draft;
+                post.ApplicationDeadlineUtc = deadline;
+                post.SalaryCurrencyId = bam;
+                context.JobPosts.Add(post);
+            }
+
+            await context.SaveChangesAsync();
+            Console.WriteLine($"✅ Dynamic seed: {posts.Length} job posts for \"{company.Name}\" added.");
+        }
+
+        await AddAsync("neretva-soft-d-o-o",
+            new JobPostEntity
+            {
+                Title = "Senior .NET developer",
+                Description = "Tražimo iskusnog .NET developera za rad na web aplikacijama za klijente iz EU.",
+                CityId = await Id(context.Cities, "Mostar"),
+                JobCategoryId = await Id(context.JobCategories, "Software development"),
+                EmploymentTypeId = await Id(context.EmploymentTypes, "Full-time"),
+                SeniorityLevelId = await Id(context.SeniorityLevels, "Senior"),
+                WorkModeId = await Id(context.WorkModes, "Hybrid"),
+                SalaryMin = 3500m, SalaryMax = 5000m, IsSalaryGross = false, IsSalaryPublic = true,
+                OpenPositions = 2
+            },
+            new JobPostEntity
+            {
+                Title = "Junior Angular developer",
+                Description = "Prilika za mlade developere: rad u timu na Angular aplikacijama uz mentora.",
+                CityId = await Id(context.Cities, "Mostar"),
+                JobCategoryId = await Id(context.JobCategories, "Software development"),
+                EmploymentTypeId = await Id(context.EmploymentTypes, "Full-time"),
+                SeniorityLevelId = await Id(context.SeniorityLevels, "Junior"),
+                WorkModeId = await Id(context.WorkModes, "On-site"),
+                SalaryMin = 1800m, SalaryMax = 2500m, IsSalaryGross = false, IsSalaryPublic = false,
+                OpenPositions = 1
+            });
+
+        await AddAsync("bosna-logistika-d-o-o",
+            new JobPostEntity
+            {
+                Title = "Disponent u međunarodnom transportu",
+                Description = "Organizacija i praćenje međunarodnih tura, komunikacija s vozačima i klijentima.",
+                CityId = await Id(context.Cities, "Sarajevo"),
+                JobCategoryId = await Id(context.JobCategories, "Logistics"),
+                EmploymentTypeId = await Id(context.EmploymentTypes, "Full-time"),
+                SeniorityLevelId = await Id(context.SeniorityLevels, "Mid-level"),
+                WorkModeId = await Id(context.WorkModes, "On-site"),
+                SalaryMin = 2200m, SalaryMax = 2800m, IsSalaryGross = false, IsSalaryPublic = true,
+                OpenPositions = 1
+            });
     }
 
     /// <summary>

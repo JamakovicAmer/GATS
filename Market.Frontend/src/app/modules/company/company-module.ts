@@ -8,6 +8,8 @@ import { CompanyHomeComponent } from './company-home/company-home.component';
 import { CompanyInfoComponent } from './company-info/company-info.component';
 import { LicensePlansPageComponent } from './license-plans/license-plans-page.component';
 import { PaymentsComponent } from './payments/payments.component';
+import { JobPostsComponent } from './job-posts/job-posts.component';
+import { JobPostUpsertComponent } from './job-posts/job-post-upsert/job-post-upsert.component';
 
 /**
  * Company area (/company/...): pages for members of the active company.
@@ -19,7 +21,9 @@ import { PaymentsComponent } from './payments/payments.component';
     CompanyHomeComponent,
     CompanyInfoComponent,
     LicensePlansPageComponent,
-    PaymentsComponent
+    PaymentsComponent,
+    JobPostsComponent,
+    JobPostUpsertComponent
   ],
   imports: [
     SharedModule,

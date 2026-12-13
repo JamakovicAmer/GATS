@@ -1,4 +1,5 @@
 ﻿using Market.Domain.Entities.Finance;
+using Market.Domain.Entities.Jobs;
 using Market.Domain.Entities.Licensing;
 using Market.Domain.Entities.Lookups;
 
@@ -29,6 +30,8 @@ public interface IAppDbContext
     DbSet<CompanyLicenseEntity> CompanyLicenses { get; }
 
     DbSet<PaymentTransactionEntity> PaymentTransactions { get; }
+
+    DbSet<JobPostEntity> JobPosts { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

@@ -1,0 +1,158 @@
+import { Component, computed, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
+import { debounceTime, distinctUntilChanged, filter, map, switchMap, tap } from 'rxjs';
+import { CompanyRole } from '../../../api-services/companies/companies-api.model';
+import {
+  JobPostStatus,
+  ListJobPostsQueryDto,
+  ListJobPostsRequest
+} from '../../../api-services/job-posts/job-posts-api.model';
+import { JobPostsApiService } from '../../../api-services/job-posts/job-posts-api.service';
+import { CityLookupDto, LookupItemDto } from '../../../api-services/lookups/lookups-api.model';
+import { LookupsApiService } from '../../../api-services/lookups/lookups-api.service';
+import { BaseListPagedComponent } from '../../../core/components/base-classes/base-list-paged-component';
+import { currencyLabel } from '../../../core/locale/currency-label';
+import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
+import { AuthFacadeService } from '../../../core/services/auth/auth-facade.service';
+import { ToasterService } from '../../../core/services/toaster.service';
+import { DialogButton } from '../../shared/models/dialog-config.model';
+import { DialogHelperService } from '../../shared/services/dialog-helper.service';
+
+/**
+ * Job posts of the active company (/company/jobs): search, filters (status, city, category), paging and
+ * delete of a draft with a confirmation dialog. Owner and Recruiter can add and edit; a Viewer only reads.
+ */
+@Component({
+  selector: 'app-job-posts',
+  standalone: false,
+  templateUrl: './job-posts.component.html',
+  styleUrl: './job-posts.component.scss'
+})
+export class JobPostsComponent
+  extends BaseListPagedComponent<ListJobPostsQueryDto, ListJobPostsRequest>
+  implements OnInit
+{
+  private api = inject(JobPostsApiService);
+  private lookupsApi = inject(LookupsApiService);
+  private auth = inject(AuthFacadeService);
+  private dialogHelper = inject(DialogHelperService);
+  private toaster = inject(ToasterService);
+  private translate = inject(TranslateService);
+  private destroyRef = inject(DestroyRef);
+
+  protected readonly JobPostStatus = JobPostStatus;
+  protected readonly statuses = [JobPostStatus.Draft, JobPostStatus.Published, JobPostStatus.Closed, JobPostStatus.Archived];
+  /** BAM is shown as KM (see currencyLabel) */
+  readonly currencyLabel = currencyLabel;
+
+  /** Owner and Recruiter manage job posts (the backend checks the role again) */
+  readonly canManage = computed(() => {
+    const role = this.auth.companyRole();
+    return role === CompanyRole.Owner || role === CompanyRole.Recruiter;
+  });
+
+  readonly displayedColumns = ['title', 'status', 'city', 'salary', 'positions', 'deadline', 'createdBy', 'actions'];
+
+  readonly searchControl = new FormControl('', { nonNullable: true });
+  readonly statusControl = new FormControl<JobPostStatus | null>(null);
+  readonly cityControl = new FormControl<number | null>(null);
+  readonly categoryControl = new FormControl<number | null>(null);
+
+  cities: CityLookupDto[] = [];
+  categories: LookupItemDto[] = [];
+
+  constructor() {
+    super();
+    this.request = new ListJobPostsRequest();
+  }
+
+  ngOnInit(): void {
+    this.initList();
+
+    this.lookupsApi
+      .getAll()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (lookups) => {
+          this.cities = lookups.cities;
+          this.categories = lookups.jobCategories;
+        },
+        // the list works without the filter options
+        error: () => {}
+      });
+
+    this.searchControl.valueChanges
+      .pipe(
+        map((value) => value.trim()),
+        debounceTime(400),
+        distinctUntilChanged(),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((search) => {
+        this.request.search = search || null;
+        this.goToFirstPage();
+      });
+
+    this.statusControl.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((status) => {
+      this.request.status = status;
+      this.goToFirstPage();
+    });
+
+    this.cityControl.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((cityId) => {
+      this.request.cityId = cityId;
+      this.goToFirstPage();
+    });
+
+    this.categoryControl.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((categoryId) => {
+      this.request.jobCategoryId = categoryId;
+      this.goToFirstPage();
+    });
+  }
+
+  protected loadPagedData(): void {
+    this.startLoading();
+
+    this.api
+      .list(this.request)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          this.handlePageResult(response);
+          this.stopLoading();
+        },
+        error: (err) => this.stopLoading(getErrorMessage(err))
+      });
+  }
+
+  /** Closed and archived posts cannot be changed (the backend returns 409) */
+  canEdit(post: ListJobPostsQueryDto): boolean {
+    return this.canManage() && (post.status === JobPostStatus.Draft || post.status === JobPostStatus.Published);
+  }
+
+  onDelete(post: ListJobPostsQueryDto): void {
+    this.dialogHelper
+      .confirmDelete(post.title, 'JOB_POSTS.DELETE_CONFIRM')
+      .pipe(
+        filter((result) => result?.button === DialogButton.DELETE),
+        tap(() => this.startLoading()),
+        switchMap(() => this.api.delete(post.id))
+      )
+      .subscribe({
+        next: () => {
+          this.toaster.success(this.translate.instant('JOB_POSTS.DELETED'));
+          this.loadPagedData();
+        },
+        error: (err) => {
+          this.stopLoading();
+          this.toaster.error(getErrorMessage(err));
+        }
+      });
+  }
+
+  private goToFirstPage(): void {
+    this.request.paging.page = 1;
+    this.loadPagedData();
+  }
+}

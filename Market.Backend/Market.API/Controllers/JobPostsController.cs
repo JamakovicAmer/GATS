@@ -1,0 +1,70 @@
+using Market.Application.Modules.Jobs.JobPosts.Commands.Create;
+using Market.Application.Modules.Jobs.JobPosts.Commands.Delete;
+using Market.Application.Modules.Jobs.JobPosts.Commands.Update;
+using Market.Application.Modules.Jobs.JobPosts.Queries.GetById;
+using Market.Application.Modules.Jobs.JobPosts.Queries.List;
+using Market.Shared.Constants;
+using Market.Shared.Dtos;
+
+namespace Market.API.Controllers;
+
+/// <summary>
+/// Job posts of the active company. Every member can read them; Owner and Recruiter create, edit and delete.
+/// (Policies on the class and on an action are combined: both must pass.)
+/// </summary>
+[ApiController]
+[Route("[controller]")]
+[Authorize(Policy = PolicyNames.CompanyMember)]
+public class JobPostsController(ISender sender) : ControllerBase
+{
+    /// <summary>Posts with paging and filters (search, status, cityId, jobCategoryId), newest first.</summary>
+    [HttpGet]
+    public async Task<PageResult<ListJobPostsQueryDto>> List([FromQuery] ListJobPostsQuery query, CancellationToken ct)
+    {
+        return await sender.Send(query, ct);
+    }
+
+    [HttpGet("{id:int}")]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    public async Task<GetJobPostByIdQueryDto> GetById(int id, CancellationToken ct)
+    {
+        return await sender.Send(new GetJobPostByIdQuery { Id = id }, ct);
+    }
+
+    /// <summary>Creates a draft. Unknown lookup value or currency → 404.</summary>
+    [HttpPost]
+    [Authorize(Policy = PolicyNames.CompanyRecruiter)]
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    public async Task<ActionResult> Create(CreateJobPostCommand command, CancellationToken ct)
+    {
+        var id = await sender.Send(command, ct);
+        return CreatedAtAction(nameof(GetById), new { id }, new { id });
+    }
+
+    /// <summary>Updates a draft or published post; closed or archived → 409.</summary>
+    [HttpPut("{id:int}")]
+    [Authorize(Policy = PolicyNames.CompanyRecruiter)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status409Conflict)]
+    public async Task Update(int id, UpdateJobPostCommand command, CancellationToken ct)
+    {
+        // Id from the route takes precedence
+        command.Id = id;
+        await sender.Send(command, ct);
+    }
+
+    /// <summary>Deletes a draft; any other status → 409.</summary>
+    [HttpDelete("{id:int}")]
+    [Authorize(Policy = PolicyNames.CompanyRecruiter)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status409Conflict)]
+    public async Task Delete(int id, CancellationToken ct)
+    {
+        await sender.Send(new DeleteJobPostCommand { Id = id }, ct);
+    }
+}
