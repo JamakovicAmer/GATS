@@ -1,5 +1,5 @@
 // Shared styles for public pages (currently the currency converter).
-// Usage: @use '../shop-page';  then  .converter-page { @include shop-page.page; }
+// Usage: @use '../public-page';  then  .converter-page { @include public-page.page; }
 // Mixins (not ready-made classes) → a component's CSS only contains what the component uses.
 
 $primary-blue: #4a90e2;

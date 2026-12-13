@@ -4,13 +4,13 @@ import { environment } from '../../../../environments/environment';
 /**
  * Relativna putanja fajla sa backenda → puna adresa (environment.apiUrl + putanja).
  *
- *   @if (product.imageUrl | apiUrl; as src) {
- *     <img [src]="src" [alt]="product.name" />
+ *   @if (job.imageUrl | apiUrl; as src) {
+ *     <img [src]="src" [alt]="job.title" />
  *   } @else {
  *     <mat-icon>inventory_2</mat-icon>   <!-- placeholder -->
  *   }
  *
- * Backend vraća npr. "/uploads/products/{guid}.webp", a slike servira sa svoje adrese
+ * Backend vraća npr. "/uploads/jobs/{guid}.webp", a slike servira sa svoje adrese
  * (u developmentu https://localhost:7100), ne sa adrese Angular aplikacije.
  * Apsolutni URL (http/https) se vraća nepromijenjen; null/prazno → null.
  */

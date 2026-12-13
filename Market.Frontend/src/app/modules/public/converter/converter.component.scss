@@ -1,17 +1,17 @@
-@use '../shop-page';
+@use '../public-page';
 
 .converter-page {
-  @include shop-page.page(900px);
+  @include public-page.page(900px);
 }
 
 .page-title {
-  @include shop-page.page-title;
+  @include public-page.page-title;
   margin-bottom: 8px;
 }
 
 .intro {
   margin: 0 0 24px;
-  color: shop-page.$text-light;
+  color: public-page.$text-light;
 }
 
 .converter-form {
@@ -48,14 +48,14 @@
   margin-top: 24px;
   padding: 20px;
   border-radius: 12px;
-  background: shop-page.$light-blue;
+  background: public-page.$light-blue;
 }
 
 .result-amount {
   font-size: 24px;
 
   strong {
-    color: shop-page.$primary-blue;
+    color: public-page.$primary-blue;
   }
 }
 
@@ -65,9 +65,9 @@
   gap: 8px 24px;
   margin-top: 8px;
   font-size: 14px;
-  color: shop-page.$text-light;
+  color: public-page.$text-light;
 }
 
 .error-banner {
-  @include shop-page.error-banner;
+  @include public-page.error-banner;
 }

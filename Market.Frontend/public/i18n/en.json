@@ -30,7 +30,7 @@
       "REDIRECT_IN": "Redirecting in {{seconds}}s"
     },
     "REGISTER": {
-      "TAGLINE": "Create an account to start shopping",
+      "TAGLINE": "Create your personal account",
       "TITLE": "Create an account",
       "SUBTITLE": "Enter your details to create a new account",
       "BUTTON": "Register",
@@ -106,7 +106,7 @@
       "TITLE": "My profile",
       "LOADING": "Loading profile...",
       "DATA_TITLE": "Personal details",
-      "DATA_SUBTITLE": "Name and delivery address for your orders",
+      "DATA_SUBTITLE": "Name, address and phone",
       "EMAIL_HINT": "The email cannot be changed here.",
       "ADDRESS_HINT": "Street and number, e.g. Maršala Tita 1",
       "SAVED": "Your profile has been saved."
@@ -142,8 +142,7 @@
     "FEATURE_CURRENCIES": "Licenses in KM, EUR and USD"
   },
   "CURRENCY": {
-    "SELECT": "Currency for prices",
-    "KM_NOTE": "Orders are charged in KM (BAM); the amount in another currency is for information only."
+    "SELECT": "Currency for prices"
   },
   "CONVERTER": {
     "TITLE": "Currency converter",
