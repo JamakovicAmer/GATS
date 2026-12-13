@@ -5,6 +5,7 @@ import { CompanyHomeComponent } from './company-home/company-home.component';
 import { CompanyInfoComponent } from './company-info/company-info.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
 import { LicensePlansPageComponent } from './license-plans/license-plans-page.component';
+import { PaymentsComponent } from './payments/payments.component';
 import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
 import { CompanyRole } from '../../api-services/companies/companies-api.model';
 
@@ -23,6 +24,12 @@ const routes: Routes = [
       {
         path: 'plans',
         component: LicensePlansPageComponent,
+        canActivate: [myAuthGuard],
+        data: myAuthData({ requireAuth: true, companyRoles: [CompanyRole.Owner] })
+      },
+      {
+        path: 'payments',
+        component: PaymentsComponent,
         canActivate: [myAuthGuard],
         data: myAuthData({ requireAuth: true, companyRoles: [CompanyRole.Owner] })
       },

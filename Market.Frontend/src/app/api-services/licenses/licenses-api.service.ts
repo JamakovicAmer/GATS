@@ -2,11 +2,14 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { buildHttpParams } from '../../core/models/build-http-params';
 import {
   ActivateFreeLicenseCommandDto,
   CancelLicenseCommandDto,
   GetCurrentLicenseQueryDto,
   GetRefundPreviewQueryDto,
+  ListPaymentTransactionsRequest,
+  ListPaymentTransactionsResponse,
   ListLicenseOffersQueryDto,
   PurchaseLicenseCommand,
   PurchaseLicenseCommandDto
@@ -46,6 +49,12 @@ export class LicensesApiService {
   /** GET /Licenses/current/refund-preview → what would be refunded if cancelled now */
   getRefundPreview(): Observable<GetRefundPreviewQueryDto> {
     return this.http.get<GetRefundPreviewQueryDto>(`${this.baseUrl}/current/refund-preview`);
+  }
+
+  /** GET /Licenses/payments?search=&type=&currency=&fromUtc=&toUtc=&paging.page=&paging.pageSize= */
+  listPayments(request?: ListPaymentTransactionsRequest): Observable<ListPaymentTransactionsResponse> {
+    const params = request ? buildHttpParams(request) : undefined;
+    return this.http.get<ListPaymentTransactionsResponse>(`${this.baseUrl}/payments`, { params });
   }
 
   /** POST /Licenses/current/cancel → cancels the current license and refunds unused days */

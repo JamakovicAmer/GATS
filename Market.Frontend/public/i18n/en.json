@@ -229,6 +229,7 @@
       "HOME": "Home",
       "INFO": "Company data",
       "PLANS": "Plans and license",
+      "PAYMENTS": "Payments",
       "PROFILE": "My profile",
       "LOGOUT": "Log out"
     },
@@ -279,6 +280,29 @@
       "MESSAGE_NO_REFUND": "Cancel the license \"{{plan}}\"? Nothing will be refunded (free plan, or no whole unused day). The license stops at once.",
       "DONE": "The license was cancelled.",
       "DONE_REFUND": "The license was cancelled. Refunded {{amount}} {{currency}} (reference {{reference}})."
+    },
+    "PAYMENTS": {
+      "TITLE": "Payments and refunds",
+      "SEARCH": "Reference or plan",
+      "TYPE": "Type",
+      "CURRENCY": "Currency",
+      "FROM": "From",
+      "TO": "To",
+      "CLEAR": "Clear filters",
+      "PERIOD_ERROR": "\"To\" cannot be before \"from\"",
+      "DATE": "Date",
+      "REFERENCE": "Reference",
+      "FOR": "for {{reference}}",
+      "PLAN": "Plan",
+      "AMOUNT": "Amount",
+      "RATE_TO_KM": "Rate to KM",
+      "AMOUNT_KM": "Amount in KM",
+      "CREATED_BY": "By",
+      "NO_DATA": "No payments match the filters.",
+      "TYPES": {
+        "PAYMENT": "Payment",
+        "REFUND": "Refund"
+      }
     },
     "CHECKOUT": {
       "TITLE": "Summary before payment",

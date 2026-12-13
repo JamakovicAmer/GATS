@@ -1,4 +1,13 @@
+import { BasePagedQuery } from '../../core/models/paging/base-paged-query';
+import { PageResult } from '../../core/models/paging/page-result';
+
 // Licenses of the active company (company owner only).
+
+/** Corresponds to: PaymentTransactionType.cs (sent and received as a number) */
+export enum PaymentTransactionType {
+  Payment = 1,
+  Refund = 2
+}
 
 // === QUERIES (READ) ===
 
@@ -78,6 +87,47 @@ export interface GetRefundPreviewQueryDto {
   /** null for a free license */
   currency: string | null;
 }
+
+/**
+ * Query parameters for GET /Licenses/payments (owner)
+ * Corresponds to: ListPaymentTransactionsQuery.cs
+ */
+export class ListPaymentTransactionsRequest extends BasePagedQuery {
+  /** search by reference or plan name */
+  search?: string | null;
+  type?: PaymentTransactionType | null;
+  /** e.g. "EUR" */
+  currency?: string | null;
+  /** ISO, UTC midnight of the first day (inclusive) */
+  fromUtc?: string | null;
+  /** ISO, UTC midnight of the last day (inclusive) */
+  toUtc?: string | null;
+}
+
+/**
+ * Response item for GET /Licenses/payments (newest first)
+ * Corresponds to: ListPaymentTransactionsQueryDto.cs
+ */
+export interface ListPaymentTransactionsQueryDto {
+  id: number;
+  createdAtUtc: string;
+  type: PaymentTransactionType;
+  reference: string;
+  planName: string;
+  /** always positive; the type says whether it is a payment or a refund */
+  amount: number;
+  currency: string;
+  /** applied rate plan currency → payment currency */
+  exchangeRate: number;
+  /** rate of the payment currency to KM */
+  rateToBase: number;
+  amountInBase: number;
+  /** for a refund: reference of the returned payment */
+  relatedReference: string | null;
+  createdBy: string;
+}
+
+export type ListPaymentTransactionsResponse = PageResult<ListPaymentTransactionsQueryDto>;
 
 // === COMMANDS (WRITE) ===
 
