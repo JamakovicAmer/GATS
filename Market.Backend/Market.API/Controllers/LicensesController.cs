@@ -3,6 +3,7 @@ using Market.Application.Modules.Licensing.Licenses.Commands.Cancel;
 using Market.Application.Modules.Licensing.Licenses.Commands.Purchase;
 using Market.Application.Modules.Licensing.Licenses.Queries.GetCurrent;
 using Market.Application.Modules.Licensing.Licenses.Queries.ListOffers;
+using Market.Application.Modules.Licensing.Licenses.Queries.ListPayments;
 using Market.Application.Modules.Licensing.Licenses.Queries.RefundPreview;
 using Market.Shared.Constants;
 using Market.Shared.Dtos;
@@ -93,5 +94,18 @@ public class LicensesController(ISender sender) : ControllerBase
     public async Task<CancelLicenseCommandDto> Cancel(CancellationToken ct)
     {
         return await sender.Send(new CancelLicenseCommand(), ct);
+    }
+
+    /// <summary>
+    /// Payments and refunds of the active company with paging and filters
+    /// (search, type, currency, fromUtc, toUtc), newest first.
+    /// </summary>
+    [HttpGet("payments")]
+    [Authorize(Policy = PolicyNames.CompanyOwner)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    public async Task<PageResult<ListPaymentTransactionsQueryDto>> Payments(
+        [FromQuery] ListPaymentTransactionsQuery query, CancellationToken ct)
+    {
+        return await sender.Send(query, ct);
     }
 }
