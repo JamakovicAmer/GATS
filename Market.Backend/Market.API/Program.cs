@@ -25,7 +25,7 @@ public partial class Program
             // 1) Standard builder (includes appsettings.json, appsettings.{ENV}.json,
             //    environment variables, user-secrets (Dev), and command-line args)
             //    WebRootPath is set explicitly, so the wwwroot folder is created on startup if it is missing
-            //    (otherwise ASP.NET Core serves no static files, e.g. uploaded product images).
+            //    (otherwise ASP.NET Core serves no static files, e.g. uploaded images).
             //
             var builder = WebApplication.CreateBuilder(new WebApplicationOptions
             {
