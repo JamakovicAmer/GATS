@@ -57,6 +57,7 @@ Svaki folder predstavlja jedan backend kontroler:
 | `lookups/` | `/Lookups` | all lookup lists for dropdowns and filters (cities, industries, job categories, employment types, seniority levels, work modes), anonymous |
 | `companies/` | `/Companies` | company registration (anonymous), the user's companies, switching the active company, reading and (Owner) updating the active company |
 | `license-plans/` | `/LicensePlans` | (Admin) license plans: list with paging and filters, details, create, update, delete |
+| `licenses/` | `/Licenses` | licenses of the active company: plan offers in KM/EUR/USD, current license, purchase (simulated payment), free plan, cancellation with refund, payment history |
 
 ---
 

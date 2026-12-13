@@ -229,6 +229,7 @@
       "HOME": "Početna",
       "INFO": "Podaci o firmi",
       "PLANS": "Planovi i licenca",
+      "PAYMENTS": "Uplate i povrati",
       "PROFILE": "Moj profil",
       "LOGOUT": "Odjava"
     },
@@ -279,6 +280,29 @@
       "MESSAGE_NO_REFUND": "Otkazati licencu \"{{plan}}\"? Ništa neće biti vraćeno (besplatan plan ili nema cijelog neiskorištenog dana). Licenca prestaje odmah.",
       "DONE": "Licenca je otkazana.",
       "DONE_REFUND": "Licenca je otkazana. Vraćeno je {{amount}} {{currency}} (referenca {{reference}})."
+    },
+    "PAYMENTS": {
+      "TITLE": "Uplate i povrati",
+      "SEARCH": "Referenca ili plan",
+      "TYPE": "Vrsta",
+      "CURRENCY": "Valuta",
+      "FROM": "Od",
+      "TO": "Do",
+      "CLEAR": "Očisti filtere",
+      "PERIOD_ERROR": "\"Do\" ne može biti prije \"od\"",
+      "DATE": "Datum",
+      "REFERENCE": "Referenca",
+      "FOR": "za {{reference}}",
+      "PLAN": "Plan",
+      "AMOUNT": "Iznos",
+      "RATE_TO_KM": "Kurs prema KM",
+      "AMOUNT_KM": "Iznos u KM",
+      "CREATED_BY": "Izvršio",
+      "NO_DATA": "Nema uplata za odabrane filtere.",
+      "TYPES": {
+        "PAYMENT": "Uplata",
+        "REFUND": "Povrat"
+      }
     },
     "CHECKOUT": {
       "TITLE": "Pregled prije plaćanja",
