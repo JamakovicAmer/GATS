@@ -1,6 +1,7 @@
 ﻿using Market.Application.Abstractions;
 using Market.Infrastructure.Common;
 using Market.Domain.Entities.Finance;
+using Market.Domain.Entities.Jobs;
 using Market.Domain.Entities.Licensing;
 using Market.Domain.Entities.Lookups;
 
@@ -30,6 +31,8 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<CompanyLicenseEntity> CompanyLicenses => Set<CompanyLicenseEntity>();
 
     public DbSet<PaymentTransactionEntity> PaymentTransactions => Set<PaymentTransactionEntity>();
+
+    public DbSet<JobPostEntity> JobPosts => Set<JobPostEntity>();
 
     private readonly TimeProvider _clock;
     private readonly TenantContext? _tenant;
