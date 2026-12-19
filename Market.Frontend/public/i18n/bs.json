@@ -358,6 +358,22 @@
       "CURRENCY": "Valuta",
       "IS_GROSS": "Bruto iznos",
       "IS_PUBLIC": "Prikaži platu u javnom oglasu"
+    },
+    "COPY_LINK": "Kopiraj javni link",
+    "LINK_COPIED": "Javni link je kopiran.",
+    "ACTIONS": {
+      "PUBLISH": "Objavi",
+      "PUBLISH_TITLE": "Objava oglasa",
+      "PUBLISH_CONFIRM": "Objaviti \"{{name}}\"? Kandidati će se moći prijaviti preko javnog linka.",
+      "PUBLISH_DONE": "Oglas je objavljen.",
+      "CLOSE": "Zatvori",
+      "CLOSE_TITLE": "Zatvaranje oglasa",
+      "CLOSE_CONFIRM": "Zatvoriti \"{{name}}\"? Nove prijave se više neće primati; postojeće ostaju na tabli.",
+      "CLOSE_DONE": "Oglas je zatvoren.",
+      "ARCHIVE": "Arhiviraj",
+      "ARCHIVE_TITLE": "Arhiviranje oglasa",
+      "ARCHIVE_CONFIRM": "Arhivirati \"{{name}}\"? Oglas se više neće prikazivati na listi, osim kad se filtrira po statusu Arhiviran.",
+      "ARCHIVE_DONE": "Oglas je arhiviran."
     }
   },
   "PIPELINE": {

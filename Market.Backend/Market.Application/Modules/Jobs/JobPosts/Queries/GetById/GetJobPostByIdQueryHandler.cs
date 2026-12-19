@@ -37,6 +37,7 @@ public sealed class GetJobPostByIdQueryHandler(IAppDbContext ctx, ICurrentTenant
                 PublishedAtUtc = p.PublishedAtUtc,
                 ClosedAtUtc = p.ClosedAtUtc,
                 CreatedAtUtc = p.CreatedAtUtc,
+                PublicToken = p.PublicToken,
                 CreatedBy = p.CreatedByUser!.Firstname + " " + p.CreatedByUser.Lastname
             })
             .FirstOrDefaultAsync(ct)

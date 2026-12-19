@@ -1,3 +1,4 @@
+using Market.Tests.CompanyTests;
 using System.Net;
 using System.Net.Http.Json;
 
@@ -35,6 +36,16 @@ public static class JobPostTestHelper
         OpenPositions = openPositions,
         ApplicationDeadline = deadline ?? DateTime.UtcNow.Date.AddDays(30)
     };
+
+    /// <summary>
+    /// A new company whose owner can publish job posts. Every test gets its own company,
+    /// so published posts of one test never affect another.
+    /// </summary>
+    public static async Task<(HttpClient Owner, int CompanyId)> NewPublishingOwnerAsync(CustomWebApplicationFactory<Program> factory)
+    {
+        var (company, _) = await CompanyTestHelper.RegisterCompanyAsync(factory.CreateClient());
+        return (factory.WithToken(company.AccessToken), company.CompanyId);
+    }
 
     /// <summary>Creates a post and returns its Id (expects 201).</summary>
     public static async Task<int> CreateAsync(HttpClient client, object request)

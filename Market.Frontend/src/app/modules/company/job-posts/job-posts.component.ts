@@ -2,7 +2,7 @@ import { Component, computed, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { debounceTime, distinctUntilChanged, filter, map, switchMap, tap } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter, map, Observable, switchMap, tap } from 'rxjs';
 import { CompanyRole } from '../../../api-services/companies/companies-api.model';
 import {
   JobPostStatus,
@@ -149,6 +149,46 @@ export class JobPostsComponent
           this.toaster.error(getErrorMessage(err));
         }
       });
+  }
+
+  /** Publish, close or archive after a confirmation; the server checks that the step is allowed */
+  changeStatus(post: ListJobPostsQueryDto, action: 'publish' | 'close' | 'archive'): void {
+    const key = action.toUpperCase();
+    const requests: Record<typeof action, () => Observable<void>> = {
+      publish: () => this.api.publish(post.id),
+      close: () => this.api.close(post.id),
+      archive: () => this.api.archive(post.id)
+    };
+
+    this.dialogHelper
+      .confirm(`JOB_POSTS.ACTIONS.${key}_TITLE`, `JOB_POSTS.ACTIONS.${key}_CONFIRM`, { name: post.title })
+      .pipe(
+        filter((result) => result?.button === DialogButton.YES),
+        tap(() => this.startLoading()),
+        switchMap(() => requests[action]())
+      )
+      .subscribe({
+        next: () => {
+          this.toaster.success(this.translate.instant(`JOB_POSTS.ACTIONS.${key}_DONE`));
+          this.loadPagedData();
+        },
+        error: (err) => {
+          this.stopLoading();
+          this.toaster.error(getErrorMessage(err));
+        }
+      });
+  }
+
+  /** Public link of a published post (the candidate page is /jobs/{token}) */
+  publicUrl(post: ListJobPostsQueryDto): string {
+    return `${window.location.origin}/jobs/${post.publicToken}`;
+  }
+
+  copyPublicLink(post: ListJobPostsQueryDto): void {
+    navigator.clipboard
+      .writeText(this.publicUrl(post))
+      .then(() => this.toaster.success(this.translate.instant('JOB_POSTS.LINK_COPIED')))
+      .catch(() => this.toaster.error(this.publicUrl(post)));
   }
 
   private goToFirstPage(): void {

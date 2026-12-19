@@ -136,6 +136,30 @@
                 <mat-icon>edit</mat-icon>
               </a>
             }
+            @if (post.status === JobPostStatus.Published) {
+              <button mat-icon-button type="button" (click)="copyPublicLink(post)" [matTooltip]="'JOB_POSTS.COPY_LINK' | translate">
+                <mat-icon>link</mat-icon>
+              </button>
+            }
+            @if (canManage()) {
+              @switch (post.status) {
+                @case (JobPostStatus.Draft) {
+                  <button mat-icon-button color="primary" type="button" (click)="changeStatus(post, 'publish')" [matTooltip]="'JOB_POSTS.ACTIONS.PUBLISH' | translate">
+                    <mat-icon>publish</mat-icon>
+                  </button>
+                }
+                @case (JobPostStatus.Published) {
+                  <button mat-icon-button type="button" (click)="changeStatus(post, 'close')" [matTooltip]="'JOB_POSTS.ACTIONS.CLOSE' | translate">
+                    <mat-icon>lock_clock</mat-icon>
+                  </button>
+                }
+                @case (JobPostStatus.Closed) {
+                  <button mat-icon-button type="button" (click)="changeStatus(post, 'archive')" [matTooltip]="'JOB_POSTS.ACTIONS.ARCHIVE' | translate">
+                    <mat-icon>inventory_2</mat-icon>
+                  </button>
+                }
+              }
+            }
             @if (canManage() && post.status === JobPostStatus.Draft) {
               <button
                 mat-icon-button
