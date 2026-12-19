@@ -129,6 +129,21 @@
       "LOGOUT": "Odjava"
     }
   },
+  "PUBLIC_JOB": {
+    "SALARY": "Plata",
+    "GROSS": "bruto",
+    "NET": "neto",
+    "SALARY_HIDDEN": "Nije navedena",
+    "POSITIONS": "Broj pozicija",
+    "DEADLINE": "Rok za prijave",
+    "PUBLISHED": "Objavljeno",
+    "DESCRIPTION": "O poslu",
+    "EMPLOYEES": "Broj uposlenih: {{count}}",
+    "WEBSITE": "Web stranica",
+    "NOT_FOUND_TITLE": "Ovaj oglas nije dostupan",
+    "NOT_FOUND_TEXT": "Možda je zatvoren, rok za prijave je prošao ili link nije ispravan.",
+    "HOME": "Početna stranica"
+  },
   "LANDING": {
     "HERO_TITLE": "Zapošljavanje na jednom mjestu",
     "HERO_DESCRIPTION": "GATS (Generic ATS) pomaže firmama da objave oglase za posao i prate svaku prijavu kroz vlastiti proces selekcije.",

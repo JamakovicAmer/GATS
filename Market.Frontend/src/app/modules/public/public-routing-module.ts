@@ -4,6 +4,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { PublicLayoutComponent } from './public-layout/public-layout.component';
 import { LandingComponent } from './landing/landing.component';
 import { ConverterComponent } from './converter/converter.component';
+import { JobDetailComponent } from './job-detail/job-detail.component';
 
 const routes: Routes = [
   {
@@ -18,6 +19,11 @@ const routes: Routes = [
       {
         path: 'converter',
         component: ConverterComponent
+      },
+      // public job page; the link uses the random token, not the Id
+      {
+        path: 'jobs/:token',
+        component: JobDetailComponent
       },
 
       { path: '**', redirectTo: '' }

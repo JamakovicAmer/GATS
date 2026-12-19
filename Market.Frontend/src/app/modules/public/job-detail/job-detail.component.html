@@ -1,0 +1,82 @@
+<div class="job-page">
+  @if (isLoading) {
+    <div class="state">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  } @else if (notFound || !post) {
+    <mat-card appearance="outlined" class="state">
+      <mat-icon>work_off</mat-icon>
+      <h2>{{ 'PUBLIC_JOB.NOT_FOUND_TITLE' | translate }}</h2>
+      <p>{{ 'PUBLIC_JOB.NOT_FOUND_TEXT' | translate }}</p>
+      <a mat-stroked-button color="primary" routerLink="/">{{ 'PUBLIC_JOB.HOME' | translate }}</a>
+    </mat-card>
+  } @else {
+    <div class="layout">
+      <mat-card appearance="outlined" class="main">
+        <mat-card-content>
+          <div class="company-line">{{ post.company.name }}</div>
+          <h1>{{ post.title }}</h1>
+
+          <div class="chips">
+            <span class="chip"><mat-icon>place</mat-icon>{{ post.cityName }}</span>
+            <span class="chip"><mat-icon>category</mat-icon>{{ post.jobCategoryName }}</span>
+            <span class="chip"><mat-icon>schedule</mat-icon>{{ post.employmentTypeName }}</span>
+            <span class="chip"><mat-icon>trending_up</mat-icon>{{ post.seniorityLevelName }}</span>
+            <span class="chip"><mat-icon>home_work</mat-icon>{{ post.workModeName }}</span>
+          </div>
+
+          <dl class="facts">
+            <div>
+              <dt>{{ 'PUBLIC_JOB.SALARY' | translate }}</dt>
+              <dd>
+                @if (hasSalary) {
+                  {{ post.salaryMin != null ? (post.salaryMin | number: '1.0-2') : '…' }}
+                  – {{ post.salaryMax != null ? (post.salaryMax | number: '1.0-2') : '…' }}
+                  {{ currencyLabel(post.salaryCurrencyCode ?? '') }}
+                  ({{ (post.isSalaryGross ? 'PUBLIC_JOB.GROSS' : 'PUBLIC_JOB.NET') | translate }})
+                } @else {
+                  {{ 'PUBLIC_JOB.SALARY_HIDDEN' | translate }}
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>{{ 'PUBLIC_JOB.POSITIONS' | translate }}</dt>
+              <dd>{{ post.openPositions }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'PUBLIC_JOB.DEADLINE' | translate }}</dt>
+              <dd>{{ post.applicationDeadlineUtc | date: 'dd.MM.yyyy' : 'UTC' }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'PUBLIC_JOB.PUBLISHED' | translate }}</dt>
+              <dd>{{ post.publishedAtUtc | date: 'dd.MM.yyyy' }}</dd>
+            </div>
+          </dl>
+
+          <h2>{{ 'PUBLIC_JOB.DESCRIPTION' | translate }}</h2>
+          <p class="description">{{ post.description }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card appearance="outlined" class="company">
+        <mat-card-content>
+          @if (post.company.logoUrl) {
+            <img class="logo" [src]="post.company.logoUrl | apiUrl" [alt]="post.company.name" />
+          }
+          <h2>{{ post.company.name }}</h2>
+          <p class="muted">{{ post.company.industryName }} · {{ post.company.cityName }}</p>
+          <p class="muted">{{ 'PUBLIC_JOB.EMPLOYEES' | translate: { count: post.company.employeeCount } }}</p>
+          @if (post.company.description) {
+            <p class="company-description">{{ post.company.description }}</p>
+          }
+          @if (post.company.website) {
+            <a mat-button color="primary" [href]="post.company.website" target="_blank" rel="noopener">
+              <mat-icon>open_in_new</mat-icon>
+              {{ 'PUBLIC_JOB.WEBSITE' | translate }}
+            </a>
+          }
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+</div>
