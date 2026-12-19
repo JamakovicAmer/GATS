@@ -461,6 +461,14 @@
     "CLOSED": "Faze zatvorenog ili arhiviranog oglasa se ne mogu mijenjati.",
     "OPEN": "Faze pipelinea"
   },
+  "BOARD": {
+    "TITLE": "Tabla prijava",
+    "OPEN": "Tabla prijava",
+    "HINT": "Prevucite prijavu u drugu fazu. Zapošljavanje i odbijanje se rade posebnom akcijom.",
+    "EMPTY": "Nema prijava",
+    "AVAILABLE": "Može početi od {{date}}",
+    "MOVED": "Prijava {{name}} je premještena."
+  },
   "COMMON": {
     "YES": "Da",
     "NO": "Ne",

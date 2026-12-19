@@ -1,3 +1,4 @@
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { NgModule } from '@angular/core';
 
 import { CompanyRoutingModule } from './company-routing-module';
@@ -11,6 +12,7 @@ import { PaymentsComponent } from './payments/payments.component';
 import { JobPostsComponent } from './job-posts/job-posts.component';
 import { JobPostUpsertComponent } from './job-posts/job-post-upsert/job-post-upsert.component';
 import { JobPipelineComponent } from './job-posts/job-pipeline/job-pipeline.component';
+import { JobBoardComponent } from './job-posts/job-board/job-board.component';
 
 /**
  * Company area (/company/...): pages for members of the active company.
@@ -25,10 +27,13 @@ import { JobPipelineComponent } from './job-posts/job-pipeline/job-pipeline.comp
     PaymentsComponent,
     JobPostsComponent,
     JobPostUpsertComponent,
-    JobPipelineComponent
+    JobPipelineComponent,
+    JobBoardComponent
   ],
   imports: [
     SharedModule,
+    // Kanban board (drag and drop of applications)
+    DragDropModule,
     CompanyRoutingModule,
     // "My profile" (/company/profile) – same page as /client/profile
     AccountModule

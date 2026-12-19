@@ -9,6 +9,7 @@ import { PaymentsComponent } from './payments/payments.component';
 import { JobPostsComponent } from './job-posts/job-posts.component';
 import { JobPostUpsertComponent } from './job-posts/job-post-upsert/job-post-upsert.component';
 import { JobPipelineComponent } from './job-posts/job-pipeline/job-pipeline.component';
+import { JobBoardComponent } from './job-posts/job-board/job-board.component';
 import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
 import { CompanyRole } from '../../api-services/companies/companies-api.model';
 
@@ -27,6 +28,8 @@ const routes: Routes = [
       { path: 'jobs', component: JobPostsComponent },
       // every member sees the stages; changes are shown to Owner and Recruiter only
       { path: 'jobs/:id/stages', component: JobPipelineComponent },
+      // Kanban board; every member sees it, Owner and Recruiter move the cards
+      { path: 'jobs/:id/board', component: JobBoardComponent },
       {
         path: 'jobs/add',
         component: JobPostUpsertComponent,
