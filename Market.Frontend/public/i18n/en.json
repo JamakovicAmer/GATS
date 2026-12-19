@@ -129,6 +129,21 @@
       "LOGOUT": "Log out"
     }
   },
+  "PUBLIC_JOB": {
+    "SALARY": "Salary",
+    "GROSS": "gross",
+    "NET": "net",
+    "SALARY_HIDDEN": "Not stated",
+    "POSITIONS": "Open positions",
+    "DEADLINE": "Apply by",
+    "PUBLISHED": "Published",
+    "DESCRIPTION": "About the job",
+    "EMPLOYEES": "{{count}} employees",
+    "WEBSITE": "Website",
+    "NOT_FOUND_TITLE": "This job post is not available",
+    "NOT_FOUND_TEXT": "It may have been closed, its deadline may have passed, or the link is not correct.",
+    "HOME": "Home page"
+  },
   "LANDING": {
     "HERO_TITLE": "Hiring, organized",
     "HERO_DESCRIPTION": "GATS (Generic ATS) helps companies publish job posts and follow every application through their own hiring pipeline.",
