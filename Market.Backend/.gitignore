@@ -1,3 +1,5 @@
 # Files uploaded through the API (e.g. company and job post images) are user data, not source code.
 # LocalFileStorage stores them in Market.API/wwwroot/uploads; the folder is created when needed.
 **/wwwroot/uploads/
+# LocalPrivateFileStorage keeps applicants' CVs (personal data) in Market.API/App_Data/private
+**/App_Data/

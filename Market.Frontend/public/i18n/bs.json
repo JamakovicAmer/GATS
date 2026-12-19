@@ -143,7 +143,8 @@
     "WEBSITE": "Web stranica",
     "NOT_FOUND_TITLE": "Ovaj oglas nije dostupan",
     "NOT_FOUND_TEXT": "Možda je zatvoren, rok za prijave je prošao ili link nije ispravan.",
-    "HOME": "Početna stranica"
+    "HOME": "Početna stranica",
+    "APPLY": "Prijavi se"
   },
   "JOB_SEARCH": {
     "TITLE": "Oglasi za posao",
@@ -155,6 +156,35 @@
     "SALARY_HINT": "Plate u drugim valutama se preračunavaju u KM po trenutnom kursu. Uz filter plate se ne prikazuju oglasi bez javne plate.",
     "NO_RESULTS": "Nema otvorenih oglasa za odabrane filtere.",
     "DEADLINE": "Prijave do {{date}}"
+  },
+  "APPLY": {
+    "TITLE": "Prijava na oglas",
+    "BACK": "Nazad na oglas",
+    "ALL_JOBS": "Svi oglasi",
+    "PERSONAL": "Lični podaci",
+    "FIRST_NAME": "Ime",
+    "LAST_NAME": "Prezime",
+    "EMAIL": "Email",
+    "PHONE": "Telefon",
+    "CITY": "Grad",
+    "LINKEDIN": "LinkedIn profil (nije obavezno)",
+    "PORTFOLIO": "Portfolio ili GitHub (nije obavezno)",
+    "APPLICATION": "Prijava",
+    "COVER_LETTER": "Propratno pismo",
+    "SALARY_MIN": "Željena plata od",
+    "SALARY_MAX": "Željena plata do",
+    "SALARY_RANGE": "Iznos \"do\" ne može biti manji od iznosa \"od\".",
+    "CURRENCY": "Valuta",
+    "AVAILABLE_FROM": "Mogu početi od",
+    "CV": "Odaberi CV (PDF)",
+    "CV_NONE": "Fajl nije odabran (PDF, do 5 MB)",
+    "CV_TYPE": "CV mora biti PDF fajl.",
+    "CV_SIZE": "CV može imati najviše 5 MB.",
+    "GDPR": "Saglasan/saglasna sam da {{company}} obrađuje moje lične podatke za ovaj i slične oglase.",
+    "GDPR_REQUIRED": "Za prijavu je potrebna saglasnost.",
+    "SUBMIT": "Pošalji prijavu",
+    "DONE_TITLE": "Prijava je poslana",
+    "DONE_TEXT": "Hvala! Vaša prijava na oglas \"{{job}}\" je poslana firmi {{company}}."
   },
   "LANDING": {
     "HERO_TITLE": "Zapošljavanje na jednom mjestu",
