@@ -10,6 +10,7 @@ public sealed class ListJobPostsQuery : BasePagedQuery<ListJobPostsQueryDto>
     /// <summary>Search by title (contains, case-insensitive). (optional)</summary>
     public string? Search { get; init; }
 
+    /// <summary>null = every status except Archived</summary>
     public JobPostStatus? Status { get; init; }
 
     public int? CityId { get; init; }

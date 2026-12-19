@@ -1,3 +1,5 @@
+using Market.Domain.Entities.Jobs;
+
 namespace Market.Application.Modules.Jobs.JobPosts.Queries.List;
 
 public sealed class ListJobPostsQueryHandler(IAppDbContext ctx, ICurrentTenantService tenant)
@@ -18,6 +20,9 @@ public sealed class ListJobPostsQueryHandler(IAppDbContext ctx, ICurrentTenantSe
 
         if (request.Status is not null)
             q = q.Where(p => p.Status == request.Status);
+        else
+            // archived posts are shown only when asked for explicitly
+            q = q.Where(p => p.Status != JobPostStatus.Archived);
 
         if (request.CityId is not null)
             q = q.Where(p => p.CityId == request.CityId);
@@ -42,6 +47,8 @@ public sealed class ListJobPostsQueryHandler(IAppDbContext ctx, ICurrentTenantSe
                 OpenPositions = p.OpenPositions,
                 ApplicationDeadlineUtc = p.ApplicationDeadlineUtc,
                 CreatedAtUtc = p.CreatedAtUtc,
+                PublishedAtUtc = p.PublishedAtUtc,
+                PublicToken = p.PublicToken,
                 CreatedBy = p.CreatedByUser!.Firstname + " " + p.CreatedByUser.Lastname
             });
 

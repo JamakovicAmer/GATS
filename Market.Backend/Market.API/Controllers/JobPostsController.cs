@@ -1,3 +1,4 @@
+using Market.Application.Modules.Jobs.JobPosts.Commands.ChangeStatus;
 using Market.Application.Modules.Jobs.JobPosts.Commands.Create;
 using Market.Application.Modules.Jobs.JobPosts.Commands.Delete;
 using Market.Application.Modules.Jobs.JobPosts.Commands.Update;
@@ -55,6 +56,39 @@ public class JobPostsController(ISender sender) : ControllerBase
         // Id from the route takes precedence
         command.Id = id;
         await sender.Send(command, ct);
+    }
+
+    /// <summary>Draft → Published. Deadline already passed or another status → 409.</summary>
+    [HttpPost("{id:int}/publish")]
+    [Authorize(Policy = PolicyNames.CompanyRecruiter)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status409Conflict)]
+    public async Task Publish(int id, CancellationToken ct)
+    {
+        await sender.Send(new ChangeJobPostStatusCommand { Id = id, Action = JobPostStatusAction.Publish }, ct);
+    }
+
+    /// <summary>Published → Closed (no new applications). Another status → 409.</summary>
+    [HttpPost("{id:int}/close")]
+    [Authorize(Policy = PolicyNames.CompanyRecruiter)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status409Conflict)]
+    public async Task Close(int id, CancellationToken ct)
+    {
+        await sender.Send(new ChangeJobPostStatusCommand { Id = id, Action = JobPostStatusAction.Close }, ct);
+    }
+
+    /// <summary>Closed → Archived. Another status → 409.</summary>
+    [HttpPost("{id:int}/archive")]
+    [Authorize(Policy = PolicyNames.CompanyRecruiter)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status409Conflict)]
+    public async Task Archive(int id, CancellationToken ct)
+    {
+        await sender.Send(new ChangeJobPostStatusCommand { Id = id, Action = JobPostStatusAction.Archive }, ct);
     }
 
     /// <summary>Deletes a draft; any other status → 409.</summary>

@@ -15,6 +15,9 @@ public sealed class ListJobPostsQueryDto
     public required string SalaryCurrencyCode { get; init; }
     public required int OpenPositions { get; init; }
     public required DateTime ApplicationDeadlineUtc { get; init; }
+    public DateTime? PublishedAtUtc { get; init; }
+    /// <summary>Part of the public link (/jobs/{token}); the link works only while the post is published.</summary>
+    public required Guid PublicToken { get; init; }
     public required DateTime CreatedAtUtc { get; init; }
     public required string CreatedBy { get; init; }
 }
