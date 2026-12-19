@@ -51,6 +51,30 @@
     </div>
   </div>
 
+  @if (publishing) {
+    <div class="license-bar" [class.warning]="!publishing.canPublish">
+      <mat-icon>{{ publishing.hasValidLicense ? 'workspace_premium' : 'warning' }}</mat-icon>
+      @if (publishing.hasValidLicense) {
+        <span>
+          {{ 'JOB_POSTS.LICENSE.USAGE' | translate: {
+            plan: publishing.planName,
+            count: publishing.publishedCount,
+            max: publishing.maxActiveJobPosts ?? ('JOB_POSTS.LICENSE.UNLIMITED' | translate),
+            date: (publishing.licenseEndsAtUtc | date: 'dd.MM.yyyy')
+          } }}
+          @if (!publishing.canPublish) {
+            {{ 'JOB_POSTS.LICENSE.LIMIT_REACHED' | translate }}
+          }
+        </span>
+      } @else {
+        <span>{{ 'JOB_POSTS.LICENSE.NONE' | translate }}</span>
+      }
+      @if (isOwner() && !publishing.canPublish) {
+        <a mat-stroked-button routerLink="/company/plans">{{ 'JOB_POSTS.LICENSE.PLANS' | translate }}</a>
+      }
+    </div>
+  }
+
   @if (isLoading && items.length === 0) {
     <app-fit-table-skeleton [rows]="4" [columns]="7" [showActions]="true" />
   } @else if (errorMessage) {
@@ -144,7 +168,7 @@
             @if (canManage()) {
               @switch (post.status) {
                 @case (JobPostStatus.Draft) {
-                  <button mat-icon-button color="primary" type="button" (click)="changeStatus(post, 'publish')" [matTooltip]="'JOB_POSTS.ACTIONS.PUBLISH' | translate">
+                  <button mat-icon-button color="primary" type="button" [disabled]="publishing?.canPublish === false" (click)="changeStatus(post, 'publish')" [matTooltip]="'JOB_POSTS.ACTIONS.PUBLISH' | translate">
                     <mat-icon>publish</mat-icon>
                   </button>
                 }

@@ -87,6 +87,20 @@ export interface GetJobPostByIdQueryDto {
   createdBy: string;
 }
 
+/**
+ * Response for GET /JobPosts/publishing-status (every member)
+ * Corresponds to: GetPublishingStatusQueryDto.cs
+ */
+export interface GetPublishingStatusQueryDto {
+  hasValidLicense: boolean;
+  planName: string | null;
+  licenseEndsAtUtc: string | null;
+  /** null = unlimited (or no license) */
+  maxActiveJobPosts: number | null;
+  publishedCount: number;
+  canPublish: boolean;
+}
+
 // === COMMANDS (WRITE) ===
 
 /**

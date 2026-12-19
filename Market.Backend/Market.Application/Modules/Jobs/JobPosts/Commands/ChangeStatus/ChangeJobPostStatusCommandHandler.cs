@@ -1,3 +1,4 @@
+using Market.Application.Modules.Jobs.JobPosts.Common;
 using Market.Domain.Entities.Jobs;
 
 namespace Market.Application.Modules.Jobs.JobPosts.Commands.ChangeStatus;
@@ -20,6 +21,8 @@ public sealed class ChangeJobPostStatusCommandHandler(IAppDbContext ctx, ICurren
                 // a post that nobody can apply to any more would be published for nothing
                 if (post.ApplicationDeadlineUtc < nowUtc)
                     throw new MarketConflictException("Rok za prijave je prošao. Produžite rok pa objavite oglas.");
+                // Flow 2: valid license and a free place in the plan limit
+                JobPublishingRules.EnsureCanPublish(await JobPublishingRules.GetStateAsync(ctx, nowUtc, ct));
                 post.Status = JobPostStatus.Published;
                 post.PublishedAtUtc = nowUtc;
                 break;

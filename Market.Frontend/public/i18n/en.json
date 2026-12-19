@@ -374,6 +374,13 @@
       "ARCHIVE_TITLE": "Archive job post",
       "ARCHIVE_CONFIRM": "Archive \"{{name}}\"? It will be hidden from the list unless you filter by the Archived status.",
       "ARCHIVE_DONE": "The job post has been archived."
+    },
+    "LICENSE": {
+      "USAGE": "Plan {{plan}}: {{count}} of {{max}} job posts published, valid until {{date}}.",
+      "UNLIMITED": "unlimited",
+      "LIMIT_REACHED": "The limit is reached; close a job post or choose a bigger plan to publish another one.",
+      "NONE": "The company has no valid license, so job posts cannot be published.",
+      "PLANS": "Plans and license"
     }
   },
   "PIPELINE": {

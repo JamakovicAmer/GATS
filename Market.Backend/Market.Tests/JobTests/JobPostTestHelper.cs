@@ -1,4 +1,5 @@
 using Market.Tests.CompanyTests;
+using Market.Tests.LicensingTests;
 using System.Net;
 using System.Net.Http.Json;
 
@@ -38,13 +39,19 @@ public static class JobPostTestHelper
     };
 
     /// <summary>
-    /// A new company whose owner can publish job posts. Every test gets its own company,
+    /// A new company with a Basic license, so its owner can publish job posts. Every test gets its own company,
     /// so published posts of one test never affect another.
     /// </summary>
     public static async Task<(HttpClient Owner, int CompanyId)> NewPublishingOwnerAsync(CustomWebApplicationFactory<Program> factory)
     {
         var (company, _) = await CompanyTestHelper.RegisterCompanyAsync(factory.CreateClient());
-        return (factory.WithToken(company.AccessToken), company.CompanyId);
+        var owner = factory.WithToken(company.AccessToken);
+
+        // Basic plan: up to 5 published posts
+        var purchase = await LicensingTestHelper.PurchaseAsync(owner, LicensingTestHelper.BasicPlanId, "EUR");
+        Assert.True(purchase.IsSuccessStatusCode, $"License purchase failed: {(int)purchase.StatusCode}");
+
+        return (owner, company.CompanyId);
     }
 
     /// <summary>Creates a post and returns its Id (expects 201).</summary>

@@ -4,6 +4,7 @@ using Market.Application.Modules.Jobs.JobPosts.Commands.Delete;
 using Market.Application.Modules.Jobs.JobPosts.Commands.Update;
 using Market.Application.Modules.Jobs.JobPosts.Queries.GetById;
 using Market.Application.Modules.Jobs.JobPosts.Queries.List;
+using Market.Application.Modules.Jobs.JobPosts.Queries.PublishingStatus;
 using Market.Shared.Constants;
 using Market.Shared.Dtos;
 
@@ -23,6 +24,13 @@ public class JobPostsController(ISender sender) : ControllerBase
     public async Task<PageResult<ListJobPostsQueryDto>> List([FromQuery] ListJobPostsQuery query, CancellationToken ct)
     {
         return await sender.Send(query, ct);
+    }
+
+    /// <summary>License usage: can the company publish now, and how many posts are published of the plan limit.</summary>
+    [HttpGet("publishing-status")]
+    public async Task<GetPublishingStatusQueryDto> PublishingStatus(CancellationToken ct)
+    {
+        return await sender.Send(new GetPublishingStatusQuery(), ct);
     }
 
     [HttpGet("{id:int}")]
@@ -58,7 +66,7 @@ public class JobPostsController(ISender sender) : ControllerBase
         await sender.Send(command, ct);
     }
 
-    /// <summary>Draft → Published. Deadline already passed or another status → 409.</summary>
+    /// <summary>Draft → Published. Deadline passed, no valid license, plan limit reached or another status → 409.</summary>
     [HttpPost("{id:int}/publish")]
     [Authorize(Policy = PolicyNames.CompanyRecruiter)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
