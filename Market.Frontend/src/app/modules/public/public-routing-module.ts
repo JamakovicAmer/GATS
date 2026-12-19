@@ -5,6 +5,7 @@ import { PublicLayoutComponent } from './public-layout/public-layout.component';
 import { LandingComponent } from './landing/landing.component';
 import { ConverterComponent } from './converter/converter.component';
 import { JobDetailComponent } from './job-detail/job-detail.component';
+import { JobSearchComponent } from './job-search/job-search.component';
 
 const routes: Routes = [
   {
@@ -19,6 +20,10 @@ const routes: Routes = [
       {
         path: 'converter',
         component: ConverterComponent
+      },
+      {
+        path: 'jobs',
+        component: JobSearchComponent
       },
       // public job page; the link uses the random token, not the Id
       {

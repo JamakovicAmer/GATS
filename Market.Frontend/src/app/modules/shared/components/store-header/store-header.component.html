@@ -5,6 +5,10 @@
   </a>
 
   <nav class="store-nav">
+    <a mat-button class="nav-button" routerLink="/jobs" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <mat-icon>work</mat-icon>
+      <span class="nav-label">{{ 'PUBLIC.NAV.JOBS' | translate }}</span>
+    </a>
     <a mat-button class="nav-button" routerLink="/converter" routerLinkActive="active">
       <mat-icon>currency_exchange</mat-icon>
       <span class="nav-label">{{ 'PUBLIC.NAV.CONVERTER' | translate }}</span>

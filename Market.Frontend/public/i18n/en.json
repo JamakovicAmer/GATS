@@ -120,6 +120,7 @@
   },
   "PUBLIC": {
     "NAV": {
+      "JOBS": "Job posts",
       "MY_ACCOUNT": "My account",
       "LOGIN": "Log in",
       "CONVERTER": "Currency converter",
@@ -143,6 +144,17 @@
     "NOT_FOUND_TITLE": "This job post is not available",
     "NOT_FOUND_TEXT": "It may have been closed, its deadline may have passed, or the link is not correct.",
     "HOME": "Home page"
+  },
+  "JOB_SEARCH": {
+    "TITLE": "Job posts",
+    "SEARCH": "Job title",
+    "COMPANY": "Company",
+    "CITY": "City",
+    "EMPLOYMENT_TYPE": "Employment type",
+    "MIN_SALARY": "Salary from",
+    "SALARY_HINT": "Salaries in other currencies are converted to KM at the current exchange rate. Posts without a public salary are left out when the salary filter is used.",
+    "NO_RESULTS": "No open job posts match the filters.",
+    "DEADLINE": "Apply by {{date}}"
   },
   "LANDING": {
     "HERO_TITLE": "Hiring, organized",

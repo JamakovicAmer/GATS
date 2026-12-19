@@ -120,6 +120,7 @@
   },
   "PUBLIC": {
     "NAV": {
+      "JOBS": "Oglasi",
       "MY_ACCOUNT": "Moj nalog",
       "LOGIN": "Prijava",
       "CONVERTER": "Konvertor valuta",
@@ -143,6 +144,17 @@
     "NOT_FOUND_TITLE": "Ovaj oglas nije dostupan",
     "NOT_FOUND_TEXT": "Možda je zatvoren, rok za prijave je prošao ili link nije ispravan.",
     "HOME": "Početna stranica"
+  },
+  "JOB_SEARCH": {
+    "TITLE": "Oglasi za posao",
+    "SEARCH": "Naziv posla",
+    "COMPANY": "Firma",
+    "CITY": "Grad",
+    "EMPLOYMENT_TYPE": "Vrsta zaposlenja",
+    "MIN_SALARY": "Plata od",
+    "SALARY_HINT": "Plate u drugim valutama se preračunavaju u KM po trenutnom kursu. Uz filter plate se ne prikazuju oglasi bez javne plate.",
+    "NO_RESULTS": "Nema otvorenih oglasa za odabrane filtere.",
+    "DEADLINE": "Prijave do {{date}}"
   },
   "LANDING": {
     "HERO_TITLE": "Zapošljavanje na jednom mjestu",
