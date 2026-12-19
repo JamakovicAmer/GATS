@@ -14,7 +14,6 @@ import { JobPostsApiService } from '../../../api-services/job-posts/job-posts-ap
 import { CityLookupDto, LookupItemDto } from '../../../api-services/lookups/lookups-api.model';
 import { LookupsApiService } from '../../../api-services/lookups/lookups-api.service';
 import { BaseListPagedComponent } from '../../../core/components/base-classes/base-list-paged-component';
-import { currencyLabel } from '../../../core/locale/currency-label';
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
 import { AuthFacadeService } from '../../../core/services/auth/auth-facade.service';
 import { ToasterService } from '../../../core/services/toaster.service';
@@ -45,9 +44,6 @@ export class JobPostsComponent
 
   protected readonly JobPostStatus = JobPostStatus;
   protected readonly statuses = [JobPostStatus.Draft, JobPostStatus.Published, JobPostStatus.Closed, JobPostStatus.Archived];
-  /** BAM is shown as KM (see currencyLabel) */
-  readonly currencyLabel = currencyLabel;
-
   /** Owner and Recruiter manage job posts (the backend checks the role again) */
   readonly canManage = computed(() => {
     const role = this.auth.companyRole();

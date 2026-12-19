@@ -61,7 +61,7 @@
           <mat-label>{{ 'LICENSE_PLANS.FORM.CURRENCY' | translate }}</mat-label>
           <mat-select formControlName="priceCurrencyId">
             @for (currency of currencies; track currency.id) {
-              <mat-option [value]="currency.id">{{ currency.code }} – {{ currency.name }}</mat-option>
+              <mat-option [value]="currency.id">{{ currency.code }} ({{ currency.name }})</mat-option>
             }
           </mat-select>
           <mat-hint>{{ 'LICENSE_PLANS.FORM.CURRENCY_HINT' | translate }}</mat-hint>

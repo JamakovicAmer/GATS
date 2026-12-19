@@ -14,6 +14,7 @@ import { CurrencySelectorComponent } from './components/currency-selector/curren
 import { StoreHeaderComponent } from './components/store-header/store-header.component';
 import { MoneyPipe } from './pipes/money.pipe';
 import { ApiUrlPipe } from './pipes/api-url.pipe';
+import { SalaryRangeComponent } from './components/salary-range/salary-range.component';
 
 
 
@@ -27,7 +28,8 @@ import { ApiUrlPipe } from './pipes/api-url.pipe';
     CurrencySelectorComponent,
     StoreHeaderComponent,
     MoneyPipe,
-    ApiUrlPipe
+    ApiUrlPipe,
+    SalaryRangeComponent
   ],
   imports: [
     CommonModule,
@@ -54,6 +56,7 @@ import { ApiUrlPipe } from './pipes/api-url.pipe';
     StoreHeaderComponent,
     MoneyPipe,
     ApiUrlPipe,
+    SalaryRangeComponent,
     materialModules
   ]
 })

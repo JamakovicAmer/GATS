@@ -83,9 +83,7 @@
           <div class="job-side">
             @if (hasSalary(job)) {
               <div class="salary">
-                {{ job.salaryMin != null ? (job.salaryMin | number: '1.0-2') : '…' }}
-                – {{ job.salaryMax != null ? (job.salaryMax | number: '1.0-2') : '…' }}
-                {{ currencyLabel(job.salaryCurrencyCode ?? '') }}
+                <app-salary-range [min]="job.salaryMin" [max]="job.salaryMax" [currencyCode]="job.salaryCurrencyCode" />
               </div>
             }
             <div class="deadline">

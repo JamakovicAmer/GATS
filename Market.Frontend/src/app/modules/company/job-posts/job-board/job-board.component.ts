@@ -13,7 +13,6 @@ import { CompanyRole } from '../../../../api-services/companies/companies-api.mo
 import { JobPostStatus } from '../../../../api-services/job-posts/job-posts-api.model';
 import { PipelineStageType } from '../../../../api-services/pipeline-stages/pipeline-stages-api.model';
 import { getErrorMessage } from '../../../../core/interceptors/error-logging-interceptor.service';
-import { currencyLabel } from '../../../../core/locale/currency-label';
 import { AuthFacadeService } from '../../../../core/services/auth/auth-facade.service';
 import { ToasterService } from '../../../../core/services/toaster.service';
 
@@ -35,8 +34,6 @@ export class JobBoardComponent implements OnInit {
   private translate = inject(TranslateService);
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
-
-  readonly currencyLabel = currencyLabel;
 
   private readonly canManageRole = computed(() => {
     const role = this.auth.companyRole();
@@ -110,7 +107,7 @@ export class JobBoardComponent implements OnInit {
       .moveToStage(card.applicationId, to.stageId)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: () => this.toaster.success(this.translate.instant('BOARD.MOVED', { name: card.applicantName })),
+        next: () => this.toaster.success(this.translate.instant('BOARD.MOVED', { stage: this.columnName(to) })),
         error: (err) => {
           this.toaster.error(getErrorMessage(err));
           this.load();

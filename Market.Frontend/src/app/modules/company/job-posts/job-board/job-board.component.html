@@ -51,8 +51,7 @@
                 <div class="meta"><mat-icon>place</mat-icon>{{ card.cityName }}</div>
                 <div class="meta">
                   <mat-icon>payments</mat-icon>
-                  {{ card.desiredSalaryMin | number: '1.0-2' }} – {{ card.desiredSalaryMax | number: '1.0-2' }}
-                  {{ currencyLabel(card.desiredSalaryCurrencyCode) }}
+                  <app-salary-range [min]="card.desiredSalaryMin" [max]="card.desiredSalaryMax" [currencyCode]="card.desiredSalaryCurrencyCode" />
                 </div>
                 <div class="meta">
                   <mat-icon>event</mat-icon>
