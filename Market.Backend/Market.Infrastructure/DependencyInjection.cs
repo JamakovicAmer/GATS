@@ -69,6 +69,9 @@ public static class DependencyInjection
         // Uploaded files (company and job post images) in wwwroot/uploads
         services.AddSingleton<IFileStorage, LocalFileStorage>();
 
+        // Private files (applicants' CVs) outside wwwroot, read only through authorized endpoints
+        services.AddSingleton<IPrivateFileStorage, LocalPrivateFileStorage>();
+
         AddCaching(services, configuration);
         AddExchangeRateProvider(services, configuration);
         AddEmail(services, configuration, env);

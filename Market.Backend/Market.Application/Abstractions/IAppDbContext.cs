@@ -1,4 +1,5 @@
 ﻿using Market.Domain.Entities.Finance;
+using Market.Domain.Entities.Applications;
 using Market.Domain.Entities.Jobs;
 using Market.Domain.Entities.Licensing;
 using Market.Domain.Entities.Lookups;
@@ -33,6 +34,8 @@ public interface IAppDbContext
 
     DbSet<JobPostEntity> JobPosts { get; }
     DbSet<PipelineStageEntity> PipelineStages { get; }
+    DbSet<ApplicantEntity> Applicants { get; }
+    DbSet<ApplicationEntity> Applications { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }
