@@ -6,6 +6,7 @@ import { buildHttpParams } from '../../core/models/build-http-params';
 import { CreatedResponse } from '../../core/models/created-response';
 import {
   GetJobPostByIdQueryDto,
+  GetPublishingStatusQueryDto,
   ListJobPostsRequest,
   ListJobPostsResponse,
   UpsertJobPostCommand
@@ -25,6 +26,11 @@ export class JobPostsApiService {
   list(request?: ListJobPostsRequest): Observable<ListJobPostsResponse> {
     const params = request ? buildHttpParams(request) : undefined;
     return this.http.get<ListJobPostsResponse>(this.baseUrl, { params });
+  }
+
+  /** GET /JobPosts/publishing-status: license and how many posts are published of the plan limit */
+  getPublishingStatus(): Observable<GetPublishingStatusQueryDto> {
+    return this.http.get<GetPublishingStatusQueryDto>(`${this.baseUrl}/publishing-status`);
   }
 
   /** GET /JobPosts/{id} */

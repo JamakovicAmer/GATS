@@ -374,6 +374,13 @@
       "ARCHIVE_TITLE": "Arhiviranje oglasa",
       "ARCHIVE_CONFIRM": "Arhivirati \"{{name}}\"? Oglas se više neće prikazivati na listi, osim kad se filtrira po statusu Arhiviran.",
       "ARCHIVE_DONE": "Oglas je arhiviran."
+    },
+    "LICENSE": {
+      "USAGE": "Plan {{plan}}: objavljeno {{count}} od {{max}} oglasa, važi do {{date}}.",
+      "UNLIMITED": "neograničeno",
+      "LIMIT_REACHED": "Limit je dostignut; zatvorite neki oglas ili odaberite veći plan da biste objavili novi.",
+      "NONE": "Firma nema važeću licencu, pa se oglasi ne mogu objaviti.",
+      "PLANS": "Planovi i licenca"
     }
   },
   "PIPELINE": {

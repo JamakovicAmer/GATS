@@ -5,6 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { debounceTime, distinctUntilChanged, filter, map, Observable, switchMap, tap } from 'rxjs';
 import { CompanyRole } from '../../../api-services/companies/companies-api.model';
 import {
+  GetPublishingStatusQueryDto,
   JobPostStatus,
   ListJobPostsQueryDto,
   ListJobPostsRequest
@@ -60,6 +61,11 @@ export class JobPostsComponent
   readonly cityControl = new FormControl<number | null>(null);
   readonly categoryControl = new FormControl<number | null>(null);
 
+  readonly isOwner = computed(() => this.auth.companyRole() === CompanyRole.Owner);
+
+  /** license usage shown above the list; null until loaded */
+  publishing: GetPublishingStatusQueryDto | null = null;
+
   cities: CityLookupDto[] = [];
   categories: LookupItemDto[] = [];
 
@@ -113,6 +119,7 @@ export class JobPostsComponent
 
   protected loadPagedData(): void {
     this.startLoading();
+    this.loadPublishingStatus();
 
     this.api
       .list(this.request)
@@ -176,6 +183,17 @@ export class JobPostsComponent
           this.stopLoading();
           this.toaster.error(getErrorMessage(err));
         }
+      });
+  }
+
+  private loadPublishingStatus(): void {
+    this.api
+      .getPublishingStatus()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (status) => (this.publishing = status),
+        // the list works without it; the server still checks the license when publishing
+        error: () => (this.publishing = null)
       });
   }
 
