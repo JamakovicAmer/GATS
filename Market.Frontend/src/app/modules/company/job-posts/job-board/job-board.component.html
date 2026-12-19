@@ -1,0 +1,71 @@
+<div class="board-page">
+  <div class="header">
+    <a mat-icon-button routerLink="/company/jobs" [attr.aria-label]="'COMMON.BACK' | translate">
+      <mat-icon>arrow_back</mat-icon>
+    </a>
+    <div>
+      <h1>{{ 'BOARD.TITLE' | translate }}</h1>
+      @if (board) {
+        <div class="subtitle">{{ board.jobTitle }} · {{ 'JOB_POSTS.STATUS.' + board.jobStatus | translate }}</div>
+      }
+    </div>
+    <span class="spacer"></span>
+    <a mat-stroked-button [routerLink]="['/company/jobs', jobPostId, 'stages']">
+      <mat-icon>view_kanban</mat-icon>
+      {{ 'PIPELINE.OPEN' | translate }}
+    </a>
+    <button mat-icon-button type="button" (click)="load()" [matTooltip]="'COMMON.REFRESH' | translate">
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </div>
+
+  @if (isLoading && !board) {
+    <div class="state"><mat-spinner diameter="40"></mat-spinner></div>
+  } @else if (errorMessage) {
+    <div class="state">
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+    </div>
+  } @else if (board) {
+    @if (canMove) {
+      <p class="hint">{{ 'BOARD.HINT' | translate }}</p>
+    }
+    <div class="columns" cdkDropListGroup [class.loading]="isLoading">
+      @for (column of board.columns; track column.stageId) {
+        <section class="column" [class.final]="!isDropTarget(column)">
+          <header>
+            <span class="name">{{ columnName(column) }}</span>
+            <span class="count">{{ column.cards.length }}</span>
+          </header>
+          <div
+            class="cards"
+            cdkDropList
+            [cdkDropListData]="column"
+            [cdkDropListDisabled]="!canMove"
+            [cdkDropListEnterPredicate]="enterPredicate"
+            (cdkDropListDropped)="onDrop($event)"
+          >
+            @for (card of column.cards; track card.applicationId) {
+              <article class="card" cdkDrag [cdkDragData]="card">
+                <div class="applicant">{{ card.applicantName }}</div>
+                <div class="meta"><mat-icon>place</mat-icon>{{ card.cityName }}</div>
+                <div class="meta">
+                  <mat-icon>payments</mat-icon>
+                  {{ card.desiredSalaryMin | number: '1.0-2' }} – {{ card.desiredSalaryMax | number: '1.0-2' }}
+                  {{ currencyLabel(card.desiredSalaryCurrencyCode) }}
+                </div>
+                <div class="meta">
+                  <mat-icon>event</mat-icon>
+                  {{ 'BOARD.AVAILABLE' | translate: { date: (card.availableFrom | date: 'dd.MM.yyyy') } }}
+                </div>
+                <div class="applied">{{ card.appliedAtUtc | date: 'dd.MM.yyyy HH:mm' }}</div>
+              </article>
+            } @empty {
+              <div class="empty">{{ 'BOARD.EMPTY' | translate }}</div>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  }
+</div>

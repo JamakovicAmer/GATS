@@ -461,6 +461,14 @@
     "CLOSED": "The stages of a closed or archived job post cannot be changed.",
     "OPEN": "Pipeline stages"
   },
+  "BOARD": {
+    "TITLE": "Applications board",
+    "OPEN": "Applications board",
+    "HINT": "Drag an application to another stage. Hiring and rejecting are done with their own action.",
+    "EMPTY": "No applications",
+    "AVAILABLE": "Available from {{date}}",
+    "MOVED": "{{name}} has been moved."
+  },
   "COMMON": {
     "YES": "Yes",
     "NO": "No",
