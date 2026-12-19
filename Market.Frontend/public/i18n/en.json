@@ -143,7 +143,8 @@
     "WEBSITE": "Website",
     "NOT_FOUND_TITLE": "This job post is not available",
     "NOT_FOUND_TEXT": "It may have been closed, its deadline may have passed, or the link is not correct.",
-    "HOME": "Home page"
+    "HOME": "Home page",
+    "APPLY": "Apply now"
   },
   "JOB_SEARCH": {
     "TITLE": "Job posts",
@@ -155,6 +156,35 @@
     "SALARY_HINT": "Salaries in other currencies are converted to KM at the current exchange rate. Posts without a public salary are left out when the salary filter is used.",
     "NO_RESULTS": "No open job posts match the filters.",
     "DEADLINE": "Apply by {{date}}"
+  },
+  "APPLY": {
+    "TITLE": "Apply for the job",
+    "BACK": "Back to the job post",
+    "ALL_JOBS": "All job posts",
+    "PERSONAL": "Personal data",
+    "FIRST_NAME": "First name",
+    "LAST_NAME": "Last name",
+    "EMAIL": "Email",
+    "PHONE": "Phone",
+    "CITY": "City",
+    "LINKEDIN": "LinkedIn profile (optional)",
+    "PORTFOLIO": "Portfolio or GitHub (optional)",
+    "APPLICATION": "Application",
+    "COVER_LETTER": "Cover letter",
+    "SALARY_MIN": "Desired salary from",
+    "SALARY_MAX": "Desired salary up to",
+    "SALARY_RANGE": "\"Up to\" cannot be lower than \"from\".",
+    "CURRENCY": "Currency",
+    "AVAILABLE_FROM": "Available from",
+    "CV": "Choose CV (PDF)",
+    "CV_NONE": "No file chosen (PDF, up to 5 MB)",
+    "CV_TYPE": "The CV must be a PDF file.",
+    "CV_SIZE": "The CV can be at most 5 MB.",
+    "GDPR": "I agree that {{company}} processes my personal data for this and similar job openings.",
+    "GDPR_REQUIRED": "The consent is required to apply.",
+    "SUBMIT": "Send application",
+    "DONE_TITLE": "Application sent",
+    "DONE_TEXT": "Thank you! Your application for \"{{job}}\" has been sent to {{company}}."
   },
   "LANDING": {
     "HERO_TITLE": "Hiring, organized",

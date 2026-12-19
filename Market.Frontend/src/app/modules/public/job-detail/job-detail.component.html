@@ -55,6 +55,13 @@
 
           <h2>{{ 'PUBLIC_JOB.DESCRIPTION' | translate }}</h2>
           <p class="description">{{ post.description }}</p>
+
+          <div class="apply">
+            <a mat-raised-button color="primary" [routerLink]="['/jobs', post.token, 'apply']">
+              <mat-icon>send</mat-icon>
+              {{ 'PUBLIC_JOB.APPLY' | translate }}
+            </a>
+          </div>
         </mat-card-content>
       </mat-card>
 

@@ -39,6 +39,39 @@ export interface SearchPublicJobPostsQueryDto {
   publishedAtUtc: string;
 }
 
+// === COMMANDS (WRITE) ===
+
+/**
+ * Fields of POST /public/jobs/{token}/apply (sent as multipart/form-data together with the CV)
+ * Corresponds to: SubmitApplicationForm.cs / SubmitApplicationCommand.cs
+ */
+export interface SubmitApplicationRequest {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  cityId: number;
+  linkedInUrl: string | null;
+  portfolioUrl: string | null;
+  coverLetter: string;
+  desiredSalaryMin: number;
+  desiredSalaryMax: number;
+  desiredSalaryCurrencyId: number;
+  /** yyyy-MM-dd */
+  availableFrom: string;
+  gdprConsent: boolean;
+}
+
+/**
+ * Response of POST /public/jobs/{token}/apply (201)
+ * Corresponds to: SubmitApplicationCommandDto.cs
+ */
+export interface SubmitApplicationResult {
+  jobTitle: string;
+  companyName: string;
+  appliedAtUtc: string;
+}
+
 export type SearchPublicJobPostsResponse = PageResult<SearchPublicJobPostsQueryDto>;
 
 /**

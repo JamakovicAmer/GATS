@@ -7,6 +7,7 @@ import {SharedModule} from '../shared/shared-module';
 import {ConverterComponent} from './converter/converter.component';
 import {JobDetailComponent} from './job-detail/job-detail.component';
 import {JobSearchComponent} from './job-search/job-search.component';
+import {JobApplyComponent} from './job-apply/job-apply.component';
 
 
 @NgModule({
@@ -15,7 +16,8 @@ import {JobSearchComponent} from './job-search/job-search.component';
     LandingComponent,
     ConverterComponent,
     JobDetailComponent,
-    JobSearchComponent
+    JobSearchComponent,
+    JobApplyComponent
   ],
   imports: [
     SharedModule,

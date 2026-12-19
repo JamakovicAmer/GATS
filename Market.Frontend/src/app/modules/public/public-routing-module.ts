@@ -6,6 +6,7 @@ import { LandingComponent } from './landing/landing.component';
 import { ConverterComponent } from './converter/converter.component';
 import { JobDetailComponent } from './job-detail/job-detail.component';
 import { JobSearchComponent } from './job-search/job-search.component';
+import { JobApplyComponent } from './job-apply/job-apply.component';
 
 const routes: Routes = [
   {
@@ -29,6 +30,11 @@ const routes: Routes = [
       {
         path: 'jobs/:token',
         component: JobDetailComponent
+      },
+      // application without an account
+      {
+        path: 'jobs/:token/apply',
+        component: JobApplyComponent
       },
 
       { path: '**', redirectTo: '' }
