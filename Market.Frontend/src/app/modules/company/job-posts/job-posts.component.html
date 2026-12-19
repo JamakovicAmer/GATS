@@ -113,9 +113,7 @@
           <th mat-header-cell *matHeaderCellDef>{{ 'JOB_POSTS.SALARY' | translate }}</th>
           <td mat-cell *matCellDef="let post">
             @if (post.salaryMin != null || post.salaryMax != null) {
-              {{ post.salaryMin != null ? (post.salaryMin | number: '1.0-2') : '…' }}
-              – {{ post.salaryMax != null ? (post.salaryMax | number: '1.0-2') : '…' }}
-              {{ currencyLabel(post.salaryCurrencyCode) }}
+              <app-salary-range [min]="post.salaryMin" [max]="post.salaryMax" [currencyCode]="post.salaryCurrencyCode" />
             } @else {
               <span class="muted">{{ 'JOB_POSTS.NO_SALARY' | translate }}</span>
             }

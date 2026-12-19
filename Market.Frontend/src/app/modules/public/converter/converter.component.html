@@ -25,7 +25,7 @@
           <mat-label>{{ 'CONVERTER.FROM' | translate }}</mat-label>
           <mat-select formControlName="from">
             @for (c of currency.currencies(); track c.code) {
-              <mat-option [value]="c.code">{{ c.code }} – {{ c.name }}</mat-option>
+              <mat-option [value]="c.code">{{ c.code }} ({{ c.name }})</mat-option>
             }
           </mat-select>
           <mat-error><app-fit-field-error [control]="form.controls.from" /></mat-error>
@@ -46,7 +46,7 @@
           <mat-label>{{ 'CONVERTER.TO' | translate }}</mat-label>
           <mat-select formControlName="to">
             @for (c of currency.currencies(); track c.code) {
-              <mat-option [value]="c.code">{{ c.code }} – {{ c.name }}</mat-option>
+              <mat-option [value]="c.code">{{ c.code }} ({{ c.name }})</mat-option>
             }
           </mat-select>
           <mat-error><app-fit-field-error [control]="form.controls.to" /></mat-error>

@@ -126,7 +126,7 @@
           <mat-label>{{ 'JOB_POSTS.FORM.CURRENCY' | translate }}</mat-label>
           <mat-select formControlName="salaryCurrencyId">
             @for (currency of currencies; track currency.id) {
-              <mat-option [value]="currency.id">{{ currencyLabel(currency.code) }} – {{ currency.name }}</mat-option>
+              <mat-option [value]="currency.id">{{ currencyLabel(currency.code) }} ({{ currency.name }})</mat-option>
             }
           </mat-select>
           <mat-error><app-fit-field-error [control]="form.controls.salaryCurrencyId" /></mat-error>

@@ -30,9 +30,7 @@
               <dt>{{ 'PUBLIC_JOB.SALARY' | translate }}</dt>
               <dd>
                 @if (hasSalary) {
-                  {{ post.salaryMin != null ? (post.salaryMin | number: '1.0-2') : '…' }}
-                  – {{ post.salaryMax != null ? (post.salaryMax | number: '1.0-2') : '…' }}
-                  {{ currencyLabel(post.salaryCurrencyCode ?? '') }}
+                  <app-salary-range [min]="post.salaryMin" [max]="post.salaryMax" [currencyCode]="post.salaryCurrencyCode" />
                   ({{ (post.isSalaryGross ? 'PUBLIC_JOB.GROSS' : 'PUBLIC_JOB.NET') | translate }})
                 } @else {
                   {{ 'PUBLIC_JOB.SALARY_HIDDEN' | translate }}

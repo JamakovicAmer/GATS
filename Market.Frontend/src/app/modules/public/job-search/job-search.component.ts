@@ -11,7 +11,6 @@ import {
 import { PublicJobsApiService } from '../../../api-services/public-jobs/public-jobs-api.service';
 import { BaseListPagedComponent } from '../../../core/components/base-classes/base-list-paged-component';
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
-import { currencyLabel } from '../../../core/locale/currency-label';
 
 /** Same limit as JobPostEntity.Constraints.MaxSalary on the backend. */
 const MAX_SALARY = 1_000_000;
@@ -40,9 +39,6 @@ export class JobSearchComponent
   private api = inject(PublicJobsApiService);
   private lookupsApi = inject(LookupsApiService);
   private destroyRef = inject(DestroyRef);
-
-  /** BAM is shown as KM (see currencyLabel) */
-  readonly currencyLabel = currencyLabel;
 
   readonly filters = new FormGroup<JobSearchFilters>({
     search: new FormControl('', { nonNullable: true, validators: [Validators.maxLength(100)] }),

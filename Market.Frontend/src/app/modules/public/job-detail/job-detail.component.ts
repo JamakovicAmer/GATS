@@ -3,7 +3,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { GetPublicJobPostQueryDto } from '../../../api-services/public-jobs/public-jobs-api.model';
 import { PublicJobsApiService } from '../../../api-services/public-jobs/public-jobs-api.service';
-import { currencyLabel } from '../../../core/locale/currency-label';
 
 /**
  * Public page of a job post (/jobs/:token) for candidates: job details and a company summary.
@@ -19,9 +18,6 @@ export class JobDetailComponent implements OnInit {
   private api = inject(PublicJobsApiService);
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
-
-  /** BAM is shown as KM (see currencyLabel) */
-  readonly currencyLabel = currencyLabel;
 
   post: GetPublicJobPostQueryDto | null = null;
   isLoading = true;
