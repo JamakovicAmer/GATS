@@ -358,6 +358,22 @@
       "CURRENCY": "Currency",
       "IS_GROSS": "Gross amount",
       "IS_PUBLIC": "Show the salary in the public job post"
+    },
+    "COPY_LINK": "Copy public link",
+    "LINK_COPIED": "The public link has been copied.",
+    "ACTIONS": {
+      "PUBLISH": "Publish",
+      "PUBLISH_TITLE": "Publish job post",
+      "PUBLISH_CONFIRM": "Publish \"{{name}}\"? Candidates will be able to apply through the public link.",
+      "PUBLISH_DONE": "The job post has been published.",
+      "CLOSE": "Close",
+      "CLOSE_TITLE": "Close job post",
+      "CLOSE_CONFIRM": "Close \"{{name}}\"? No new applications will be accepted; existing ones stay on the board.",
+      "CLOSE_DONE": "The job post has been closed.",
+      "ARCHIVE": "Archive",
+      "ARCHIVE_TITLE": "Archive job post",
+      "ARCHIVE_CONFIRM": "Archive \"{{name}}\"? It will be hidden from the list unless you filter by the Archived status.",
+      "ARCHIVE_DONE": "The job post has been archived."
     }
   },
   "PIPELINE": {

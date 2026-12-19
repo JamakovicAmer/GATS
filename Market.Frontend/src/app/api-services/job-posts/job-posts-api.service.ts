@@ -42,6 +42,21 @@ export class JobPostsApiService {
     return this.http.put<void>(`${this.baseUrl}/${id}`, payload);
   }
 
+  /** POST /JobPosts/{id}/publish → 204 (Draft → Published); deadline passed → 409 */
+  publish(id: number): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/${id}/publish`, null);
+  }
+
+  /** POST /JobPosts/{id}/close → 204 (Published → Closed) */
+  close(id: number): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/${id}/close`, null);
+  }
+
+  /** POST /JobPosts/{id}/archive → 204 (Closed → Archived) */
+  archive(id: number): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/${id}/archive`, null);
+  }
+
   /** DELETE /JobPosts/{id} → 204 (drafts only, soft delete) */
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);

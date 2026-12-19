@@ -20,6 +20,7 @@ export enum JobPostStatus {
 export class ListJobPostsRequest extends BasePagedQuery {
   /** search by title */
   search?: string | null;
+  /** null = every status except Archived */
   status?: JobPostStatus | null;
   cityId?: number | null;
   jobCategoryId?: number | null;
@@ -43,6 +44,9 @@ export interface ListJobPostsQueryDto {
   openPositions: number;
   /** end of the last day for applications (UTC) */
   applicationDeadlineUtc: string;
+  publishedAtUtc: string | null;
+  /** part of the public link /jobs/{publicToken} (works while the post is published) */
+  publicToken: string;
   createdAtUtc: string;
   createdBy: string;
 }
@@ -78,6 +82,7 @@ export interface GetJobPostByIdQueryDto {
   applicationDeadlineUtc: string;
   publishedAtUtc: string | null;
   closedAtUtc: string | null;
+  publicToken: string;
   createdAtUtc: string;
   createdBy: string;
 }
