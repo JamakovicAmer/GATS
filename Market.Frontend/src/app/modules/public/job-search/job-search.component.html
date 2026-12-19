@@ -1,0 +1,101 @@
+<div class="search-page">
+  <h1 class="page-title">
+    <mat-icon>work</mat-icon>
+    {{ 'JOB_SEARCH.TITLE' | translate }}
+  </h1>
+
+  <mat-card appearance="outlined" class="filters-card">
+    <mat-card-content>
+      <form [formGroup]="filters" class="filters">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ 'JOB_SEARCH.SEARCH' | translate }}</mat-label>
+          <input matInput type="search" formControlName="search" autocomplete="off" />
+          <mat-icon matSuffix>search</mat-icon>
+          <mat-error><app-fit-field-error [control]="filters.controls.search" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ 'JOB_SEARCH.COMPANY' | translate }}</mat-label>
+          <input matInput formControlName="company" autocomplete="off" />
+          <mat-error><app-fit-field-error [control]="filters.controls.company" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ 'JOB_SEARCH.CITY' | translate }}</mat-label>
+          <mat-select formControlName="cityId">
+            <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+            @for (city of cities; track city.id) {
+              <mat-option [value]="city.id">{{ city.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ 'JOB_SEARCH.EMPLOYMENT_TYPE' | translate }}</mat-label>
+          <mat-select formControlName="employmentTypeId">
+            <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+            @for (type of employmentTypes; track type.id) {
+              <mat-option [value]="type.id">{{ type.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>{{ 'JOB_SEARCH.MIN_SALARY' | translate }}</mat-label>
+          <input matInput type="number" formControlName="minSalary" min="0" step="100" />
+          <span matTextSuffix>KM</span>
+          <mat-error><app-fit-field-error [control]="filters.controls.minSalary" /></mat-error>
+        </mat-form-field>
+
+        <button mat-button type="button" (click)="clearFilters()">
+          <mat-icon>filter_alt_off</mat-icon>
+          {{ 'COMMON.CLEAR' | translate }}
+        </button>
+      </form>
+      <p class="hint">{{ 'JOB_SEARCH.SALARY_HINT' | translate }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  @if (errorMessage) {
+    <div class="error-banner">
+      <mat-icon>error</mat-icon>
+      <span>{{ errorMessage }}</span>
+    </div>
+  } @else if (!isLoading && items.length === 0) {
+    <mat-card appearance="outlined" class="empty">
+      <mat-icon>search_off</mat-icon>
+      <p>{{ 'JOB_SEARCH.NO_RESULTS' | translate }}</p>
+    </mat-card>
+  } @else {
+    <div class="results" [class.loading]="isLoading">
+      @for (job of items; track job.token) {
+        <a class="job-card" [routerLink]="['/jobs', job.token]">
+          <div class="job-main">
+            <h2>{{ job.title }}</h2>
+            <div class="company">{{ job.companyName }}</div>
+            <div class="meta">
+              <span><mat-icon>place</mat-icon>{{ job.cityName }}</span>
+              <span><mat-icon>schedule</mat-icon>{{ job.employmentTypeName }}</span>
+              <span><mat-icon>home_work</mat-icon>{{ job.workModeName }}</span>
+              <span><mat-icon>trending_up</mat-icon>{{ job.seniorityLevelName }}</span>
+            </div>
+          </div>
+          <div class="job-side">
+            @if (hasSalary(job)) {
+              <div class="salary">
+                {{ job.salaryMin != null ? (job.salaryMin | number: '1.0-2') : '…' }}
+                – {{ job.salaryMax != null ? (job.salaryMax | number: '1.0-2') : '…' }}
+                {{ currencyLabel(job.salaryCurrencyCode ?? '') }}
+              </div>
+            }
+            <div class="deadline">
+              {{ 'JOB_SEARCH.DEADLINE' | translate: { date: (job.applicationDeadlineUtc | date: 'dd.MM.yyyy' : 'UTC') } }}
+            </div>
+          </div>
+        </a>
+      }
+    </div>
+
+    <app-fit-paginator-bar [vm]="this" />
+  }
+</div>

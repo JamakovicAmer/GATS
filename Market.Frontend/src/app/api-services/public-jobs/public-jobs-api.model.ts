@@ -1,4 +1,45 @@
+import { BasePagedQuery } from '../../core/models/paging/base-paged-query';
+import { PageResult } from '../../core/models/paging/page-result';
+
 // === QUERIES (READ) ===
+
+/**
+ * Query parameters for GET /public/jobs (anonymous)
+ * Corresponds to: SearchPublicJobPostsQuery.cs
+ */
+export class SearchPublicJobPostsRequest extends BasePagedQuery {
+  /** words in the title */
+  search?: string | null;
+  cityId?: number | null;
+  employmentTypeId?: number | null;
+  /** part of the company name */
+  company?: string | null;
+  /** lowest wanted monthly salary in KM (compared after currency conversion) */
+  minSalary?: number | null;
+}
+
+/**
+ * One card of the public job search (newest first)
+ * Corresponds to: SearchPublicJobPostsQueryDto.cs
+ */
+export interface SearchPublicJobPostsQueryDto {
+  token: string;
+  title: string;
+  companyName: string;
+  companyLogoUrl: string | null;
+  cityName: string;
+  employmentTypeName: string;
+  workModeName: string;
+  seniorityLevelName: string;
+  /** null when the salary is not public or not set */
+  salaryMin: number | null;
+  salaryMax: number | null;
+  salaryCurrencyCode: string | null;
+  applicationDeadlineUtc: string;
+  publishedAtUtc: string;
+}
+
+export type SearchPublicJobPostsResponse = PageResult<SearchPublicJobPostsQueryDto>;
 
 /**
  * Company summary on a public job page
