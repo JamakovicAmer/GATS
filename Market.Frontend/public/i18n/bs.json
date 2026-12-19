@@ -153,7 +153,7 @@
     "CITY": "Grad",
     "EMPLOYMENT_TYPE": "Vrsta zaposlenja",
     "MIN_SALARY": "Plata od",
-    "SALARY_HINT": "Plate u drugim valutama se preračunavaju u KM po trenutnom kursu. Uz filter plate se ne prikazuju oglasi bez javne plate.",
+    "SALARY_HINT": "Plate u drugim valutama se preračunavaju u KM po trenutnom kursu. Kada koristite filter plate, oglasi bez javne plate se ne prikazuju.",
     "NO_RESULTS": "Nema otvorenih oglasa za odabrane filtere.",
     "DEADLINE": "Prijave do {{date}}"
   },
@@ -176,7 +176,7 @@
     "SALARY_RANGE": "Iznos \"do\" ne može biti manji od iznosa \"od\".",
     "CURRENCY": "Valuta",
     "AVAILABLE_FROM": "Mogu početi od",
-    "CV": "Odaberi CV (PDF)",
+    "CV": "Odaberite CV (PDF)",
     "CV_NONE": "Fajl nije odabran (PDF, do 5 MB)",
     "CV_TYPE": "CV mora biti PDF fajl.",
     "CV_SIZE": "CV može imati najviše 5 MB.",
@@ -255,7 +255,7 @@
     "UNLIMITED": "Neograničeno",
     "SAVED": "Plan licence je sačuvan.",
     "DELETED": "Plan licence je obrisan.",
-    "DELETE_CONFIRM": "Obrisati plan \"{{name}}\"? Firme ga više neće moći kupiti. Ako ga samo želite skloniti iz prodaje, deaktivirajte ga.",
+    "DELETE_CONFIRM": "Obrisati plan \"{{name}}\"? Firme neće više moći kupiti plan. Ako želite samo skloniti plan iz prodaje, deaktivirajte plan.",
     "FORM": {
       "NAME": "Naziv",
       "DESCRIPTION": "Opis",
@@ -425,17 +425,17 @@
       "PUBLISH_DONE": "Oglas je objavljen.",
       "CLOSE": "Zatvori",
       "CLOSE_TITLE": "Zatvaranje oglasa",
-      "CLOSE_CONFIRM": "Zatvoriti \"{{name}}\"? Nove prijave se više neće primati; postojeće ostaju na tabli.",
+      "CLOSE_CONFIRM": "Zatvoriti \"{{name}}\"? Nove prijave se neće više primati. Postojeće prijave ostaju na tabli.",
       "CLOSE_DONE": "Oglas je zatvoren.",
       "ARCHIVE": "Arhiviraj",
       "ARCHIVE_TITLE": "Arhiviranje oglasa",
-      "ARCHIVE_CONFIRM": "Arhivirati \"{{name}}\"? Oglas se više neće prikazivati na listi, osim kad se filtrira po statusu Arhiviran.",
+      "ARCHIVE_CONFIRM": "Arhivirati \"{{name}}\"? Oglas se neće više prikazivati na listi, osim kada filtrirate po statusu Arhiviran.",
       "ARCHIVE_DONE": "Oglas je arhiviran."
     },
     "LICENSE": {
       "USAGE": "Plan {{plan}}: objavljeno {{count}} od {{max}} oglasa, važi do {{date}}.",
       "UNLIMITED": "neograničeno",
-      "LIMIT_REACHED": "Limit je dostignut; zatvorite neki oglas ili odaberite veći plan da biste objavili novi.",
+      "LIMIT_REACHED": "Limit objavljenih oglasa je dostignut. Za objavu novog oglasa zatvorite jedan od objavljenih oglasa ili odaberite veći plan.",
       "NONE": "Firma nema važeću licencu, pa se oglasi ne mogu objaviti.",
       "PLANS": "Planovi i licenca"
     }
@@ -464,10 +464,15 @@
   "BOARD": {
     "TITLE": "Tabla prijava",
     "OPEN": "Tabla prijava",
-    "HINT": "Prevucite prijavu u drugu fazu. Zapošljavanje i odbijanje se rade posebnom akcijom.",
+    "HINT": "Prevucite prijavu u drugu fazu. Prijave se ne mogu prevući u faze Zaposlen i Odbijen.",
     "EMPTY": "Nema prijava",
     "AVAILABLE": "Može početi od {{date}}",
-    "MOVED": "Prijava {{name}} je premještena."
+    "MOVED": "Prijava je premještena u fazu {{stage}}."
+  },
+  "SALARY": {
+    "RANGE": "{{min}} do {{max}} {{currency}}",
+    "FROM": "od {{min}} {{currency}}",
+    "UP_TO": "do {{max}} {{currency}}"
   },
   "COMMON": {
     "YES": "Da",

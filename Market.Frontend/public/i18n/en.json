@@ -464,10 +464,15 @@
   "BOARD": {
     "TITLE": "Applications board",
     "OPEN": "Applications board",
-    "HINT": "Drag an application to another stage. Hiring and rejecting are done with their own action.",
+    "HINT": "Drag an application to another stage. Applications cannot be dragged to Hired or Rejected.",
     "EMPTY": "No applications",
     "AVAILABLE": "Available from {{date}}",
-    "MOVED": "{{name}} has been moved."
+    "MOVED": "The application has been moved to {{stage}}."
+  },
+  "SALARY": {
+    "RANGE": "{{min}} to {{max}} {{currency}}",
+    "FROM": "from {{min}} {{currency}}",
+    "UP_TO": "up to {{max}} {{currency}}"
   },
   "COMMON": {
     "YES": "Yes",

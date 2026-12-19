@@ -33,7 +33,7 @@ public sealed class SubmitApplicationCommandHandler(
                     .FirstOrDefault()
             })
             .FirstOrDefaultAsync(ct)
-            ?? throw new MarketNotFoundException("Oglas nije pronađen ili više nije otvoren za prijave.");
+            ?? throw new MarketNotFoundException("Oglas nije pronađen ili nije više otvoren za prijave.");
 
         if (!await ctx.Cities.AnyAsync(c => c.Id == request.CityId, ct))
             throw new MarketNotFoundException($"Grad (ID={request.CityId}) nije pronađen.");

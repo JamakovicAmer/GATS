@@ -23,7 +23,7 @@ public sealed class MoveApplicationCommandHandler(IAppDbContext ctx, ICurrentTen
             throw new MarketConflictException("Prijave arhiviranog oglasa se ne mogu pomjerati.");
 
         if (stage.StageType is PipelineStageType.Hired or PipelineStageType.Rejected)
-            throw new MarketConflictException("Zapošljavanje i odbijanje se rade posebnom akcijom uz potvrdu.");
+            throw new MarketConflictException("Prijava se ne može premjestiti u fazu Zaposlen ili Odbijen.");
 
         if (application.CurrentStageId == stage.Id)
             return;

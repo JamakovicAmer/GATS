@@ -48,6 +48,6 @@ public sealed class GetPublicJobPostQueryHandler(IAppDbContext ctx, TimeProvider
                 }
             })
             .FirstOrDefaultAsync(ct)
-            ?? throw new MarketNotFoundException("Oglas nije pronađen ili više nije otvoren za prijave.");
+            ?? throw new MarketNotFoundException("Oglas nije pronađen ili nije više otvoren za prijave.");
     }
 }
