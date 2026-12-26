@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { filter, Observable, switchMap } from 'rxjs';
-import { GetApplicationByIdQueryDto, SalaryFit } from '../../../../api-services/applications/applications-api.model';
+import { DecideApplicationCommandDto, GetApplicationByIdQueryDto, SalaryFit } from '../../../../api-services/applications/applications-api.model';
 import { ApplicationsApiService } from '../../../../api-services/applications/applications-api.service';
 import { CompanyRole } from '../../../../api-services/companies/companies-api.model';
 import { PipelineStageType } from '../../../../api-services/pipeline-stages/pipeline-stages-api.model';
@@ -101,12 +101,19 @@ export class ApplicationDetailComponent implements OnInit {
     this.decide('APPLICATION.HIRE_TITLE', 'APPLICATION.HIRE_CONFIRM', 'APPLICATION.HIRED', (id) => this.api.hire(id));
   }
 
+  /** The hire that fills the last open position closes the post; the toast says so */
+  private onDecided(result: DecideApplicationCommandDto | null): void {
+    if (result?.jobPostClosed) {
+      this.toaster.info(this.translate.instant('APPLICATION.JOB_CLOSED'));
+    }
+  }
+
   reject(): void {
     this.decide('APPLICATION.REJECT_TITLE', 'APPLICATION.REJECT_CONFIRM', 'APPLICATION.REJECTED', (id) => this.api.reject(id));
   }
 
   /** Confirmation modal, then the call; the page loads again to show the new stage and history */
-  private decide(titleKey: string, messageKey: string, doneKey: string, call: (id: number) => Observable<void>): void {
+  private decide(titleKey: string, messageKey: string, doneKey: string, call: (id: number) => Observable<DecideApplicationCommandDto | void>): void {
     const app = this.application;
     if (!app || this.isDeciding) {
       return;
@@ -123,9 +130,10 @@ export class ApplicationDetailComponent implements OnInit {
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe({
-        next: () => {
+        next: (result) => {
           this.isDeciding = false;
           this.toaster.success(this.translate.instant(doneKey));
+          this.onDecided(result || null);
           this.historyVersion++;
           this.load();
         },

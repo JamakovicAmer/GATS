@@ -12,8 +12,14 @@ public enum ApplicationDecision
 /// the history gets a row and the applicant gets the email from the company template.
 /// The decision comes from the endpoint (hire or reject), not from the request body, so it needs no validator.
 /// </summary>
-public sealed class DecideApplicationCommand : IRequest
+public sealed class DecideApplicationCommand : IRequest<DecideApplicationCommandDto>
 {
     public int ApplicationId { get; set; }
     public ApplicationDecision Decision { get; set; }
+}
+
+public sealed class DecideApplicationCommandDto
+{
+    /// <summary>True when this hire filled the last open position and the post was closed (#30).</summary>
+    public required bool JobPostClosed { get; init; }
 }

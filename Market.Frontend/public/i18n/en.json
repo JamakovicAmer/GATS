@@ -529,7 +529,8 @@
     "REJECT_TITLE": "Reject candidate",
     "REJECT_CONFIRM": "Reject {{name}}? The candidate gets the rejection email.",
     "HIRED": "The candidate is hired.",
-    "REJECTED": "The candidate is rejected."
+    "REJECTED": "The candidate is rejected.",
+    "JOB_CLOSED": "All positions on the job post are filled. The job post is closed."
   },
   "SALARY": {
     "RANGE": "{{min}} to {{max}} {{currency}}",

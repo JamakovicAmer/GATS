@@ -7,7 +7,8 @@ import {
   ApplicationRatingsDto,
   GetApplicationByIdQueryDto,
   GetJobBoardQueryDto,
-  StageHistoryDto
+  StageHistoryDto,
+  DecideApplicationCommandDto
 } from './applications-api.model';
 
 /**
@@ -38,8 +39,8 @@ export class ApplicationsApiService {
   }
 
   /** POST /Applications/{id}/hire – Owner or Recruiter; the applicant gets the email from the company template */
-  hire(applicationId: number): Observable<void> {
-    return this.http.post<void>(`${environment.apiUrl}/Applications/${applicationId}/hire`, null);
+  hire(applicationId: number): Observable<DecideApplicationCommandDto> {
+    return this.http.post<DecideApplicationCommandDto>(`${environment.apiUrl}/Applications/${applicationId}/hire`, null);
   }
 
   /** POST /Applications/{id}/reject – Owner or Recruiter; the applicant gets the email from the company template */

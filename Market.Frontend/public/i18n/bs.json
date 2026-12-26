@@ -529,7 +529,8 @@
     "REJECT_TITLE": "Odbijanje kandidata",
     "REJECT_CONFIRM": "Odbiti kandidata {{name}}? Kandidat dobija email o odbijanju.",
     "HIRED": "Kandidat je zaposlen.",
-    "REJECTED": "Kandidat je odbijen."
+    "REJECTED": "Kandidat je odbijen.",
+    "JOB_CLOSED": "Sve pozicije na oglasu su popunjene. Oglas je zatvoren."
   },
   "SALARY": {
     "RANGE": "{{min}} do {{max}} {{currency}}",

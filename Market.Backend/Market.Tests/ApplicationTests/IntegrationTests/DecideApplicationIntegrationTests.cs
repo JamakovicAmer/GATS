@@ -35,7 +35,7 @@ public class DecideApplicationIntegrationTests
 
         var response = await owner.PostAsync($"/Applications/{id}/hire", null);
 
-        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var app = (await owner.GetFromJsonAsync<GetApplicationByIdQueryDto>($"/Applications/{id}"))!;
         Assert.Equal(PipelineStageType.Hired, app.CurrentStageType);
         var history = (await owner.GetFromJsonAsync<List<ListStageHistoryQueryDto>>($"/Applications/{id}/history"))!;
