@@ -17,6 +17,7 @@ import { ApplicationDetailComponent } from './applications/application-detail/ap
 import { ApplicationNotesComponent } from './applications/application-notes/application-notes.component';
 import { ApplicationRatingComponent } from './applications/application-rating/application-rating.component';
 import { ApplicationHistoryComponent } from './applications/application-history/application-history.component';
+import { CompanySettingsComponent } from './company-settings/company-settings.component';
 
 /**
  * Company area (/company/...): pages for members of the active company.
@@ -36,7 +37,8 @@ import { ApplicationHistoryComponent } from './applications/application-history/
     ApplicationDetailComponent,
     ApplicationNotesComponent,
     ApplicationRatingComponent,
-    ApplicationHistoryComponent
+    ApplicationHistoryComponent,
+    CompanySettingsComponent
   ],
   imports: [
     SharedModule,

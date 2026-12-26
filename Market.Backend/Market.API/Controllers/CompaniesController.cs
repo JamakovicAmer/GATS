@@ -1,3 +1,5 @@
+using Market.Application.Modules.Companies.Settings.Commands.Update;
+using Market.Application.Modules.Companies.Settings.Queries.Get;
 using Market.Application.Modules.Auth.Commands.Login;
 using Market.Application.Modules.Companies.Commands.Register;
 using Market.Application.Modules.Companies.Commands.Switch;
@@ -78,6 +80,27 @@ public class CompaniesController(ISender sender) : ControllerBase
     [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status403Forbidden)]
     [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
     public async Task UpdateCurrent(UpdateCurrentCompanyCommand command, CancellationToken ct)
+    {
+        await sender.Send(command, ct);
+    }
+
+    /// <summary>Settings of the active company: default currency and candidate email templates. Any active member.</summary>
+    [HttpGet("settings")]
+    [Authorize(Policy = PolicyNames.CompanyMember)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status403Forbidden)]
+    public async Task<GetCompanySettingsQueryDto> GetSettings(CancellationToken ct)
+    {
+        return await sender.Send(new GetCompanySettingsQuery(), ct);
+    }
+
+    /// <summary>Saves the settings of the active company (Owner only).</summary>
+    [HttpPut("settings")]
+    [Authorize(Policy = PolicyNames.CompanyOwner)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    public async Task UpdateSettings(UpdateCompanySettingsCommand command, CancellationToken ct)
     {
         await sender.Send(command, ct);
     }

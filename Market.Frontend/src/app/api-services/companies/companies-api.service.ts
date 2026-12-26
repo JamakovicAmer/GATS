@@ -4,11 +4,13 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { LoginCommandDto } from '../auth/auth-api.model';
 import {
+  GetCompanySettingsQueryDto,
   GetCurrentCompanyQueryDto,
   GetMyCompaniesQueryDto,
   RegisterCompanyCommand,
   RegisterCompanyCommandDto,
   SwitchCompanyCommand,
+  UpdateCompanySettingsCommand,
   UpdateCurrentCompanyCommand
 } from './companies-api.model';
 
@@ -56,5 +58,19 @@ export class CompaniesApiService {
    */
   updateCurrent(payload: UpdateCurrentCompanyCommand): Observable<void> {
     return this.http.put<void>(`${this.baseUrl}/current`, payload);
+  }
+
+  /**
+   * GET /Companies/settings – default currency and candidate email templates (any member)
+   */
+  getSettings(): Observable<GetCompanySettingsQueryDto> {
+    return this.http.get<GetCompanySettingsQueryDto>(`${this.baseUrl}/settings`);
+  }
+
+  /**
+   * PUT /Companies/settings – Owner only (others get 403)
+   */
+  updateSettings(payload: UpdateCompanySettingsCommand): Observable<void> {
+    return this.http.put<void>(`${this.baseUrl}/settings`, payload);
   }
 }

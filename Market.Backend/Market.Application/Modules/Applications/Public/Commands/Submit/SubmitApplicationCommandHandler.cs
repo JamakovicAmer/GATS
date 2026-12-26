@@ -1,5 +1,6 @@
 using FluentValidation.Results;
 using Market.Application.Modules.Applications.Common;
+using Market.Application.Modules.Companies.Settings.Common;
 using Market.Application.Modules.Jobs.Public.Common;
 using Microsoft.Extensions.Logging;
 using Market.Domain.Entities.Applications;
@@ -120,7 +121,7 @@ public sealed class SubmitApplicationCommandHandler(
             throw;
         }
 
-        await SendConfirmationAsync(application.Id, applicant.Email, applicant.FirstName, post.Title, post.CompanyName);
+        await SendConfirmationAsync(application.Id, post.CompanyId, applicant.Email, applicant.FirstName, post.Title, post.CompanyName);
 
         return new SubmitApplicationCommandDto
         {
@@ -134,12 +135,14 @@ public sealed class SubmitApplicationCommandHandler(
     /// Confirmation to the applicant (#22). The application is already saved, so a mail server problem
     /// is only logged: the applicant still gets the success page and the company sees the application.
     /// </summary>
-    private async Task SendConfirmationAsync(int applicationId, string email, string firstName, string jobTitle, string companyName)
+    private async Task SendConfirmationAsync(int applicationId, int companyId, string email, string firstName, string jobTitle, string companyName)
     {
         try
         {
-            var html = CandidateEmails.RenderHtml(
-                CandidateEmails.DefaultTemplate(CandidateEmailKind.ApplicationReceived), firstName, jobTitle, companyName);
+            // the company's own text from the settings (#34), or the default one
+            var template = await CompanySettingsReader.GetEmailTemplateAsync(
+                ctx, companyId, CandidateEmailKind.ApplicationReceived, CancellationToken.None);
+            var html = CandidateEmails.RenderHtml(template, firstName, jobTitle, companyName);
 
             // CancellationToken.None: the email must go out even if the browser closed the request after the save
             await emailSender.SendAsync(
