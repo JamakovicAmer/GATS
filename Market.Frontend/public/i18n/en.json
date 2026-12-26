@@ -469,6 +469,24 @@
     "AVAILABLE": "Available from {{date}}",
     "MOVED": "The application has been moved to {{stage}}."
   },
+  "APPLICATION": {
+    "TITLE": "Application",
+    "BACK": "Back to the board",
+    "CANDIDATE": "Candidate",
+    "DETAILS": "Application details",
+    "COVER_LETTER": "Cover letter",
+    "EMAIL": "Email",
+    "PHONE": "Phone",
+    "CITY": "City",
+    "LINKEDIN": "LinkedIn",
+    "PORTFOLIO": "Portfolio",
+    "DESIRED_SALARY": "Desired salary",
+    "AVAILABLE_FROM": "Available from",
+    "APPLIED_AT": "Applied on",
+    "STAGE": "Current stage",
+    "DOWNLOAD_CV": "Download CV",
+    "CV_ERROR": "The CV cannot be downloaded."
+  },
   "SALARY": {
     "RANGE": "{{min}} to {{max}} {{currency}}",
     "FROM": "from {{min}} {{currency}}",

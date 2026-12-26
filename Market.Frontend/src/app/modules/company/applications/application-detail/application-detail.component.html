@@ -1,0 +1,88 @@
+<div class="detail-page">
+  @if (isLoading && !application) {
+    <div class="state"><mat-spinner diameter="40"></mat-spinner></div>
+  } @else if (errorMessage) {
+    <div class="state">
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <a mat-stroked-button routerLink="/company/jobs">{{ 'APPLICATION.BACK' | translate }}</a>
+    </div>
+  } @else if (application) {
+    <div class="header">
+      <a
+        mat-icon-button
+        [routerLink]="application.jobPostId ? ['/company/jobs', application.jobPostId, 'board'] : ['/company/jobs']"
+        [attr.aria-label]="'APPLICATION.BACK' | translate"
+      >
+        <mat-icon>arrow_back</mat-icon>
+      </a>
+      <div>
+        <div class="overline">{{ 'APPLICATION.TITLE' | translate }}</div>
+        <h1>{{ application.firstName }} {{ application.lastName }}</h1>
+        @if (application.jobTitle) {
+          <div class="subtitle">{{ application.jobTitle }}</div>
+        }
+      </div>
+      <span class="spacer"></span>
+      <button mat-raised-button color="primary" type="button" (click)="downloadCv()" [disabled]="isDownloading">
+        @if (isDownloading) {
+          <mat-spinner diameter="18"></mat-spinner>
+        } @else {
+          <mat-icon>download</mat-icon>
+        }
+        {{ 'APPLICATION.DOWNLOAD_CV' | translate }}
+      </button>
+    </div>
+
+    <div class="columns">
+      <div class="main">
+        <section class="card">
+          <h2>{{ 'APPLICATION.CANDIDATE' | translate }}</h2>
+          <dl>
+            <dt>{{ 'APPLICATION.EMAIL' | translate }}</dt>
+            <dd><a [href]="'mailto:' + application.email">{{ application.email }}</a></dd>
+            <dt>{{ 'APPLICATION.PHONE' | translate }}</dt>
+            <dd>{{ application.phone }}</dd>
+            <dt>{{ 'APPLICATION.CITY' | translate }}</dt>
+            <dd>{{ application.cityName }}</dd>
+            @if (application.linkedInUrl) {
+              <dt>{{ 'APPLICATION.LINKEDIN' | translate }}</dt>
+              <dd><a [href]="application.linkedInUrl" target="_blank" rel="noopener noreferrer">{{ application.linkedInUrl }}</a></dd>
+            }
+            @if (application.portfolioUrl) {
+              <dt>{{ 'APPLICATION.PORTFOLIO' | translate }}</dt>
+              <dd><a [href]="application.portfolioUrl" target="_blank" rel="noopener noreferrer">{{ application.portfolioUrl }}</a></dd>
+            }
+          </dl>
+        </section>
+
+        <section class="card">
+          <h2>{{ 'APPLICATION.DETAILS' | translate }}</h2>
+          <dl>
+            <dt>{{ 'APPLICATION.STAGE' | translate }}</dt>
+            <dd>{{ stageName(application) }}</dd>
+            <dt>{{ 'APPLICATION.DESIRED_SALARY' | translate }}</dt>
+            <dd>
+              <app-salary-range
+                [min]="application.desiredSalaryMin"
+                [max]="application.desiredSalaryMax"
+                [currencyCode]="application.desiredSalaryCurrencyCode"
+              />
+            </dd>
+            <dt>{{ 'APPLICATION.AVAILABLE_FROM' | translate }}</dt>
+            <dd>{{ application.availableFrom | date: 'dd.MM.yyyy' }}</dd>
+            <dt>{{ 'APPLICATION.APPLIED_AT' | translate }}</dt>
+            <dd>{{ application.appliedAtUtc | date: 'dd.MM.yyyy HH:mm' }}</dd>
+          </dl>
+        </section>
+
+        <section class="card">
+          <h2>{{ 'APPLICATION.COVER_LETTER' | translate }}</h2>
+          <p class="cover-letter">{{ application.coverLetter }}</p>
+        </section>
+      </div>
+
+      <div class="side"></div>
+    </div>
+  }
+</div>

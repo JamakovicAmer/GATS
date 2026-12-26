@@ -469,6 +469,24 @@
     "AVAILABLE": "Može početi od {{date}}",
     "MOVED": "Prijava je premještena u fazu {{stage}}."
   },
+  "APPLICATION": {
+    "TITLE": "Prijava kandidata",
+    "BACK": "Nazad na tablu",
+    "CANDIDATE": "Kandidat",
+    "DETAILS": "Podaci iz prijave",
+    "COVER_LETTER": "Propratno pismo",
+    "EMAIL": "Email",
+    "PHONE": "Telefon",
+    "CITY": "Grad",
+    "LINKEDIN": "LinkedIn",
+    "PORTFOLIO": "Portfolio",
+    "DESIRED_SALARY": "Željena plata",
+    "AVAILABLE_FROM": "Može početi od",
+    "APPLIED_AT": "Datum prijave",
+    "STAGE": "Trenutna faza",
+    "DOWNLOAD_CV": "Preuzmi CV",
+    "CV_ERROR": "CV se ne može preuzeti."
+  },
   "SALARY": {
     "RANGE": "{{min}} do {{max}} {{currency}}",
     "FROM": "od {{min}} {{currency}}",

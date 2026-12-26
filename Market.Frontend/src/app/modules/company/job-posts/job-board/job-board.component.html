@@ -47,7 +47,7 @@
           >
             @for (card of column.cards; track card.applicationId) {
               <article class="card" cdkDrag [cdkDragData]="card">
-                <div class="applicant">{{ card.applicantName }}</div>
+                <a class="applicant" [routerLink]="['/company/applications', card.applicationId]">{{ card.applicantName }}</a>
                 <div class="meta"><mat-icon>place</mat-icon>{{ card.cityName }}</div>
                 <div class="meta">
                   <mat-icon>payments</mat-icon>
