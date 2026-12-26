@@ -322,6 +322,17 @@
       "RESTORE_DEFAULT": "Restore default text",
       "SAVE": "Save settings",
       "SAVED": "Settings saved."
+    },
+    "DASHBOARD": {
+      "OPEN_JOBS": "Open job posts",
+      "NEW_APPLICATIONS": "New applications in the last 7 days",
+      "AVERAGE_DAYS_TO_HIRE": "Average days to hire",
+      "LICENSE": "License",
+      "LICENSE_VALID": "Plan {{plan}}, valid until {{date}}.",
+      "NO_LICENSE": "The company has no valid license.",
+      "PER_STAGE": "Applications per stage",
+      "CUSTOM_STAGES": "Custom stages",
+      "NO_DATA": "No data."
     }
   },
   "LICENSES": {

@@ -322,6 +322,17 @@
       "RESTORE_DEFAULT": "Vrati zadani tekst",
       "SAVE": "Spremi postavke",
       "SAVED": "Postavke su spremljene."
+    },
+    "DASHBOARD": {
+      "OPEN_JOBS": "Otvoreni oglasi",
+      "NEW_APPLICATIONS": "Nove prijave u zadnjih 7 dana",
+      "AVERAGE_DAYS_TO_HIRE": "Prosječan broj dana do zaposlenja",
+      "LICENSE": "Licenca",
+      "LICENSE_VALID": "Plan {{plan}}, važi do {{date}}.",
+      "NO_LICENSE": "Firma nema važeću licencu.",
+      "PER_STAGE": "Prijave po fazama",
+      "CUSTOM_STAGES": "Vlastite faze",
+      "NO_DATA": "Nema podataka."
     }
   },
   "LICENSES": {

@@ -154,3 +154,18 @@ export interface UpdateCompanySettingsCommand {
   hiredEmailTemplate: string;
   rejectedEmailTemplate: string;
 }
+
+/** GET /Companies/dashboard (any member). Corresponds to: GetCompanyDashboardQueryDto.cs */
+export interface GetCompanyDashboardQueryDto {
+  openJobPosts: number;
+  newApplicationsLast7Days: number;
+  /** null when nobody was hired yet */
+  averageDaysToHire: number | null;
+  appliedCount: number;
+  customStagesCount: number;
+  hiredCount: number;
+  rejectedCount: number;
+  /** null = the company has no valid license */
+  licensePlanName: string | null;
+  licenseEndsAtUtc: string | null;
+}
