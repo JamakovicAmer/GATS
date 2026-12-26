@@ -10,6 +10,7 @@ import { JobPostsComponent } from './job-posts/job-posts.component';
 import { JobPostUpsertComponent } from './job-posts/job-post-upsert/job-post-upsert.component';
 import { JobPipelineComponent } from './job-posts/job-pipeline/job-pipeline.component';
 import { JobBoardComponent } from './job-posts/job-board/job-board.component';
+import { ApplicationDetailComponent } from './applications/application-detail/application-detail.component';
 import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
 import { CompanyRole } from '../../api-services/companies/companies-api.model';
 
@@ -30,6 +31,8 @@ const routes: Routes = [
       { path: 'jobs/:id/stages', component: JobPipelineComponent },
       // Kanban board; every member sees it, Owner and Recruiter move the cards
       { path: 'jobs/:id/board', component: JobBoardComponent },
+      // one application: applicant data, CV download
+      { path: 'applications/:id', component: ApplicationDetailComponent },
       {
         path: 'jobs/add',
         component: JobPostUpsertComponent,

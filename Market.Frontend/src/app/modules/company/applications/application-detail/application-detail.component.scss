@@ -1,0 +1,76 @@
+@use '../../../admin/admin-page';
+
+.detail-page {
+  padding: 24px;
+  max-width: 1200px;
+}
+
+.state {
+  @include admin-page.state;
+}
+
+.error-icon {
+  color: #c62828;
+}
+
+.header {
+  @include admin-page.card;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+  }
+
+  .spacer {
+    flex: 1;
+  }
+}
+
+.overline,
+.subtitle {
+  font-size: 13px;
+  color: admin-page.$text-secondary;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px;
+  align-items: start;
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  @include admin-page.section-card;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 8px 16px;
+  margin: 0;
+
+  dt {
+    color: admin-page.$text-secondary;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.cover-letter {
+  margin: 0;
+  white-space: pre-line;
+  line-height: 1.6;
+}
