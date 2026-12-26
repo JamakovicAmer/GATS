@@ -1,0 +1,29 @@
+@use '../../../admin/admin-page';
+
+.card {
+  @include admin-page.section-card;
+}
+
+.average {
+  margin: 0 0 8px;
+}
+
+.mine {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  color: admin-page.$text-secondary;
+
+  span {
+    margin-right: 8px;
+  }
+}
+
+.star {
+  color: #bdbdbd;
+
+  &.filled {
+    color: #f9a825;
+  }
+}

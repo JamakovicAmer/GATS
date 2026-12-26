@@ -499,7 +499,12 @@
     "NOTE_DELETE_TITLE": "Delete note",
     "NOTE_DELETE_CONFIRM": "Delete the note? A deleted note cannot be restored.",
     "NOTE_ADDED": "The note has been added.",
-    "NOTE_DELETED": "The note has been deleted."
+    "NOTE_DELETED": "The note has been deleted.",
+    "RATING": "Rating",
+    "RATING_MINE": "Your rating",
+    "RATING_AVERAGE": "Average rating: {{average}}. Number of ratings: {{count}}.",
+    "RATING_NONE": "The application has no ratings yet.",
+    "RATING_SAVED": "The rating has been saved."
   },
   "SALARY": {
     "RANGE": "{{min}} to {{max}} {{currency}}",
