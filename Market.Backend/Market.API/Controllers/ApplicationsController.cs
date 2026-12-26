@@ -5,6 +5,8 @@ using Market.Application.Modules.Applications.Details.Queries.GetById;
 using Market.Application.Modules.Applications.Notes.Commands.Add;
 using Market.Application.Modules.Applications.Notes.Commands.Delete;
 using Market.Application.Modules.Applications.Notes.Queries.List;
+using Market.Application.Modules.Applications.Ratings.Commands.Rate;
+using Market.Application.Modules.Applications.Ratings.Queries.Summary;
 using Market.Shared.Constants;
 using Market.Shared.Dtos;
 
@@ -79,6 +81,26 @@ public class ApplicationsController(ISender sender) : ControllerBase
     public async Task DeleteNote(int noteId, CancellationToken ct)
     {
         await sender.Send(new DeleteApplicationNoteCommand { NoteId = noteId }, ct);
+    }
+
+    /// <summary>Average rating, number of ratings and the current member's own score.</summary>
+    [HttpGet("Applications/{id:int}/ratings")]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    public async Task<GetApplicationRatingsQueryDto> Ratings(int id, CancellationToken ct)
+    {
+        return await sender.Send(new GetApplicationRatingsQuery { ApplicationId = id }, ct);
+    }
+
+    /// <summary>Sets or changes the current member's rating (1 to 5; Owner, Recruiter).</summary>
+    [HttpPut("Applications/{id:int}/rating")]
+    [Authorize(Policy = PolicyNames.CompanyRecruiter)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    public async Task Rate(int id, RateApplicationCommand command, CancellationToken ct)
+    {
+        command.ApplicationId = id;
+        await sender.Send(command, ct);
     }
 
     /// <summary>Moves an application to another stage of its post; Hired, Rejected or an archived post → 409.</summary>
