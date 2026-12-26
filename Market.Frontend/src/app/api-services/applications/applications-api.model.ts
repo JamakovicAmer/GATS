@@ -131,6 +131,15 @@ export interface StageHistoryDto {
 
 // === COMMANDS (WRITE) ===
 
+/**
+ * Response of POST /Applications/{id}/hire
+ * Corresponds to: DecideApplicationCommandDto.cs
+ */
+export interface DecideApplicationCommandDto {
+  /** True when this hire filled the last open position and the post was closed */
+  jobPostClosed: boolean;
+}
+
 /** Body of PUT /Applications/{id}/stage */
 export interface MoveApplicationCommand {
   stageId: number;
