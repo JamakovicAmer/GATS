@@ -143,4 +143,19 @@ public class SubmitApplicationIntegrationTests
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
+
+    [Fact]
+    public async Task Apply_SendsAConfirmationEmailToTheApplicant()
+    {
+        var (_, _, _, token) = await PublishedPostAsync(_factory);
+        var email = $"amer.{Guid.NewGuid():N}@example.com";
+
+        var response = await ApplyAsync(_factory.CreateClient(), token, Form(email: email));
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var sent = Assert.Single(_factory.Emails.SentTo(email));
+        Assert.Equal("Prijava na oglas Senior .NET developer", sent.Subject);
+        Assert.Contains("Poštovani/poštovana Amer,", sent.HtmlBody);
+        Assert.Contains("Vaša prijava na oglas Senior .NET developer je zaprimljena.", sent.HtmlBody);
+    }
 }
