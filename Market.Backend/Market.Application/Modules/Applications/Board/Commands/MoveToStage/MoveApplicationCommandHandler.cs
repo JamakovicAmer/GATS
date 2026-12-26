@@ -1,13 +1,14 @@
+using Market.Domain.Entities.Applications;
 using Market.Domain.Entities.Jobs;
 
 namespace Market.Application.Modules.Applications.Board.Commands.MoveToStage;
 
-public sealed class MoveApplicationCommandHandler(IAppDbContext ctx, ICurrentTenantService tenant)
+public sealed class MoveApplicationCommandHandler(IAppDbContext ctx, ICurrentTenantService tenant, TimeProvider timeProvider)
     : IRequestHandler<MoveApplicationCommand>
 {
     public async Task Handle(MoveApplicationCommand request, CancellationToken ct)
     {
-        await tenant.RequireMembershipAsync(ct, CompanyRole.Owner, CompanyRole.Recruiter);
+        var membership = await tenant.RequireMembershipAsync(ct, CompanyRole.Owner, CompanyRole.Recruiter);
 
         var application = await ctx.Applications
             .Include(a => a.JobPost)
@@ -27,6 +28,17 @@ public sealed class MoveApplicationCommandHandler(IAppDbContext ctx, ICurrentTen
 
         if (application.CurrentStageId == stage.Id)
             return;
+
+        // the history row and the new stage are saved together, so the history never misses a move
+        ctx.ApplicationStageHistory.Add(new ApplicationStageHistoryEntity
+        {
+            CompanyId = application.CompanyId,
+            ApplicationId = application.Id,
+            FromStageId = application.CurrentStageId,
+            ToStageId = stage.Id,
+            ChangedByUserId = membership.UserId,
+            ChangedAtUtc = timeProvider.GetUtcNow().UtcDateTime
+        });
 
         application.CurrentStageId = stage.Id;
         await ctx.SaveChangesAsync(ct);

@@ -2,6 +2,7 @@ using Market.Application.Modules.Applications.Board.Commands.MoveToStage;
 using Market.Application.Modules.Applications.Board.Queries.GetBoard;
 using Market.Application.Modules.Applications.Details.Queries.DownloadCv;
 using Market.Application.Modules.Applications.Details.Queries.GetById;
+using Market.Application.Modules.Applications.History.Queries.List;
 using Market.Application.Modules.Applications.Notes.Commands.Add;
 using Market.Application.Modules.Applications.Notes.Commands.Delete;
 using Market.Application.Modules.Applications.Notes.Queries.List;
@@ -49,6 +50,14 @@ public class ApplicationsController(ISender sender) : ControllerBase
         var cv = await sender.Send(new DownloadCvQuery { ApplicationId = id }, ct);
         Response.Headers.CacheControl = "no-store";
         return File(cv.Content, "application/pdf", cv.FileName);
+    }
+
+    /// <summary>Stage changes of an application, oldest first (who, when, from which stage to which).</summary>
+    [HttpGet("Applications/{id:int}/history")]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    public async Task<List<ListStageHistoryQueryDto>> History(int id, CancellationToken ct)
+    {
+        return await sender.Send(new ListStageHistoryQuery { ApplicationId = id }, ct);
     }
 
     /// <summary>Internal notes of an application, newest first.</summary>
