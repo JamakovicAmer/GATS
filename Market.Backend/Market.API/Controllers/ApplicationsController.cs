@@ -1,3 +1,4 @@
+using Market.Application.Modules.Applications.Decision.Commands.Decide;
 using Market.Application.Modules.Applications.Board.Commands.MoveToStage;
 using Market.Application.Modules.Applications.Board.Queries.GetBoard;
 using Market.Application.Modules.Applications.Details.Queries.DownloadCv;
@@ -123,5 +124,27 @@ public class ApplicationsController(ISender sender) : ControllerBase
     {
         command.ApplicationId = id;
         await sender.Send(command, ct);
+    }
+
+    /// <summary>Hires the applicant (Owner or Recruiter): stage Hired and an email from the company template.</summary>
+    [HttpPost("Applications/{id:int}/hire")]
+    [Authorize(Policy = PolicyNames.CompanyRecruiter)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status409Conflict)]
+    public async Task Hire(int id, CancellationToken ct)
+    {
+        await sender.Send(new DecideApplicationCommand { ApplicationId = id, Decision = ApplicationDecision.Hire }, ct);
+    }
+
+    /// <summary>Rejects the applicant (Owner or Recruiter): stage Rejected and an email from the company template.</summary>
+    [HttpPost("Applications/{id:int}/reject")]
+    [Authorize(Policy = PolicyNames.CompanyRecruiter)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status409Conflict)]
+    public async Task Reject(int id, CancellationToken ct)
+    {
+        await sender.Send(new DecideApplicationCommand { ApplicationId = id, Decision = ApplicationDecision.Reject }, ct);
     }
 }
