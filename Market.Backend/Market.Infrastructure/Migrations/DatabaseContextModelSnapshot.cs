@@ -210,6 +210,51 @@ namespace Market.Infrastructure.Migrations
                     b.ToTable("ApplicationNotes", (string)null);
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Applications.ApplicationRatingEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ApplicationId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("RatedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<byte>("Score")
+                        .HasColumnType("tinyint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId");
+
+                    b.HasIndex("RatedByUserId");
+
+                    b.HasIndex("ApplicationId", "RatedByUserId")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.ToTable("ApplicationRatings", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ApplicationRatings_Score", "[Score] BETWEEN 1 AND 5");
+                        });
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Companies.CompanyEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -1867,6 +1912,33 @@ namespace Market.Infrastructure.Migrations
                     b.Navigation("AuthorUser");
 
                     b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("Market.Domain.Entities.Applications.ApplicationRatingEntity", b =>
+                {
+                    b.HasOne("Market.Domain.Entities.Applications.ApplicationEntity", "Application")
+                        .WithMany()
+                        .HasForeignKey("ApplicationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Market.Domain.Entities.Companies.CompanyEntity", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Market.Domain.Entities.Identity.MarketUserEntity", "RatedByUser")
+                        .WithMany()
+                        .HasForeignKey("RatedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Application");
+
+                    b.Navigation("Company");
+
+                    b.Navigation("RatedByUser");
                 });
 
             modelBuilder.Entity("Market.Domain.Entities.Companies.CompanyEntity", b =>
