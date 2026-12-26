@@ -6,6 +6,7 @@ import { CompanyInfoComponent } from './company-info/company-info.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
 import { LicensePlansPageComponent } from './license-plans/license-plans-page.component';
 import { PaymentsComponent } from './payments/payments.component';
+import { CompanySettingsComponent } from './company-settings/company-settings.component';
 import { JobPostsComponent } from './job-posts/job-posts.component';
 import { JobPostUpsertComponent } from './job-posts/job-post-upsert/job-post-upsert.component';
 import { JobPipelineComponent } from './job-posts/job-pipeline/job-pipeline.component';
@@ -55,6 +56,12 @@ const routes: Routes = [
       {
         path: 'payments',
         component: PaymentsComponent,
+        canActivate: [myAuthGuard],
+        data: myAuthData({ requireAuth: true, companyRoles: [CompanyRole.Owner] })
+      },
+      {
+        path: 'settings',
+        component: CompanySettingsComponent,
         canActivate: [myAuthGuard],
         data: myAuthData({ requireAuth: true, companyRoles: [CompanyRole.Owner] })
       },

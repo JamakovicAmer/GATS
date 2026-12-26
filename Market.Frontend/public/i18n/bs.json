@@ -287,6 +287,7 @@
       "JOBS": "Oglasi",
       "PLANS": "Planovi i licenca",
       "PAYMENTS": "Uplate i povrati",
+      "SETTINGS": "Postavke",
       "PROFILE": "Moj profil",
       "LOGOUT": "Odjava"
     },
@@ -307,6 +308,20 @@
       "MISSION": "Misija",
       "VISION": "Vizija",
       "SAVED": "Podaci o firmi su sačuvani."
+    },
+    "SETTINGS": {
+      "TITLE": "Postavke firme",
+      "GENERAL": "Opće postavke",
+      "DEFAULT_CURRENCY": "Zadana valuta",
+      "DEFAULT_CURRENCY_HINT": "Valuta koja se predlaže pri izradi novog oglasa.",
+      "TEMPLATES": "Šabloni emailova kandidatima",
+      "TEMPLATES_HINT": "U tekstu možete koristiti oznake {ime} (ime kandidata), {oglas} (naziv oglasa) i {firma} (naziv firme).",
+      "TEMPLATE_RECEIVED": "Email nakon prijave",
+      "TEMPLATE_HIRED": "Email nakon zapošljavanja",
+      "TEMPLATE_REJECTED": "Email nakon odbijanja",
+      "RESTORE_DEFAULT": "Vrati zadani tekst",
+      "SAVE": "Spremi postavke",
+      "SAVED": "Postavke su spremljene."
     }
   },
   "LICENSES": {

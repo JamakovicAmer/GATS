@@ -6,6 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { forkJoin, Observable } from 'rxjs';
 import { ListCurrenciesQueryDto } from '../../../../api-services/currencies/currencies-api.model';
 import { CurrenciesApiService } from '../../../../api-services/currencies/currencies-api.service';
+import { CompaniesApiService } from '../../../../api-services/companies/companies-api.service';
 import { GetJobPostByIdQueryDto, UpsertJobPostCommand } from '../../../../api-services/job-posts/job-posts-api.model';
 import { JobPostsApiService } from '../../../../api-services/job-posts/job-posts-api.service';
 import { GetLookupsQueryDto } from '../../../../api-services/lookups/lookups-api.model';
@@ -72,6 +73,7 @@ export class JobPostUpsertComponent
   private api = inject(JobPostsApiService);
   private lookupsApi = inject(LookupsApiService);
   private currenciesApi = inject(CurrenciesApiService);
+  private companiesApi = inject(CompaniesApiService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private toaster = inject(ToasterService);
@@ -97,15 +99,19 @@ export class JobPostUpsertComponent
 
     this.form = this.createForm();
 
-    forkJoin({ lookups: this.lookupsApi.getAll(), currencies: this.currenciesApi.list() })
+    forkJoin({
+      lookups: this.lookupsApi.getAll(),
+      currencies: this.currenciesApi.list(),
+      settings: this.companiesApi.getSettings()
+    })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: ({ lookups, currencies }) => {
+        next: ({ lookups, currencies, settings }) => {
           this.lookups = lookups;
           this.currencies = currencies;
-          // new post: salary in KM by default
+          // new post: the default currency from the company settings (KM until the owner changes it)
           if (!this.postId && this.form.controls.salaryCurrencyId.value == null) {
-            this.form.controls.salaryCurrencyId.setValue(currencies.find((c) => c.isBase)?.id ?? null);
+            this.form.controls.salaryCurrencyId.setValue(settings.defaultCurrencyId);
           }
         },
         error: (err) => (this.errorMessage = getErrorMessage(err))

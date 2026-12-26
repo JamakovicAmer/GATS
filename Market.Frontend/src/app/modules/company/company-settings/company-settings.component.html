@@ -1,0 +1,83 @@
+<div class="company-settings-page">
+  <h1 class="page-title">
+    <mat-icon>settings</mat-icon>
+    {{ 'COMPANY.SETTINGS.TITLE' | translate }}
+  </h1>
+
+  @if (!model) {
+    <mat-card appearance="outlined" class="state-card">
+      @if (isLoading) {
+        <mat-spinner diameter="48"></mat-spinner>
+      } @else {
+        <mat-icon class="state-icon">error_outline</mat-icon>
+        <p>{{ errorMessage }}</p>
+        <button mat-stroked-button color="primary" type="button" (click)="retry()">
+          <mat-icon>refresh</mat-icon>
+          {{ 'COMMON.RETRY' | translate }}
+        </button>
+      }
+    </mat-card>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      @if (errorMessage) {
+        <div class="error-banner" role="alert">
+          <mat-icon>error</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+      }
+
+      <mat-card appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>{{ 'COMPANY.SETTINGS.GENERAL' | translate }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-form-field appearance="outline" class="currency">
+            <mat-label>{{ 'COMPANY.SETTINGS.DEFAULT_CURRENCY' | translate }}</mat-label>
+            <mat-select formControlName="defaultCurrencyId">
+              @for (currency of currencies; track currency.id) {
+                <mat-option [value]="currency.id">{{ currencyLabel(currency.code) }} ({{ currency.name }})</mat-option>
+              }
+            </mat-select>
+            <mat-hint>{{ 'COMPANY.SETTINGS.DEFAULT_CURRENCY_HINT' | translate }}</mat-hint>
+            <mat-error><app-fit-field-error [control]="form.controls.defaultCurrencyId" /></mat-error>
+          </mat-form-field>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>{{ 'COMPANY.SETTINGS.TEMPLATES' | translate }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="hint">{{ 'COMPANY.SETTINGS.TEMPLATES_HINT' | translate }}</p>
+
+          @for (t of templates; track t.field) {
+            <div class="template">
+              <mat-form-field appearance="outline" class="full">
+                <mat-label>{{ t.label | translate }}</mat-label>
+                <textarea matInput [formControlName]="t.field" rows="7"></textarea>
+                <mat-hint align="end">{{ form.controls[t.field].value.length }} / {{ templateMaxLength }}</mat-hint>
+                <mat-error><app-fit-field-error [control]="form.controls[t.field]" /></mat-error>
+              </mat-form-field>
+              <button mat-button type="button" (click)="restoreDefault(t.field)">
+                <mat-icon>restart_alt</mat-icon>
+                {{ 'COMPANY.SETTINGS.RESTORE_DEFAULT' | translate }}
+              </button>
+            </div>
+          }
+        </mat-card-content>
+      </mat-card>
+
+      <div class="form-actions">
+        <button mat-flat-button type="submit" [disabled]="isLoading || form.pristine">
+          @if (isLoading) {
+            <mat-spinner diameter="18"></mat-spinner>
+          } @else {
+            <mat-icon>save</mat-icon>
+          }
+          {{ 'COMPANY.SETTINGS.SAVE' | translate }}
+        </button>
+      </div>
+    </form>
+  }
+</div>

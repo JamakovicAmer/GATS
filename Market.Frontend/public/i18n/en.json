@@ -287,6 +287,7 @@
       "JOBS": "Job posts",
       "PLANS": "Plans and license",
       "PAYMENTS": "Payments",
+      "SETTINGS": "Settings",
       "PROFILE": "My profile",
       "LOGOUT": "Log out"
     },
@@ -307,6 +308,20 @@
       "MISSION": "Mission",
       "VISION": "Vision",
       "SAVED": "Company data saved."
+    },
+    "SETTINGS": {
+      "TITLE": "Company settings",
+      "GENERAL": "General settings",
+      "DEFAULT_CURRENCY": "Default currency",
+      "DEFAULT_CURRENCY_HINT": "Currency suggested when creating a new job post.",
+      "TEMPLATES": "Candidate email templates",
+      "TEMPLATES_HINT": "You can use the placeholders {ime} (candidate first name), {oglas} (job title) and {firma} (company name).",
+      "TEMPLATE_RECEIVED": "Email after applying",
+      "TEMPLATE_HIRED": "Email after hiring",
+      "TEMPLATE_REJECTED": "Email after rejecting",
+      "RESTORE_DEFAULT": "Restore default text",
+      "SAVE": "Save settings",
+      "SAVED": "Settings saved."
     }
   },
   "LICENSES": {

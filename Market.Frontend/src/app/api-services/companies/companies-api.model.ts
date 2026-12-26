@@ -132,3 +132,25 @@ export interface UpdateCurrentCompanyCommand {
   mission: string | null;
   vision: string | null;
 }
+
+/**
+ * GET /Companies/settings (any member). Corresponds to: GetCompanySettingsQueryDto.cs
+ * Email templates are plain text with the placeholders {ime}, {oglas} and {firma}.
+ */
+export interface GetCompanySettingsQueryDto {
+  defaultCurrencyId: number;
+  applicationReceivedEmailTemplate: string;
+  hiredEmailTemplate: string;
+  rejectedEmailTemplate: string;
+  defaultApplicationReceivedEmailTemplate: string;
+  defaultHiredEmailTemplate: string;
+  defaultRejectedEmailTemplate: string;
+}
+
+/** PUT /Companies/settings (Owner only). Corresponds to: UpdateCompanySettingsCommand.cs */
+export interface UpdateCompanySettingsCommand {
+  defaultCurrencyId: number;
+  applicationReceivedEmailTemplate: string;
+  hiredEmailTemplate: string;
+  rejectedEmailTemplate: string;
+}
