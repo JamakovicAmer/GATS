@@ -479,7 +479,7 @@
   "BOARD": {
     "TITLE": "Applications board",
     "OPEN": "Applications board",
-    "HINT": "Drag an application to another stage. Applications cannot be dragged to Hired or Rejected.",
+    "HINT": "Drag an application to another stage. You hire or reject a candidate on the application page.",
     "EMPTY": "No applications",
     "AVAILABLE": "Available from {{date}}",
     "MOVED": "The application has been moved to {{stage}}."
@@ -521,7 +521,15 @@
     "RATING_NONE": "The application has no ratings yet.",
     "RATING_SAVED": "The rating has been saved.",
     "HISTORY": "Stage history",
-    "HISTORY_APPLIED": "The candidate applied for the job."
+    "HISTORY_APPLIED": "The candidate applied for the job.",
+    "HIRE": "Hire",
+    "REJECT": "Reject",
+    "HIRE_TITLE": "Hire candidate",
+    "HIRE_CONFIRM": "Hire {{name}}? The candidate gets the hiring email.",
+    "REJECT_TITLE": "Reject candidate",
+    "REJECT_CONFIRM": "Reject {{name}}? The candidate gets the rejection email.",
+    "HIRED": "The candidate is hired.",
+    "REJECTED": "The candidate is rejected."
   },
   "SALARY": {
     "RANGE": "{{min}} to {{max}} {{currency}}",

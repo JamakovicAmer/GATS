@@ -46,7 +46,7 @@
             (cdkDropListDropped)="onDrop($event)"
           >
             @for (card of column.cards; track card.applicationId) {
-              <article class="card" cdkDrag [cdkDragData]="card">
+              <article class="card" cdkDrag [cdkDragData]="card" [cdkDragDisabled]="!isDropTarget(column)">
                 <a class="applicant" [routerLink]="['/company/applications', card.applicationId]">{{ card.applicantName }}</a>
                 <div class="meta"><mat-icon>place</mat-icon>{{ card.cityName }}</div>
                 <div class="meta">

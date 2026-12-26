@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, Input, OnChanges } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslateService } from '@ngx-translate/core';
 import { StageHistoryDto } from '../../../../api-services/applications/applications-api.model';
@@ -14,17 +14,19 @@ import { ToasterService } from '../../../../core/services/toaster.service';
   templateUrl: './application-history.component.html',
   styleUrl: './application-history.component.scss'
 })
-export class ApplicationHistoryComponent implements OnInit {
+export class ApplicationHistoryComponent implements OnChanges {
   private api = inject(ApplicationsApiService);
   private toaster = inject(ToasterService);
   private translate = inject(TranslateService);
   private destroyRef = inject(DestroyRef);
 
   @Input({ required: true }) applicationId!: number;
+  /** The parent changes it after a decision, so the history loads again */
+  @Input() version = 0;
 
   rows: StageHistoryDto[] = [];
 
-  ngOnInit(): void {
+  ngOnChanges(): void {
     this.api
       .getHistory(this.applicationId)
       .pipe(takeUntilDestroyed(this.destroyRef))

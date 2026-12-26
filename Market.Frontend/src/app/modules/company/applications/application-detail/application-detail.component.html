@@ -24,6 +24,16 @@
         }
       </div>
       <span class="spacer"></span>
+      @if (canDecide(application)) {
+        <button mat-stroked-button color="warn" type="button" (click)="reject()" [disabled]="isDeciding">
+          <mat-icon>block</mat-icon>
+          {{ 'APPLICATION.REJECT' | translate }}
+        </button>
+        <button mat-flat-button type="button" (click)="hire()" [disabled]="isDeciding">
+          <mat-icon>how_to_reg</mat-icon>
+          {{ 'APPLICATION.HIRE' | translate }}
+        </button>
+      }
       <button mat-raised-button color="primary" type="button" (click)="downloadCv()" [disabled]="isDownloading">
         @if (isDownloading) {
           <mat-spinner diameter="18"></mat-spinner>
@@ -102,7 +112,7 @@
       <div class="side">
         <app-application-rating [applicationId]="application.id" [canWrite]="canManage()" />
         <app-application-notes [applicationId]="application.id" [canWrite]="canManage()" />
-        <app-application-history [applicationId]="application.id" />
+        <app-application-history [applicationId]="application.id" [version]="historyVersion" />
       </div>
     </div>
   }

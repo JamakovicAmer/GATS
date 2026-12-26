@@ -479,7 +479,7 @@
   "BOARD": {
     "TITLE": "Tabla prijava",
     "OPEN": "Tabla prijava",
-    "HINT": "Prevucite prijavu u drugu fazu. Prijave se ne mogu prevući u faze Zaposlen i Odbijen.",
+    "HINT": "Prevucite prijavu u drugu fazu. Kandidata zapošljavate ili odbijate na stranici prijave.",
     "EMPTY": "Nema prijava",
     "AVAILABLE": "Može početi od {{date}}",
     "MOVED": "Prijava je premještena u fazu {{stage}}."
@@ -521,7 +521,15 @@
     "RATING_NONE": "Prijava još nema ocjena.",
     "RATING_SAVED": "Ocjena je spremljena.",
     "HISTORY": "Historija faza",
-    "HISTORY_APPLIED": "Kandidat se prijavio na oglas."
+    "HISTORY_APPLIED": "Kandidat se prijavio na oglas.",
+    "HIRE": "Zaposli",
+    "REJECT": "Odbij",
+    "HIRE_TITLE": "Zapošljavanje kandidata",
+    "HIRE_CONFIRM": "Zaposliti kandidata {{name}}? Kandidat dobija email o zaposlenju.",
+    "REJECT_TITLE": "Odbijanje kandidata",
+    "REJECT_CONFIRM": "Odbiti kandidata {{name}}? Kandidat dobija email o odbijanju.",
+    "HIRED": "Kandidat je zaposlen.",
+    "REJECTED": "Kandidat je odbijen."
   },
   "SALARY": {
     "RANGE": "{{min}} do {{max}} {{currency}}",
