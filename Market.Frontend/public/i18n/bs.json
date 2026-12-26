@@ -490,7 +490,16 @@
     "SALARY_IN_RANGE": "U rasponu oglasa",
     "SALARY_ABOVE": "Iznad raspona oglasa",
     "SALARY_BELOW": "Ispod raspona oglasa",
-    "SALARY_NO_JOB_SALARY": "Oglas nema navedenu platu."
+    "SALARY_NO_JOB_SALARY": "Oglas nema navedenu platu.",
+    "NOTES": "Bilješke",
+    "NOTES_HINT": "Bilješke vide samo članovi firme. Kandidat ne vidi bilješke.",
+    "NOTE_NEW": "Nova bilješka",
+    "NOTE_ADD": "Dodaj bilješku",
+    "NOTES_EMPTY": "Nema bilješki.",
+    "NOTE_DELETE_TITLE": "Brisanje bilješke",
+    "NOTE_DELETE_CONFIRM": "Obrisati bilješku? Obrisana bilješka se ne može vratiti.",
+    "NOTE_ADDED": "Bilješka je dodana.",
+    "NOTE_DELETED": "Bilješka je obrisana."
   },
   "SALARY": {
     "RANGE": "{{min}} do {{max}} {{currency}}",

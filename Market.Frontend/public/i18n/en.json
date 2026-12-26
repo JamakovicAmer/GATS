@@ -490,7 +490,16 @@
     "SALARY_IN_RANGE": "Within the job range",
     "SALARY_ABOVE": "Above the job range",
     "SALARY_BELOW": "Below the job range",
-    "SALARY_NO_JOB_SALARY": "The job post has no salary."
+    "SALARY_NO_JOB_SALARY": "The job post has no salary.",
+    "NOTES": "Notes",
+    "NOTES_HINT": "Only members of the company see notes. The candidate does not see them.",
+    "NOTE_NEW": "New note",
+    "NOTE_ADD": "Add note",
+    "NOTES_EMPTY": "No notes.",
+    "NOTE_DELETE_TITLE": "Delete note",
+    "NOTE_DELETE_CONFIRM": "Delete the note? A deleted note cannot be restored.",
+    "NOTE_ADDED": "The note has been added.",
+    "NOTE_DELETED": "The note has been deleted."
   },
   "SALARY": {
     "RANGE": "{{min}} to {{max}} {{currency}}",
