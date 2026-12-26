@@ -37,6 +37,7 @@ public interface IAppDbContext
     DbSet<ApplicantEntity> Applicants { get; }
     DbSet<ApplicationEntity> Applications { get; }
     DbSet<ApplicationNoteEntity> ApplicationNotes { get; }
+    DbSet<ApplicationRatingEntity> ApplicationRatings { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

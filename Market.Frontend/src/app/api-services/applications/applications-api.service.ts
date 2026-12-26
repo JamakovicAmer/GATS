@@ -2,7 +2,12 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { ApplicationNoteDto, GetApplicationByIdQueryDto, GetJobBoardQueryDto } from './applications-api.model';
+import {
+  ApplicationNoteDto,
+  ApplicationRatingsDto,
+  GetApplicationByIdQueryDto,
+  GetJobBoardQueryDto
+} from './applications-api.model';
 
 /**
  * Applications of the active company: the board of a job post and moving applications between stages.
@@ -44,6 +49,16 @@ export class ApplicationsApiService {
   /** DELETE /Applications/notes/{noteId} (author or Owner) */
   deleteNote(noteId: number): Observable<void> {
     return this.http.delete<void>(`${environment.apiUrl}/Applications/notes/${noteId}`);
+  }
+
+  /** GET /Applications/{id}/ratings */
+  getRatings(applicationId: number): Observable<ApplicationRatingsDto> {
+    return this.http.get<ApplicationRatingsDto>(`${environment.apiUrl}/Applications/${applicationId}/ratings`);
+  }
+
+  /** PUT /Applications/{id}/rating; score 1 to 5 (Owner, Recruiter), a second call changes it */
+  rate(applicationId: number, score: number): Observable<void> {
+    return this.http.put<void>(`${environment.apiUrl}/Applications/${applicationId}/rating`, { score });
   }
 
   /** PUT /Applications/{id}/stage → 204; Hired, Rejected or an archived post → 409 */

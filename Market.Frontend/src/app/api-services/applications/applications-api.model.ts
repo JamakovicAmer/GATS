@@ -101,6 +101,18 @@ export interface ApplicationNoteDto {
   canDelete: boolean;
 }
 
+/**
+ * Response for GET /Applications/{id}/ratings
+ * Corresponds to: GetApplicationRatingsQueryDto.cs
+ */
+export interface ApplicationRatingsDto {
+  /** one decimal; null when nobody rated yet */
+  average: number | null;
+  count: number;
+  /** current member's score */
+  myScore: number | null;
+}
+
 // === COMMANDS (WRITE) ===
 
 /** Body of PUT /Applications/{id}/stage */

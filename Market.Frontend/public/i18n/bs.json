@@ -499,7 +499,12 @@
     "NOTE_DELETE_TITLE": "Brisanje bilješke",
     "NOTE_DELETE_CONFIRM": "Obrisati bilješku? Obrisana bilješka se ne može vratiti.",
     "NOTE_ADDED": "Bilješka je dodana.",
-    "NOTE_DELETED": "Bilješka je obrisana."
+    "NOTE_DELETED": "Bilješka je obrisana.",
+    "RATING": "Ocjena",
+    "RATING_MINE": "Vaša ocjena",
+    "RATING_AVERAGE": "Prosječna ocjena: {{average}}. Broj ocjena: {{count}}.",
+    "RATING_NONE": "Prijava još nema ocjena.",
+    "RATING_SAVED": "Ocjena je spremljena."
   },
   "SALARY": {
     "RANGE": "{{min}} do {{max}} {{currency}}",

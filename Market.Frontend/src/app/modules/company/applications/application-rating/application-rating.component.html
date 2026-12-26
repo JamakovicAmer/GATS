@@ -1,0 +1,32 @@
+<section class="card">
+  <h2>{{ 'APPLICATION.RATING' | translate }}</h2>
+
+  @if (ratings) {
+    @if (ratings.average !== null) {
+      <p class="average">
+        {{ 'APPLICATION.RATING_AVERAGE' | translate: { average: (ratings.average | number: '1.1-1'), count: ratings.count } }}
+      </p>
+    } @else {
+      <p class="average">{{ 'APPLICATION.RATING_NONE' | translate }}</p>
+    }
+
+    @if (canWrite) {
+      <div class="mine">
+        <span>{{ 'APPLICATION.RATING_MINE' | translate }}</span>
+        @for (star of stars; track star) {
+          <button
+            mat-icon-button
+            type="button"
+            class="star"
+            [class.filled]="(ratings.myScore ?? 0) >= star"
+            [disabled]="isSaving"
+            (click)="rate(star)"
+            [attr.aria-label]="star + '/5'"
+          >
+            <mat-icon>{{ (ratings.myScore ?? 0) >= star ? 'star' : 'star_border' }}</mat-icon>
+          </button>
+        }
+      </div>
+    }
+  }
+</section>
