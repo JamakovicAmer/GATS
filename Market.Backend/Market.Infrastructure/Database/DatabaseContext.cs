@@ -37,6 +37,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<PipelineStageEntity> PipelineStages => Set<PipelineStageEntity>();
     public DbSet<ApplicantEntity> Applicants => Set<ApplicantEntity>();
     public DbSet<ApplicationEntity> Applications => Set<ApplicationEntity>();
+    public DbSet<ApplicationNoteEntity> ApplicationNotes => Set<ApplicationNoteEntity>();
 
     private readonly TimeProvider _clock;
     private readonly TenantContext? _tenant;
