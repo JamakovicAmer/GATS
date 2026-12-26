@@ -36,6 +36,7 @@ public interface IAppDbContext
     DbSet<PipelineStageEntity> PipelineStages { get; }
     DbSet<ApplicantEntity> Applicants { get; }
     DbSet<ApplicationEntity> Applications { get; }
+    DbSet<ApplicationNoteEntity> ApplicationNotes { get; }
 
     Task<int> SaveChangesAsync(CancellationToken ct);
 }

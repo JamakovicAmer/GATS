@@ -1,0 +1,41 @@
+<section class="card">
+  <h2>{{ 'APPLICATION.NOTES' | translate }}</h2>
+  <p class="hint">{{ 'APPLICATION.NOTES_HINT' | translate }}</p>
+
+  @if (canWrite) {
+    <div class="new-note">
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>{{ 'APPLICATION.NOTE_NEW' | translate }}</mat-label>
+        <textarea matInput [formControl]="text" rows="3" [maxlength]="maxLength"></textarea>
+        <mat-hint align="end">{{ text.value.length }}/{{ maxLength }}</mat-hint>
+        <mat-error><app-fit-field-error [control]="text" /></mat-error>
+      </mat-form-field>
+      <button mat-stroked-button color="primary" type="button" (click)="add()" [disabled]="isSaving">
+        <mat-icon>note_add</mat-icon>
+        {{ 'APPLICATION.NOTE_ADD' | translate }}
+      </button>
+    </div>
+  }
+
+  @if (isLoading) {
+    <mat-spinner diameter="24"></mat-spinner>
+  } @else {
+    @for (note of notes; track note.id) {
+      <article class="note">
+        <div class="meta">
+          <span class="author">{{ note.authorName }}</span>
+          <span>{{ note.createdAtUtc | date: 'dd.MM.yyyy HH:mm' }}</span>
+          <span class="spacer"></span>
+          @if (note.canDelete) {
+            <button mat-icon-button type="button" (click)="remove(note)" [attr.aria-label]="'APPLICATION.NOTE_DELETE_TITLE' | translate">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          }
+        </div>
+        <p>{{ note.text }}</p>
+      </article>
+    } @empty {
+      <p class="empty">{{ 'APPLICATION.NOTES_EMPTY' | translate }}</p>
+    }
+  }
+</section>

@@ -1,11 +1,13 @@
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { GetApplicationByIdQueryDto, SalaryFit } from '../../../../api-services/applications/applications-api.model';
 import { ApplicationsApiService } from '../../../../api-services/applications/applications-api.service';
+import { CompanyRole } from '../../../../api-services/companies/companies-api.model';
 import { PipelineStageType } from '../../../../api-services/pipeline-stages/pipeline-stages-api.model';
 import { getErrorMessage } from '../../../../core/interceptors/error-logging-interceptor.service';
+import { AuthFacadeService } from '../../../../core/services/auth/auth-facade.service';
 import { ToasterService } from '../../../../core/services/toaster.service';
 
 /**
@@ -24,6 +26,13 @@ export class ApplicationDetailComponent implements OnInit {
   private translate = inject(TranslateService);
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
+  private auth = inject(AuthFacadeService);
+
+  /** Owner and Recruiter write notes and ratings; a Viewer only reads */
+  readonly canManage = computed(() => {
+    const role = this.auth.companyRole();
+    return role === CompanyRole.Owner || role === CompanyRole.Recruiter;
+  });
 
   readonly SalaryFit = SalaryFit;
   readonly salaryFitKey: Record<SalaryFit, string> = {

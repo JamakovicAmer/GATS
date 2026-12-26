@@ -88,6 +88,19 @@ export interface GetApplicationByIdQueryDto {
   cvFileSizeBytes: number;
 }
 
+/**
+ * One note in GET /Applications/{id}/notes
+ * Corresponds to: ListApplicationNotesQueryDto.cs
+ */
+export interface ApplicationNoteDto {
+  id: number;
+  text: string;
+  authorName: string;
+  createdAtUtc: string;
+  /** author or Owner */
+  canDelete: boolean;
+}
+
 // === COMMANDS (WRITE) ===
 
 /** Body of PUT /Applications/{id}/stage */

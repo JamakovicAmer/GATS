@@ -14,6 +14,7 @@ import { JobPostUpsertComponent } from './job-posts/job-post-upsert/job-post-ups
 import { JobPipelineComponent } from './job-posts/job-pipeline/job-pipeline.component';
 import { JobBoardComponent } from './job-posts/job-board/job-board.component';
 import { ApplicationDetailComponent } from './applications/application-detail/application-detail.component';
+import { ApplicationNotesComponent } from './applications/application-notes/application-notes.component';
 
 /**
  * Company area (/company/...): pages for members of the active company.
@@ -30,7 +31,8 @@ import { ApplicationDetailComponent } from './applications/application-detail/ap
     JobPostUpsertComponent,
     JobPipelineComponent,
     JobBoardComponent,
-    ApplicationDetailComponent
+    ApplicationDetailComponent,
+    ApplicationNotesComponent
   ],
   imports: [
     SharedModule,

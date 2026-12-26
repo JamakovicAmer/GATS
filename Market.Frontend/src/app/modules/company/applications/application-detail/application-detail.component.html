@@ -99,7 +99,9 @@
         </section>
       </div>
 
-      <div class="side"></div>
+      <div class="side">
+        <app-application-notes [applicationId]="application.id" [canWrite]="canManage()" />
+      </div>
     </div>
   }
 </div>
