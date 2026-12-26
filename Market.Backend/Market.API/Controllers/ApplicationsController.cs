@@ -126,15 +126,18 @@ public class ApplicationsController(ISender sender) : ControllerBase
         await sender.Send(command, ct);
     }
 
-    /// <summary>Hires the applicant (Owner or Recruiter): stage Hired and an email from the company template.</summary>
+    /// <summary>
+    /// Hires the applicant (Owner or Recruiter): stage Hired and an email from the company template.
+    /// The hire that fills the last open position closes the post (JobPostClosed = true).
+    /// </summary>
     [HttpPost("Applications/{id:int}/hire")]
     [Authorize(Policy = PolicyNames.CompanyRecruiter)]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(DecideApplicationCommandDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status409Conflict)]
-    public async Task Hire(int id, CancellationToken ct)
+    public async Task<DecideApplicationCommandDto> Hire(int id, CancellationToken ct)
     {
-        await sender.Send(new DecideApplicationCommand { ApplicationId = id, Decision = ApplicationDecision.Hire }, ct);
+        return await sender.Send(new DecideApplicationCommand { ApplicationId = id, Decision = ApplicationDecision.Hire }, ct);
     }
 
     /// <summary>Rejects the applicant (Owner or Recruiter): stage Rejected and an email from the company template.</summary>

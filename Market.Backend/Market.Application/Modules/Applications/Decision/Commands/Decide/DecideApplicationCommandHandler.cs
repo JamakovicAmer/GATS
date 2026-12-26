@@ -12,9 +12,9 @@ public sealed class DecideApplicationCommandHandler(
     IEmailSender emailSender,
     TimeProvider timeProvider,
     ILogger<DecideApplicationCommandHandler> logger)
-    : IRequestHandler<DecideApplicationCommand>
+    : IRequestHandler<DecideApplicationCommand, DecideApplicationCommandDto>
 {
-    public async Task Handle(DecideApplicationCommand request, CancellationToken ct)
+    public async Task<DecideApplicationCommandDto> Handle(DecideApplicationCommand request, CancellationToken ct)
     {
         var membership = await tenant.RequireMembershipAsync(ct, CompanyRole.Owner, CompanyRole.Recruiter);
 
@@ -39,6 +39,7 @@ public sealed class DecideApplicationCommandHandler(
         var target = await ctx.PipelineStages
             .FirstAsync(s => s.JobPostId == application.JobPostId && s.StageType == targetType, ct);
 
+        var nowUtc = timeProvider.GetUtcNow().UtcDateTime;
         ctx.ApplicationStageHistory.Add(new ApplicationStageHistoryEntity
         {
             CompanyId = application.CompanyId,
@@ -46,14 +47,32 @@ public sealed class DecideApplicationCommandHandler(
             FromStageId = application.CurrentStageId,
             ToStageId = target.Id,
             ChangedByUserId = membership.UserId,
-            ChangedAtUtc = timeProvider.GetUtcNow().UtcDateTime
+            ChangedAtUtc = nowUtc
         });
         application.CurrentStageId = target.Id;
+
+        // #30: the hire that fills the last open position closes the post (same save as the hire)
+        var post = application.JobPost;
+        var jobPostClosed = false;
+        if (request.Decision == ApplicationDecision.Hire && post.Status == JobPostStatus.Published)
+        {
+            var hiredBefore = await ctx.Applications
+                .CountAsync(a => a.JobPostId == post.Id && a.CurrentStageId == target.Id, ct);
+
+            if (ApplicationRules.FillsAllPositions(hiredBefore, post.OpenPositions))
+            {
+                post.Status = JobPostStatus.Closed;
+                post.ClosedAtUtc = nowUtc;
+                jobPostClosed = true;
+            }
+        }
 
         await ctx.SaveChangesAsync(ct);
 
         var kind = request.Decision == ApplicationDecision.Hire ? CandidateEmailKind.Hired : CandidateEmailKind.Rejected;
         await SendDecisionEmailAsync(application, kind);
+
+        return new DecideApplicationCommandDto { JobPostClosed = jobPostClosed };
     }
 
     /// <summary>The decision is already saved; a mail server problem is only logged (same as the confirmation email).</summary>
