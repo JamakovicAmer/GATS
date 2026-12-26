@@ -1,3 +1,4 @@
+using Market.Application.Modules.Applications.Common;
 using Market.Domain.Entities.Applications;
 using Market.Domain.Entities.Jobs;
 
@@ -12,6 +13,7 @@ public sealed class MoveApplicationCommandHandler(IAppDbContext ctx, ICurrentTen
 
         var application = await ctx.Applications
             .Include(a => a.JobPost)
+            .Include(a => a.CurrentStage)
             .FirstOrDefaultAsync(a => a.Id == request.ApplicationId, ct)
             ?? throw new MarketNotFoundException($"Prijava (ID={request.ApplicationId}) nije pronađena.");
 
@@ -25,6 +27,10 @@ public sealed class MoveApplicationCommandHandler(IAppDbContext ctx, ICurrentTen
 
         if (stage.StageType is PipelineStageType.Hired or PipelineStageType.Rejected)
             throw new MarketConflictException("Prijava se ne može premjestiti u fazu Zaposlen ili Odbijen.");
+
+        // a decision is not undone by dragging the card
+        if (ApplicationRules.IsFinal(application.CurrentStage))
+            throw new MarketConflictException("Prijava je već u fazi Zaposlen ili Odbijen.");
 
         if (application.CurrentStageId == stage.Id)
             return;

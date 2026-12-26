@@ -2,6 +2,7 @@ import { Component, computed, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
+import { filter, Observable, switchMap } from 'rxjs';
 import { GetApplicationByIdQueryDto, SalaryFit } from '../../../../api-services/applications/applications-api.model';
 import { ApplicationsApiService } from '../../../../api-services/applications/applications-api.service';
 import { CompanyRole } from '../../../../api-services/companies/companies-api.model';
@@ -9,6 +10,8 @@ import { PipelineStageType } from '../../../../api-services/pipeline-stages/pipe
 import { getErrorMessage } from '../../../../core/interceptors/error-logging-interceptor.service';
 import { AuthFacadeService } from '../../../../core/services/auth/auth-facade.service';
 import { ToasterService } from '../../../../core/services/toaster.service';
+import { DialogButton } from '../../../shared/models/dialog-config.model';
+import { DialogHelperService } from '../../../shared/services/dialog-helper.service';
 
 /**
  * Application details (/company/applications/:id): applicant data, the application itself and the CV download.
@@ -27,6 +30,7 @@ export class ApplicationDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
   private auth = inject(AuthFacadeService);
+  private dialog = inject(DialogHelperService);
 
   /** Owner and Recruiter write notes and ratings; a Viewer only reads */
   readonly canManage = computed(() => {
@@ -46,6 +50,9 @@ export class ApplicationDetailComponent implements OnInit {
   application: GetApplicationByIdQueryDto | null = null;
   isLoading = true;
   isDownloading = false;
+  isDeciding = false;
+  /** Changes after a decision, so the stage history loads again */
+  historyVersion = 0;
   errorMessage: string | null = null;
 
   ngOnInit(): void {
@@ -78,6 +85,55 @@ export class ApplicationDetailComponent implements OnInit {
     return app.currentStageType === PipelineStageType.Custom
       ? (app.currentStageName ?? '')
       : this.translate.instant('PIPELINE.SYSTEM.' + app.currentStageType);
+  }
+
+  /** Hire and reject are offered while the application is not in a final stage */
+  canDecide(app: GetApplicationByIdQueryDto): boolean {
+    return (
+      this.canManage() &&
+      app.jobPostId !== null &&
+      app.currentStageType !== PipelineStageType.Hired &&
+      app.currentStageType !== PipelineStageType.Rejected
+    );
+  }
+
+  hire(): void {
+    this.decide('APPLICATION.HIRE_TITLE', 'APPLICATION.HIRE_CONFIRM', 'APPLICATION.HIRED', (id) => this.api.hire(id));
+  }
+
+  reject(): void {
+    this.decide('APPLICATION.REJECT_TITLE', 'APPLICATION.REJECT_CONFIRM', 'APPLICATION.REJECTED', (id) => this.api.reject(id));
+  }
+
+  /** Confirmation modal, then the call; the page loads again to show the new stage and history */
+  private decide(titleKey: string, messageKey: string, doneKey: string, call: (id: number) => Observable<void>): void {
+    const app = this.application;
+    if (!app || this.isDeciding) {
+      return;
+    }
+
+    this.dialog
+      .confirm(titleKey, messageKey, { name: `${app.firstName} ${app.lastName}` })
+      .pipe(
+        filter((result) => result?.button === DialogButton.YES),
+        switchMap(() => {
+          this.isDeciding = true;
+          return call(app.id);
+        }),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe({
+        next: () => {
+          this.isDeciding = false;
+          this.toaster.success(this.translate.instant(doneKey));
+          this.historyVersion++;
+          this.load();
+        },
+        error: (err) => {
+          this.isDeciding = false;
+          this.toaster.error(getErrorMessage(err));
+        }
+      });
   }
 
   /** Saves the PDF under its original name (temporary object URL, removed right after the click). */

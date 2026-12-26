@@ -37,6 +37,16 @@ export class ApplicationsApiService {
     return this.http.get(`${environment.apiUrl}/Applications/${id}/cv`, { responseType: 'blob' });
   }
 
+  /** POST /Applications/{id}/hire – Owner or Recruiter; the applicant gets the email from the company template */
+  hire(applicationId: number): Observable<void> {
+    return this.http.post<void>(`${environment.apiUrl}/Applications/${applicationId}/hire`, null);
+  }
+
+  /** POST /Applications/{id}/reject – Owner or Recruiter; the applicant gets the email from the company template */
+  reject(applicationId: number): Observable<void> {
+    return this.http.post<void>(`${environment.apiUrl}/Applications/${applicationId}/reject`, null);
+  }
+
   /** GET /Applications/{id}/history (oldest first) */
   getHistory(applicationId: number): Observable<StageHistoryDto[]> {
     return this.http.get<StageHistoryDto[]>(`${environment.apiUrl}/Applications/${applicationId}/history`);
