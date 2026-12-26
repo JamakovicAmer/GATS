@@ -50,6 +50,9 @@ public class ApplicationEntity : BaseEntity, ITenantEntity
 
     public DateTime AppliedAtUtc { get; set; }
 
+    /// <summary>Every change of <see cref="CurrentStageId"/>, starting with the application itself (#25).</summary>
+    public List<ApplicationStageHistoryEntity> StageHistory { get; set; } = [];
+
     public static class Constraints
     {
         public const int CoverLetterMaxLength = 4000;
