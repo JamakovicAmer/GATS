@@ -2,6 +2,9 @@ using Market.Application.Modules.Applications.Board.Commands.MoveToStage;
 using Market.Application.Modules.Applications.Board.Queries.GetBoard;
 using Market.Application.Modules.Applications.Details.Queries.DownloadCv;
 using Market.Application.Modules.Applications.Details.Queries.GetById;
+using Market.Application.Modules.Applications.Notes.Commands.Add;
+using Market.Application.Modules.Applications.Notes.Commands.Delete;
+using Market.Application.Modules.Applications.Notes.Queries.List;
 using Market.Shared.Constants;
 using Market.Shared.Dtos;
 
@@ -44,6 +47,38 @@ public class ApplicationsController(ISender sender) : ControllerBase
         var cv = await sender.Send(new DownloadCvQuery { ApplicationId = id }, ct);
         Response.Headers.CacheControl = "no-store";
         return File(cv.Content, "application/pdf", cv.FileName);
+    }
+
+    /// <summary>Internal notes of an application, newest first.</summary>
+    [HttpGet("Applications/{id:int}/notes")]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    public async Task<List<ListApplicationNotesQueryDto>> Notes(int id, CancellationToken ct)
+    {
+        return await sender.Send(new ListApplicationNotesQuery { ApplicationId = id }, ct);
+    }
+
+    /// <summary>Adds a note (Owner, Recruiter); returns the id of the new note.</summary>
+    [HttpPost("Applications/{id:int}/notes")]
+    [Authorize(Policy = PolicyNames.CompanyRecruiter)]
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<int>> AddNote(int id, AddApplicationNoteCommand command, CancellationToken ct)
+    {
+        command.ApplicationId = id;
+        var noteId = await sender.Send(command, ct);
+        return StatusCode(StatusCodes.Status201Created, noteId);
+    }
+
+    /// <summary>Deletes a note: the author or the Owner of the company.</summary>
+    [HttpDelete("Applications/notes/{noteId:int}")]
+    [Authorize(Policy = PolicyNames.CompanyRecruiter)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status404NotFound)]
+    public async Task DeleteNote(int noteId, CancellationToken ct)
+    {
+        await sender.Send(new DeleteApplicationNoteCommand { NoteId = noteId }, ct);
     }
 
     /// <summary>Moves an application to another stage of its post; Hired, Rejected or an archived post → 409.</summary>
