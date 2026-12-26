@@ -1,0 +1,24 @@
+<section class="card">
+  <h2>{{ 'APPLICATION.HISTORY' | translate }}</h2>
+  <ol class="timeline">
+    @for (row of rows; track row.id) {
+      <li>
+        @if (row.fromStageType === null) {
+          <div class="change">{{ 'APPLICATION.HISTORY_APPLIED' | translate }}</div>
+        } @else {
+          <div class="change">
+            {{ stageName(row.fromStageName, row.fromStageType) }}
+            <mat-icon>arrow_forward</mat-icon>
+            {{ stageName(row.toStageName, row.toStageType) }}
+          </div>
+        }
+        <div class="meta">
+          @if (row.changedByName) {
+            {{ row.changedByName }},
+          }
+          {{ row.changedAtUtc | date: 'dd.MM.yyyy HH:mm' }}
+        </div>
+      </li>
+    }
+  </ol>
+</section>

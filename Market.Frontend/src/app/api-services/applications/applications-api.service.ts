@@ -6,7 +6,8 @@ import {
   ApplicationNoteDto,
   ApplicationRatingsDto,
   GetApplicationByIdQueryDto,
-  GetJobBoardQueryDto
+  GetJobBoardQueryDto,
+  StageHistoryDto
 } from './applications-api.model';
 
 /**
@@ -34,6 +35,11 @@ export class ApplicationsApiService {
    */
   downloadCv(id: number): Observable<Blob> {
     return this.http.get(`${environment.apiUrl}/Applications/${id}/cv`, { responseType: 'blob' });
+  }
+
+  /** GET /Applications/{id}/history (oldest first) */
+  getHistory(applicationId: number): Observable<StageHistoryDto[]> {
+    return this.http.get<StageHistoryDto[]>(`${environment.apiUrl}/Applications/${applicationId}/history`);
   }
 
   /** GET /Applications/{id}/notes (newest first) */

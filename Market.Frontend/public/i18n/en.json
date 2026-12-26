@@ -504,7 +504,9 @@
     "RATING_MINE": "Your rating",
     "RATING_AVERAGE": "Average rating: {{average}}. Number of ratings: {{count}}.",
     "RATING_NONE": "The application has no ratings yet.",
-    "RATING_SAVED": "The rating has been saved."
+    "RATING_SAVED": "The rating has been saved.",
+    "HISTORY": "Stage history",
+    "HISTORY_APPLIED": "The candidate applied for the job."
   },
   "SALARY": {
     "RANGE": "{{min}} to {{max}} {{currency}}",

@@ -102,6 +102,7 @@
       <div class="side">
         <app-application-rating [applicationId]="application.id" [canWrite]="canManage()" />
         <app-application-notes [applicationId]="application.id" [canWrite]="canManage()" />
+        <app-application-history [applicationId]="application.id" />
       </div>
     </div>
   }
