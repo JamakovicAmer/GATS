@@ -504,7 +504,9 @@
     "RATING_MINE": "Vaša ocjena",
     "RATING_AVERAGE": "Prosječna ocjena: {{average}}. Broj ocjena: {{count}}.",
     "RATING_NONE": "Prijava još nema ocjena.",
-    "RATING_SAVED": "Ocjena je spremljena."
+    "RATING_SAVED": "Ocjena je spremljena.",
+    "HISTORY": "Historija faza",
+    "HISTORY_APPLIED": "Kandidat se prijavio na oglas."
   },
   "SALARY": {
     "RANGE": "{{min}} do {{max}} {{currency}}",

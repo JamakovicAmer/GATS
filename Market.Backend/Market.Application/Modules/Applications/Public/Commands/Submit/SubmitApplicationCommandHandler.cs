@@ -35,6 +35,10 @@ public sealed class SubmitApplicationCommandHandler(
             .FirstOrDefaultAsync(ct)
             ?? throw new MarketNotFoundException("Oglas nije pronađen ili nije više otvoren za prijave.");
 
+        // every post gets the system stages when it is created (#17), so a missing Applied stage is a bug
+        var appliedStageId = post.AppliedStageId
+            ?? throw new InvalidOperationException($"Job post {post.Id} has no Applied stage.");
+
         if (!await ctx.Cities.AnyAsync(c => c.Id == request.CityId, ct))
             throw new MarketNotFoundException($"Grad (ID={request.CityId}) nije pronađen.");
 
@@ -71,11 +75,11 @@ public sealed class SubmitApplicationCommandHandler(
 
         var cvKey = await storage.SaveAsync(cv.Content, "cvs", ".pdf", ct);
 
-        applicant.Applications.Add(new ApplicationEntity
+        var application = new ApplicationEntity
         {
             CompanyId = post.CompanyId,
             JobPostId = post.Id,
-            CurrentStageId = post.AppliedStageId,
+            CurrentStageId = appliedStageId,
             CoverLetter = request.CoverLetter.Trim(),
             DesiredSalaryMin = request.DesiredSalaryMin,
             DesiredSalaryMax = request.DesiredSalaryMax,
@@ -86,7 +90,17 @@ public sealed class SubmitApplicationCommandHandler(
             CvFileSizeBytes = cv.Length,
             GdprConsentAtUtc = nowUtc,
             AppliedAtUtc = nowUtc
+        };
+
+        // first row of the stage history: no previous stage and no team member (the applicant applied)
+        application.StageHistory.Add(new ApplicationStageHistoryEntity
+        {
+            CompanyId = post.CompanyId,
+            ToStageId = appliedStageId,
+            ChangedAtUtc = nowUtc
         });
+
+        applicant.Applications.Add(application);
 
         if (applicant.Id == 0)
             ctx.Applicants.Add(applicant);

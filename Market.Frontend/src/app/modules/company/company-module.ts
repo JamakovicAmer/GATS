@@ -16,6 +16,7 @@ import { JobBoardComponent } from './job-posts/job-board/job-board.component';
 import { ApplicationDetailComponent } from './applications/application-detail/application-detail.component';
 import { ApplicationNotesComponent } from './applications/application-notes/application-notes.component';
 import { ApplicationRatingComponent } from './applications/application-rating/application-rating.component';
+import { ApplicationHistoryComponent } from './applications/application-history/application-history.component';
 
 /**
  * Company area (/company/...): pages for members of the active company.
@@ -34,7 +35,8 @@ import { ApplicationRatingComponent } from './applications/application-rating/ap
     JobBoardComponent,
     ApplicationDetailComponent,
     ApplicationNotesComponent,
-    ApplicationRatingComponent
+    ApplicationRatingComponent,
+    ApplicationHistoryComponent
   ],
   imports: [
     SharedModule,

@@ -39,6 +39,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<ApplicationEntity> Applications => Set<ApplicationEntity>();
     public DbSet<ApplicationNoteEntity> ApplicationNotes => Set<ApplicationNoteEntity>();
     public DbSet<ApplicationRatingEntity> ApplicationRatings => Set<ApplicationRatingEntity>();
+    public DbSet<ApplicationStageHistoryEntity> ApplicationStageHistory => Set<ApplicationStageHistoryEntity>();
 
     private readonly TimeProvider _clock;
     private readonly TenantContext? _tenant;

@@ -113,6 +113,22 @@ export interface ApplicationRatingsDto {
   myScore: number | null;
 }
 
+/**
+ * One row of GET /Applications/{id}/history (oldest first)
+ * Corresponds to: ListStageHistoryQueryDto.cs
+ */
+export interface StageHistoryDto {
+  id: number;
+  /** null for the first row: the applicant applied */
+  fromStageName: string | null;
+  fromStageType: PipelineStageType | null;
+  toStageName: string;
+  toStageType: PipelineStageType;
+  /** null when no team member made the change */
+  changedByName: string | null;
+  changedAtUtc: string;
+}
+
 // === COMMANDS (WRITE) ===
 
 /** Body of PUT /Applications/{id}/stage */

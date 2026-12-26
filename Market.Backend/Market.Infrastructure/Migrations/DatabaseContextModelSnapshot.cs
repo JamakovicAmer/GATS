@@ -255,6 +255,56 @@ namespace Market.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Applications.ApplicationStageHistoryEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ApplicationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ChangedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("ChangedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("FromStageId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ToStageId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChangedByUserId");
+
+                    b.HasIndex("CompanyId");
+
+                    b.HasIndex("FromStageId");
+
+                    b.HasIndex("ToStageId");
+
+                    b.HasIndex("ApplicationId", "ChangedAtUtc");
+
+                    b.ToTable("ApplicationStageHistory", (string)null);
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Companies.CompanyEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -1941,6 +1991,47 @@ namespace Market.Infrastructure.Migrations
                     b.Navigation("RatedByUser");
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Applications.ApplicationStageHistoryEntity", b =>
+                {
+                    b.HasOne("Market.Domain.Entities.Applications.ApplicationEntity", "Application")
+                        .WithMany("StageHistory")
+                        .HasForeignKey("ApplicationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Market.Domain.Entities.Identity.MarketUserEntity", "ChangedByUser")
+                        .WithMany()
+                        .HasForeignKey("ChangedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Market.Domain.Entities.Companies.CompanyEntity", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Market.Domain.Entities.Jobs.PipelineStageEntity", "FromStage")
+                        .WithMany()
+                        .HasForeignKey("FromStageId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Market.Domain.Entities.Jobs.PipelineStageEntity", "ToStage")
+                        .WithMany()
+                        .HasForeignKey("ToStageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Application");
+
+                    b.Navigation("ChangedByUser");
+
+                    b.Navigation("Company");
+
+                    b.Navigation("FromStage");
+
+                    b.Navigation("ToStage");
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Companies.CompanyEntity", b =>
                 {
                     b.HasOne("Market.Domain.Entities.Lookups.CityEntity", "City")
@@ -2189,6 +2280,11 @@ namespace Market.Infrastructure.Migrations
             modelBuilder.Entity("Market.Domain.Entities.Applications.ApplicantEntity", b =>
                 {
                     b.Navigation("Applications");
+                });
+
+            modelBuilder.Entity("Market.Domain.Entities.Applications.ApplicationEntity", b =>
+                {
+                    b.Navigation("StageHistory");
                 });
 
             modelBuilder.Entity("Market.Domain.Entities.Companies.CompanyEntity", b =>
