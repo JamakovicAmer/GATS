@@ -72,4 +72,23 @@ public class StageHistoryIntegrationTests
 
         Assert.Equal(HttpStatusCode.NotFound, (await otherOwner.GetAsync($"/Applications/{id}/history")).StatusCode);
     }
+
+    [Fact]
+    public async Task StageWithApplications_CannotBeDeleted()
+    {
+        var (owner, _, id) = await ApplicationAsync(_factory);
+        var postId = await PostIdAsync(id);
+        await owner.PostAsJsonAsync($"/JobPosts/{postId}/stages", new { Name = "Interview" });
+        var board = (await owner.GetFromJsonAsync<GetJobBoardQueryDto>($"/JobPosts/{postId}/board"))!;
+        var applied = board.Columns.Single(c => c.StageType == PipelineStageType.Applied).StageId;
+        var custom = board.Columns.Single(c => c.StageType == PipelineStageType.Custom).StageId;
+        await owner.PutAsJsonAsync($"/Applications/{id}/stage", new { StageId = custom });
+
+        var blocked = await owner.DeleteAsync($"/JobPosts/{postId}/stages/{custom}");
+        await owner.PutAsJsonAsync($"/Applications/{id}/stage", new { StageId = applied });
+        var allowed = await owner.DeleteAsync($"/JobPosts/{postId}/stages/{custom}");
+
+        Assert.Equal(HttpStatusCode.Conflict, blocked.StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, allowed.StatusCode);
+    }
 }
