@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { LoginCommandDto } from '../auth/auth-api.model';
 import {
+  GetCompanyDashboardQueryDto,
   GetCompanySettingsQueryDto,
   GetCurrentCompanyQueryDto,
   GetMyCompaniesQueryDto,
@@ -58,6 +59,13 @@ export class CompaniesApiService {
    */
   updateCurrent(payload: UpdateCurrentCompanyCommand): Observable<void> {
     return this.http.put<void>(`${this.baseUrl}/current`, payload);
+  }
+
+  /**
+   * GET /Companies/dashboard – key numbers of the active company (any member)
+   */
+  getDashboard(): Observable<GetCompanyDashboardQueryDto> {
+    return this.http.get<GetCompanyDashboardQueryDto>(`${this.baseUrl}/dashboard`);
   }
 
   /**

@@ -1,25 +1,76 @@
 <div class="company-home">
-  <mat-card class="home-card">
-    <mat-card-header>
-      <mat-icon mat-card-avatar class="avatar-icon">dashboard</mat-icon>
-      <mat-card-title>{{ 'COMPANY.HOME.TITLE' | translate }}</mat-card-title>
-      <mat-card-subtitle>{{ currentUser.currentUser()?.email }}</mat-card-subtitle>
-    </mat-card-header>
+  <header class="welcome">
+    <h1>{{ 'COMPANY.HOME.TITLE' | translate }}</h1>
+    @switch (currentUser.companyRole()) {
+      @case (CompanyRole.Owner) { <p>{{ 'COMPANY.HOME.OWNER' | translate }}</p> }
+      @case (CompanyRole.Recruiter) { <p>{{ 'COMPANY.HOME.RECRUITER' | translate }}</p> }
+      @case (CompanyRole.Viewer) { <p>{{ 'COMPANY.HOME.VIEWER' | translate }}</p> }
+    }
+  </header>
 
-    <mat-card-content>
-      <p>{{ 'COMPANY.HOME.TEXT' | translate }}</p>
-      @switch (currentUser.companyRole()) {
-        @case (CompanyRole.Owner) { <p>{{ 'COMPANY.HOME.OWNER' | translate }}</p> }
-        @case (CompanyRole.Recruiter) { <p>{{ 'COMPANY.HOME.RECRUITER' | translate }}</p> }
-        @case (CompanyRole.Viewer) { <p>{{ 'COMPANY.HOME.VIEWER' | translate }}</p> }
-      }
-    </mat-card-content>
-
-    <mat-card-actions align="end">
-      <a mat-flat-button routerLink="/company/info">
-        <mat-icon>business</mat-icon>
-        {{ 'COMPANY.MENU.INFO' | translate }}
+  @if (isLoading && !dashboard) {
+    <div class="state"><mat-spinner diameter="40"></mat-spinner></div>
+  } @else if (errorMessage) {
+    <div class="state">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <button mat-stroked-button type="button" (click)="load()">
+        <mat-icon>refresh</mat-icon>
+        {{ 'COMMON.RETRY' | translate }}
+      </button>
+    </div>
+  } @else if (dashboard) {
+    <div class="tiles">
+      <a class="tile" routerLink="/company/jobs">
+        <span class="label">{{ 'COMPANY.DASHBOARD.OPEN_JOBS' | translate }}</span>
+        <span class="value">{{ dashboard.openJobPosts }}</span>
       </a>
-    </mat-card-actions>
-  </mat-card>
+      <div class="tile">
+        <span class="label">{{ 'COMPANY.DASHBOARD.NEW_APPLICATIONS' | translate }}</span>
+        <span class="value">{{ dashboard.newApplicationsLast7Days }}</span>
+      </div>
+      <div class="tile">
+        <span class="label">{{ 'COMPANY.DASHBOARD.AVERAGE_DAYS_TO_HIRE' | translate }}</span>
+        @if (dashboard.averageDaysToHire !== null) {
+          <span class="value">{{ dashboard.averageDaysToHire | number: '1.0-1' }}</span>
+        } @else {
+          <span class="empty">{{ 'COMPANY.DASHBOARD.NO_DATA' | translate }}</span>
+        }
+      </div>
+      <div class="tile">
+        <span class="label">{{ 'COMPANY.DASHBOARD.LICENSE' | translate }}</span>
+        @if (dashboard.licensePlanName) {
+          <span class="text">
+            {{ 'COMPANY.DASHBOARD.LICENSE_VALID' | translate: { plan: dashboard.licensePlanName, date: (dashboard.licenseEndsAtUtc | date: 'dd.MM.yyyy') } }}
+          </span>
+        } @else {
+          <span class="text warn">
+            <mat-icon>warning</mat-icon>
+            {{ 'COMPANY.DASHBOARD.NO_LICENSE' | translate }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <section class="chart-card">
+      <h2>{{ 'COMPANY.DASHBOARD.PER_STAGE' | translate }}</h2>
+      @if (hasApplications) {
+        <div class="bars" role="table">
+          @for (bar of bars; track bar.labelKey) {
+            <div class="bar-row" role="row" [title]="(bar.labelKey | translate) + ': ' + bar.count">
+              <span class="bar-label" role="rowheader">{{ bar.labelKey | translate }}</span>
+              <span class="bar-track" role="presentation">
+                @if (bar.count > 0) {
+                  <span class="bar-fill" [style.width.%]="bar.width"></span>
+                }
+              </span>
+              <span class="bar-value" role="cell">{{ bar.count }}</span>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="empty">{{ 'COMPANY.DASHBOARD.NO_DATA' | translate }}</p>
+      }
+    </section>
+  }
 </div>

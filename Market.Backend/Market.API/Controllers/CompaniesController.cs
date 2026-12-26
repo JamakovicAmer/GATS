@@ -1,3 +1,4 @@
+using Market.Application.Modules.Companies.Dashboard.Queries.Get;
 using Market.Application.Modules.Companies.Settings.Commands.Update;
 using Market.Application.Modules.Companies.Settings.Queries.Get;
 using Market.Application.Modules.Auth.Commands.Login;
@@ -103,5 +104,14 @@ public class CompaniesController(ISender sender) : ControllerBase
     public async Task UpdateSettings(UpdateCompanySettingsCommand command, CancellationToken ct)
     {
         await sender.Send(command, ct);
+    }
+
+    /// <summary>Dashboard of the active company: open posts, applications per stage, time to hire, license. Any active member.</summary>
+    [HttpGet("dashboard")]
+    [Authorize(Policy = PolicyNames.CompanyMember)]
+    [ProducesResponseType(typeof(ErrorDto), StatusCodes.Status403Forbidden)]
+    public async Task<GetCompanyDashboardQueryDto> GetDashboard(CancellationToken ct)
+    {
+        return await sender.Send(new GetCompanyDashboardQuery(), ct);
     }
 }
