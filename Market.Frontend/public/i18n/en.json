@@ -485,7 +485,12 @@
     "APPLIED_AT": "Applied on",
     "STAGE": "Current stage",
     "DOWNLOAD_CV": "Download CV",
-    "CV_ERROR": "The CV cannot be downloaded."
+    "CV_ERROR": "The CV cannot be downloaded.",
+    "SALARY_IN_JOB_CURRENCY": "In the job currency:",
+    "SALARY_IN_RANGE": "Within the job range",
+    "SALARY_ABOVE": "Above the job range",
+    "SALARY_BELOW": "Below the job range",
+    "SALARY_NO_JOB_SALARY": "The job post has no salary."
   },
   "SALARY": {
     "RANGE": "{{min}} to {{max}} {{currency}}",

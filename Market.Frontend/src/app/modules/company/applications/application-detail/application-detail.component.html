@@ -68,6 +68,23 @@
                 [max]="application.desiredSalaryMax"
                 [currencyCode]="application.desiredSalaryCurrencyCode"
               />
+              @if (application.salaryFit !== SalaryFit.NoJobSalary) {
+                @if (application.desiredSalaryCurrencyCode !== application.jobSalaryCurrencyCode) {
+                  <div class="converted">
+                    {{ 'APPLICATION.SALARY_IN_JOB_CURRENCY' | translate }}
+                    <app-salary-range
+                      [min]="application.desiredSalaryMinInJobCurrency"
+                      [max]="application.desiredSalaryMaxInJobCurrency"
+                      [currencyCode]="application.jobSalaryCurrencyCode"
+                    />
+                  </div>
+                }
+                <span [class]="'fit fit-' + application.salaryFit">
+                  {{ salaryFitKey[application.salaryFit] | translate }}
+                </span>
+              } @else {
+                <div class="converted">{{ salaryFitKey[application.salaryFit] | translate }}</div>
+              }
             </dd>
             <dt>{{ 'APPLICATION.AVAILABLE_FROM' | translate }}</dt>
             <dd>{{ application.availableFrom | date: 'dd.MM.yyyy' }}</dd>

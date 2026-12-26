@@ -485,7 +485,12 @@
     "APPLIED_AT": "Datum prijave",
     "STAGE": "Trenutna faza",
     "DOWNLOAD_CV": "Preuzmi CV",
-    "CV_ERROR": "CV se ne može preuzeti."
+    "CV_ERROR": "CV se ne može preuzeti.",
+    "SALARY_IN_JOB_CURRENCY": "U valuti oglasa:",
+    "SALARY_IN_RANGE": "U rasponu oglasa",
+    "SALARY_ABOVE": "Iznad raspona oglasa",
+    "SALARY_BELOW": "Ispod raspona oglasa",
+    "SALARY_NO_JOB_SALARY": "Oglas nema navedenu platu."
   },
   "SALARY": {
     "RANGE": "{{min}} do {{max}} {{currency}}",

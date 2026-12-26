@@ -2,7 +2,7 @@ import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { GetApplicationByIdQueryDto } from '../../../../api-services/applications/applications-api.model';
+import { GetApplicationByIdQueryDto, SalaryFit } from '../../../../api-services/applications/applications-api.model';
 import { ApplicationsApiService } from '../../../../api-services/applications/applications-api.service';
 import { PipelineStageType } from '../../../../api-services/pipeline-stages/pipeline-stages-api.model';
 import { getErrorMessage } from '../../../../core/interceptors/error-logging-interceptor.service';
@@ -24,6 +24,14 @@ export class ApplicationDetailComponent implements OnInit {
   private translate = inject(TranslateService);
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
+
+  readonly SalaryFit = SalaryFit;
+  readonly salaryFitKey: Record<SalaryFit, string> = {
+    [SalaryFit.NoJobSalary]: 'APPLICATION.SALARY_NO_JOB_SALARY',
+    [SalaryFit.InRange]: 'APPLICATION.SALARY_IN_RANGE',
+    [SalaryFit.Above]: 'APPLICATION.SALARY_ABOVE',
+    [SalaryFit.Below]: 'APPLICATION.SALARY_BELOW'
+  };
 
   applicationId = 0;
   application: GetApplicationByIdQueryDto | null = null;

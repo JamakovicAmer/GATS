@@ -1,6 +1,16 @@
 import { JobPostStatus } from '../job-posts/job-posts-api.model';
 import { PipelineStageType } from '../pipeline-stages/pipeline-stages-api.model';
 
+// === ENUMS ===
+
+/** Desired salary against the post's range. Corresponds to: SalaryFit.cs */
+export enum SalaryFit {
+  NoJobSalary = 0,
+  InRange = 1,
+  Above = 2,
+  Below = 3
+}
+
 // === QUERIES (READ) ===
 
 /**
@@ -66,6 +76,14 @@ export interface GetApplicationByIdQueryDto {
   /** yyyy-MM-dd */
   availableFrom: string;
   appliedAtUtc: string;
+  /** Post's salary range (null ends are open) */
+  jobSalaryMin: number | null;
+  jobSalaryMax: number | null;
+  jobSalaryCurrencyCode: string | null;
+  /** Desired salary converted to the post's currency at today's rate */
+  desiredSalaryMinInJobCurrency: number | null;
+  desiredSalaryMaxInJobCurrency: number | null;
+  salaryFit: SalaryFit;
   cvFileName: string;
   cvFileSizeBytes: number;
 }
